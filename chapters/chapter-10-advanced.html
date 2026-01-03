@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10: Advanced C++ - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html" class="active">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#move-semantics">Move Semantics</a></li>
+                    <li><a href="#perfect-forwarding">Perfect Forwarding</a></li>
+                    <li><a href="#templates-advanced">Advanced Templates</a></li>
+                    <li><a href="#sfinae">SFINAE</a></li>
+                    <li><a href="#concepts">C++20 Concepts</a></li>
+                    <li><a href="#constexpr">constexpr & consteval</a></li>
+                    <li><a href="#multithreading">Multithreading</a></li>
+                    <li><a href="#async">Async & Futures</a></li>
+                    <li><a href="#modules">C++20 Modules</a></li>
+                    <li><a href="#coroutines">Coroutines</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 10</span>
+                <h1>Advanced C++</h1>
+                <p class="subtitle">Master modern C++ features: move semantics, templates, concurrency, and beyond</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>Move semantics and rvalue references</li>
+                    <li>Perfect forwarding for generic code</li>
+                    <li>Advanced template techniques</li>
+                    <li>SFINAE and type traits</li>
+                    <li>C++20 Concepts for cleaner constraints</li>
+                    <li>Compile-time programming with constexpr</li>
+                    <li>Multithreading with threads, mutexes, atomics</li>
+                    <li>Async programming with futures and promises</li>
+                    <li>C++20 Modules for faster compilation</li>
+                    <li>Coroutines for asynchronous code</li>
+                </ul>
+            </section>
+
+            <section id="move-semantics">
+                <h2>Move Semantics</h2>
+                <p>Move semantics allow transferring resources instead of copying.</p>
+
+                <h3>The Problem: Expensive Copies</h3>
+                <pre><code>std::vector&lt;int&gt; createVector() {
+    std::vector&lt;int&gt; v(1000000);  // 1 million elements
+    return v;  // Without move: copies all elements!
+}
+
+std::vector&lt;int&gt; result = createVector();  // Potentially 2 copies</code></pre>
+
+                <h3>lvalues vs rvalues</h3>
+                <pre><code>int x = 10;        // x is lvalue (has identity, persistent)
+int y = x + 5;     // x + 5 is rvalue (temporary, no identity)
+
+// lvalue reference (binds to lvalues)
+int&amp; ref = x;      // OK
+// int&amp; ref2 = 10; // Error: can't bind lvalue ref to rvalue
+
+// rvalue reference (binds to rvalues)
+int&amp;&amp; rref = 10;   // OK
+int&amp;&amp; rref2 = x + 5;  // OK
+// int&amp;&amp; rref3 = x;    // Error: x is lvalue</code></pre>
+
+                <h3>Move Constructor & Move Assignment</h3>
+                <pre><code>class String {
+    char* data;
+    size_t size;
+    
+public:
+    // Copy constructor (deep copy)
+    String(const String&amp; other) 
+        : size(other.size), data(new char[other.size]) {
+        std::copy(other.data, other.data + size, data);
+        std::cout &lt;&lt; "Copy\n";
+    }
+    
+    // Move constructor (steal resources)
+    String(String&amp;&amp; other) noexcept
+        : data(other.data), size(other.size) {
+        other.data = nullptr;  // Leave source in valid state
+        other.size = 0;
+        std::cout &lt;&lt; "Move\n";
+    }
+    
+    // Move assignment
+    String&amp; operator=(String&amp;&amp; other) noexcept {
+        if (this != &amp;other) {
+            delete[] data;           // Free existing
+            data = other.data;       // Steal
+            size = other.size;
+            other.data = nullptr;    // Nullify source
+            other.size = 0;
+        }
+        return *this;
+    }
+    
+    ~String() { delete[] data; }
+};</code></pre>
+
+                <h3>std::move</h3>
+                <pre><code>// std::move casts lvalue to rvalue reference
+String s1 = "Hello";
+String s2 = s1;              // Copy (s1 is lvalue)
+String s3 = std::move(s1);   // Move (cast to rvalue)
+// s1 is now in "moved-from" state (valid but unspecified)
+
+// Common use: passing to functions
+void consume(String s);
+
+String str = "data";
+consume(str);              // Copy into function
+consume(std::move(str));   // Move into function</code></pre>
+
+                <h3>Move-Only Types</h3>
+                <pre><code>class UniqueResource {
+    int* ptr;
+public:
+    UniqueResource() : ptr(new int(0)) {}
+    ~UniqueResource() { delete ptr; }
+    
+    // Delete copy operations
+    UniqueResource(const UniqueResource&amp;) = delete;
+    UniqueResource&amp; operator=(const UniqueResource&amp;) = delete;
+    
+    // Enable move operations
+    UniqueResource(UniqueResource&amp;&amp; other) noexcept 
+        : ptr(other.ptr) {
+        other.ptr = nullptr;
+    }
+    
+    UniqueResource&amp; operator=(UniqueResource&amp;&amp; other) noexcept {
+        if (this != &amp;other) {
+            delete ptr;
+            ptr = other.ptr;
+            other.ptr = nullptr;
+        }
+        return *this;
+    }
+};
+
+// std::unique_ptr is the classic example of move-only type</code></pre>
+
+                <div class="info-box tip">
+                    <p class="info-box-title">noexcept is Important!</p>
+                    <p>Mark move operations <code>noexcept</code>. STL containers check for noexcept moves and fall back to copying if move can throw.</p>
+                </div>
+            </section>
+
+            <section id="perfect-forwarding">
+                <h2>Perfect Forwarding</h2>
+                <p>Preserve value category (lvalue/rvalue) when passing arguments.</p>
+
+                <h3>The Forwarding Problem</h3>
+                <pre><code>void process(int&amp; x) { std::cout &lt;&lt; "lvalue\n"; }
+void process(int&amp;&amp; x) { std::cout &lt;&lt; "rvalue\n"; }
+
+// Naive wrapper loses rvalue-ness
+template&lt;typename T&gt;
+void wrapper(T arg) {
+    process(arg);  // Always lvalue! arg has a name
+}
+
+wrapper(42);  // Prints "lvalue" (wrong!)</code></pre>
+
+                <h3>Solution: Forwarding Reference + std::forward</h3>
+                <pre><code>template&lt;typename T&gt;
+void wrapper(T&amp;&amp; arg) {  // Forwarding reference (not rvalue ref!)
+    process(std::forward&lt;T&gt;(arg));  // Perfect forwarding
+}
+
+wrapper(42);       // Prints "rvalue" ✓
+int x = 10;
+wrapper(x);        // Prints "lvalue" ✓</code></pre>
+
+                <h3>Reference Collapsing Rules</h3>
+                <pre><code>// T&amp;  &amp;  → T&amp;
+// T&amp;  &amp;&amp; → T&amp;
+// T&amp;&amp; &amp;  → T&amp;
+// T&amp;&amp; &amp;&amp; → T&amp;&amp;
+
+// When you call wrapper(x) where x is int:
+// T deduced as int&amp;
+// T&amp;&amp; becomes int&amp; &amp;&amp; which collapses to int&amp;
+
+// When you call wrapper(42):
+// T deduced as int
+// T&amp;&amp; becomes int&amp;&amp;</code></pre>
+
+                <h3>Factory Pattern with Perfect Forwarding</h3>
+                <pre><code>template&lt;typename T, typename... Args&gt;
+std::unique_ptr&lt;T&gt; make_unique_custom(Args&amp;&amp;... args) {
+    return std::unique_ptr&lt;T&gt;(
+        new T(std::forward&lt;Args&gt;(args)...)
+    );
+}
+
+// All arguments perfectly forwarded to T's constructor
+auto ptr = make_unique_custom&lt;Widget&gt;("name", 42, std::move(data));</code></pre>
+            </section>
+
+            <section id="templates-advanced">
+                <h2>Advanced Templates</h2>
+
+                <h3>Variadic Templates</h3>
+                <pre><code>// Parameter pack
+template&lt;typename... Args&gt;
+void print(Args... args) {
+    ((std::cout &lt;&lt; args &lt;&lt; " "), ...);  // Fold expression (C++17)
+    std::cout &lt;&lt; "\n";
+}
+
+print(1, "hello", 3.14, 'x');  // 1 hello 3.14 x
+
+// sizeof...() gets pack size
+template&lt;typename... Ts&gt;
+constexpr size_t countArgs() {
+    return sizeof...(Ts);
+}
+
+static_assert(countArgs&lt;int, double, char&gt;() == 3);</code></pre>
+
+                <h3>Fold Expressions (C++17)</h3>
+                <pre><code>// Unary right fold: (pack op ...)
+template&lt;typename... Args&gt;
+auto sum(Args... args) {
+    return (args + ...);  // a + (b + (c + d))
+}
+
+// Unary left fold: (... op pack)
+template&lt;typename... Args&gt;
+auto sumLeft(Args... args) {
+    return (... + args);  // ((a + b) + c) + d
+}
+
+// Binary folds with init value
+template&lt;typename... Args&gt;
+auto sumWithInit(Args... args) {
+    return (0 + ... + args);  // Init value: 0
+}
+
+std::cout &lt;&lt; sum(1, 2, 3, 4);  // 10</code></pre>
+
+                <h3>Template Template Parameters</h3>
+                <pre><code>template&lt;template&lt;typename&gt; class Container, typename T&gt;
+class Stack {
+    Container&lt;T&gt; data;
+public:
+    void push(const T&amp; value) { data.push_back(value); }
+    T pop() {
+        T val = data.back();
+        data.pop_back();
+        return val;
+    }
+};
+
+Stack&lt;std::vector, int&gt; vectorStack;
+Stack&lt;std::deque, int&gt; dequeStack;</code></pre>
+
+                <h3>CRTP (Curiously Recurring Template Pattern)</h3>
+                <pre><code>// Static polymorphism without virtual functions
+template&lt;typename Derived&gt;
+class Base {
+public:
+    void interface() {
+        static_cast&lt;Derived*&gt;(this)-&gt;implementation();
+    }
+};
+
+class Derived1 : public Base&lt;Derived1&gt; {
+public:
+    void implementation() {
+        std::cout &lt;&lt; "Derived1\n";
+    }
+};
+
+class Derived2 : public Base&lt;Derived2&gt; {
+public:
+    void implementation() {
+        std::cout &lt;&lt; "Derived2\n";
+    }
+};
+
+template&lt;typename T&gt;
+void call(Base&lt;T&gt;&amp; obj) {
+    obj.interface();  // No virtual call overhead!
+}</code></pre>
+            </section>
+
+            <section id="sfinae">
+                <h2>SFINAE</h2>
+                <p>Substitution Failure Is Not An Error - enable/disable templates based on conditions.</p>
+
+                <h3>Type Traits</h3>
+                <pre><code>#include &lt;type_traits&gt;
+
+template&lt;typename T&gt;
+void check() {
+    if constexpr (std::is_integral_v&lt;T&gt;) {
+        std::cout &lt;&lt; "Integral type\n";
+    } else if constexpr (std::is_floating_point_v&lt;T&gt;) {
+        std::cout &lt;&lt; "Floating point\n";
+    } else {
+        std::cout &lt;&lt; "Other type\n";
+    }
+}
+
+// Common type traits:
+// is_integral, is_floating_point, is_pointer
+// is_reference, is_const, is_class
+// is_same, is_base_of, is_convertible
+// is_copy_constructible, is_move_constructible</code></pre>
+
+                <h3>std::enable_if</h3>
+                <pre><code>// Only enable for integral types
+template&lt;typename T&gt;
+typename std::enable_if&lt;std::is_integral_v&lt;T&gt;, T&gt;::type
+add(T a, T b) {
+    return a + b;
+}
+
+// C++14: enable_if_t shorthand
+template&lt;typename T, std::enable_if_t&lt;std::is_floating_point_v&lt;T&gt;, int&gt; = 0&gt;
+T multiply(T a, T b) {
+    return a * b;
+}
+
+add(1, 2);        // OK
+// add(1.0, 2.0); // Error: no matching function
+multiply(1.0, 2.0);  // OK</code></pre>
+
+                <h3>Detection Idiom</h3>
+                <pre><code>// Check if type has .size() method
+template&lt;typename T, typename = void&gt;
+struct has_size : std::false_type {};
+
+template&lt;typename T&gt;
+struct has_size&lt;T, std::void_t&lt;decltype(std::declval&lt;T&gt;().size())&gt;&gt; 
+    : std::true_type {};
+
+template&lt;typename T&gt;
+void printInfo(const T&amp; container) {
+    if constexpr (has_size&lt;T&gt;::value) {
+        std::cout &lt;&lt; "Size: " &lt;&lt; container.size() &lt;&lt; "\n";
+    } else {
+        std::cout &lt;&lt; "No size available\n";
+    }
+}</code></pre>
+            </section>
+
+            <section id="concepts">
+                <h2>C++20 Concepts</h2>
+                <p>Cleaner syntax for constraining templates.</p>
+
+                <h3>Basic Concepts</h3>
+                <pre><code>#include &lt;concepts&gt;
+
+// Define a concept
+template&lt;typename T&gt;
+concept Numeric = std::is_arithmetic_v&lt;T&gt;;
+
+// Use in template
+template&lt;Numeric T&gt;
+T add(T a, T b) {
+    return a + b;
+}
+
+// Alternate syntax
+template&lt;typename T&gt;
+    requires Numeric&lt;T&gt;
+T multiply(T a, T b) {
+    return a * b;
+}
+
+// Abbreviated function template
+auto divide(Numeric auto a, Numeric auto b) {
+    return a / b;
+}</code></pre>
+
+                <h3>Standard Concepts</h3>
+                <pre><code>#include &lt;concepts&gt;
+
+// Core concepts
+template&lt;std::integral T&gt;
+void forIntegers(T val) {}
+
+template&lt;std::floating_point T&gt;
+void forFloats(T val) {}
+
+template&lt;std::same_as&lt;std::string&gt; T&gt;
+void forStrings(T val) {}
+
+// Comparison concepts
+template&lt;std::equality_comparable T&gt;
+bool equal(const T&amp; a, const T&amp; b) {
+    return a == b;
+}
+
+template&lt;std::totally_ordered T&gt;
+T maximum(const T&amp; a, const T&amp; b) {
+    return (a &gt; b) ? a : b;
+}
+
+// Range concepts
+template&lt;std::ranges::range R&gt;
+void process(R&amp;&amp; range) {
+    for (auto&amp;&amp; elem : range) {
+        // ...
+    }
+}</code></pre>
+
+                <h3>Custom Concepts</h3>
+                <pre><code>// Require specific operations
+template&lt;typename T&gt;
+concept Drawable = requires(T t) {
+    t.draw();              // Must have draw()
+    { t.getArea() } -&gt; std::convertible_to&lt;double&gt;;  // getArea returns number
+};
+
+template&lt;typename T&gt;
+concept Container = requires(T c) {
+    typename T::value_type;
+    typename T::iterator;
+    { c.begin() } -&gt; std::same_as&lt;typename T::iterator&gt;;
+    { c.end() } -&gt; std::same_as&lt;typename T::iterator&gt;;
+    { c.size() } -&gt; std::convertible_to&lt;std::size_t&gt;;
+};
+
+// Compound requirements
+template&lt;typename T&gt;
+concept Hashable = requires(T a) {
+    { std::hash&lt;T&gt;{}(a) } -&gt; std::convertible_to&lt;std::size_t&gt;;
+};</code></pre>
+            </section>
+
+            <section id="constexpr">
+                <h2>constexpr and consteval</h2>
+                <p>Compile-time computation.</p>
+
+                <h3>constexpr Functions</h3>
+                <pre><code>// Can be evaluated at compile-time if inputs are const
+constexpr int factorial(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+// Compile-time evaluation
+constexpr int result = factorial(5);  // 120
+static_assert(factorial(5) == 120);
+
+// Or runtime
+int x = 5;
+int y = factorial(x);  // Runtime call</code></pre>
+
+                <h3>consteval (C++20)</h3>
+                <pre><code>// MUST be evaluated at compile-time
+consteval int sqr(int n) {
+    return n * n;
+}
+
+constexpr int a = sqr(5);  // OK: compile-time
+// int x = 5; sqr(x);      // Error: not compile-time!
+
+// constinit: compile-time initialization for static/thread_local
+constinit int global = factorial(5);  // Compile-time init, mutable at runtime</code></pre>
+
+                <h3>if constexpr</h3>
+                <pre><code>template&lt;typename T&gt;
+auto getValue(T t) {
+    if constexpr (std::is_pointer_v&lt;T&gt;) {
+        return *t;  // Dereference pointers
+    } else {
+        return t;   // Return value types directly
+    }
+}
+
+int x = 42;
+int* p = &amp;x;
+auto a = getValue(x);   // Returns 42
+auto b = getValue(p);   // Returns 42 (dereferenced)</code></pre>
+
+                <h3>constexpr Containers (C++20)</h3>
+                <pre><code>constexpr std::array&lt;int, 5&gt; arr = {1, 2, 3, 4, 5};
+constexpr int sum = std::accumulate(arr.begin(), arr.end(), 0);
+static_assert(sum == 15);
+
+// std::vector in constexpr (C++20)
+consteval auto makeVector() {
+    std::vector&lt;int&gt; v;
+    for (int i = 0; i &lt; 5; ++i) {
+        v.push_back(i * i);
+    }
+    return v;
+}
+
+constexpr auto vec = makeVector();  // Computed at compile-time</code></pre>
+            </section>
+
+            <section id="multithreading">
+                <h2>Multithreading</h2>
+                <p>Parallel execution with threads.</p>
+
+                <h3>std::thread</h3>
+                <pre><code>#include &lt;thread&gt;
+
+void task(int id) {
+    std::cout &lt;&lt; "Thread " &lt;&lt; id &lt;&lt; " running\n";
+}
+
+int main() {
+    std::thread t1(task, 1);
+    std::thread t2(task, 2);
+    
+    t1.join();  // Wait for t1 to finish
+    t2.join();  // Wait for t2 to finish
+    
+    // Or detach (run independently)
+    std::thread t3(task, 3);
+    t3.detach();  // t3 runs independently
+}</code></pre>
+
+                <h3>Mutexes for Synchronization</h3>
+                <pre><code>#include &lt;mutex&gt;
+
+std::mutex mtx;
+int sharedCounter = 0;
+
+void increment(int times) {
+    for (int i = 0; i &lt; times; ++i) {
+        std::lock_guard&lt;std::mutex&gt; lock(mtx);  // RAII lock
+        ++sharedCounter;
+    }
+}
+
+// Multiple threads can safely increment
+std::thread t1(increment, 10000);
+std::thread t2(increment, 10000);
+t1.join();
+t2.join();
+// sharedCounter == 20000</code></pre>
+
+                <h3>Avoiding Deadlocks</h3>
+                <pre><code>std::mutex m1, m2;
+
+void badOrder() {
+    std::lock_guard&lt;std::mutex&gt; l1(m1);
+    std::lock_guard&lt;std::mutex&gt; l2(m2);  // Potential deadlock!
+}
+
+void goodOrder() {
+    // Lock both at once
+    std::scoped_lock lock(m1, m2);  // C++17 - deadlock-free
+}
+
+// Or use unique_lock with std::lock
+void alsoGood() {
+    std::unique_lock&lt;std::mutex&gt; l1(m1, std::defer_lock);
+    std::unique_lock&lt;std::mutex&gt; l2(m2, std::defer_lock);
+    std::lock(l1, l2);  // Lock both atomically
+}</code></pre>
+
+                <h3>Condition Variables</h3>
+                <pre><code>#include &lt;condition_variable&gt;
+
+std::mutex mtx;
+std::condition_variable cv;
+bool ready = false;
+
+void worker() {
+    std::unique_lock&lt;std::mutex&gt; lock(mtx);
+    cv.wait(lock, [] { return ready; });  // Wait until ready
+    std::cout &lt;&lt; "Worker running\n";
+}
+
+void signal() {
+    {
+        std::lock_guard&lt;std::mutex&gt; lock(mtx);
+        ready = true;
+    }
+    cv.notify_one();  // Wake one waiting thread
+    // cv.notify_all();  // Wake all waiting threads
+}</code></pre>
+
+                <h3>Atomic Operations</h3>
+                <pre><code>#include &lt;atomic&gt;
+
+std::atomic&lt;int&gt; counter{0};
+
+void increment(int times) {
+    for (int i = 0; i &lt; times; ++i) {
+        ++counter;  // Atomic increment (no mutex needed)
+    }
+}
+
+// Atomic flag for spinlock
+std::atomic_flag lock = ATOMIC_FLAG_INIT;
+
+void spinlock_acquire() {
+    while (lock.test_and_set(std::memory_order_acquire)) {
+        // Spin
+    }
+}
+
+void spinlock_release() {
+    lock.clear(std::memory_order_release);
+}</code></pre>
+            </section>
+
+            <section id="async">
+                <h2>Async and Futures</h2>
+                <p>Higher-level asynchronous programming.</p>
+
+                <h3>std::async</h3>
+                <pre><code>#include &lt;future&gt;
+
+int compute(int x) {
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    return x * x;
+}
+
+int main() {
+    // Launch async task
+    std::future&lt;int&gt; result = std::async(std::launch::async, compute, 10);
+    
+    // Do other work...
+    std::cout &lt;&lt; "Computing...\n";
+    
+    // Get result (blocks if not ready)
+    int value = result.get();  // 100
+    std::cout &lt;&lt; "Result: " &lt;&lt; value &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>Launch Policies</h3>
+                <pre><code>// async: Run in new thread
+auto f1 = std::async(std::launch::async, task);
+
+// deferred: Run when get() is called (lazy)
+auto f2 = std::async(std::launch::deferred, task);
+
+// Default: Implementation decides
+auto f3 = std::async(task);</code></pre>
+
+                <h3>std::promise and std::future</h3>
+                <pre><code>void producer(std::promise&lt;int&gt;&amp; prom) {
+    int result = 42;  // Compute something
+    prom.set_value(result);  // Fulfill promise
+}
+
+void consumer(std::future&lt;int&gt;&amp; fut) {
+    int value = fut.get();  // Wait for value
+    std::cout &lt;&lt; "Got: " &lt;&lt; value &lt;&lt; "\n";
+}
+
+int main() {
+    std::promise&lt;int&gt; prom;
+    std::future&lt;int&gt; fut = prom.get_future();
+    
+    std::thread prod(producer, std::ref(prom));
+    std::thread cons(consumer, std::ref(fut));
+    
+    prod.join();
+    cons.join();
+}</code></pre>
+
+                <h3>std::packaged_task</h3>
+                <pre><code>// Wrap callable for async execution
+std::packaged_task&lt;int(int, int)&gt; task([](int a, int b) {
+    return a + b;
+});
+
+std::future&lt;int&gt; result = task.get_future();
+
+std::thread t(std::move(task), 2, 3);
+
+int sum = result.get();  // 5
+t.join();</code></pre>
+            </section>
+
+            <section id="modules">
+                <h2>C++20 Modules</h2>
+                <p>Modern replacement for #include headers.</p>
+
+                <h3>Module Interface</h3>
+                <pre><code>// math.cppm (module interface unit)
+export module math;
+
+export int add(int a, int b) {
+    return a + b;
+}
+
+export int multiply(int a, int b) {
+    return a * b;
+}
+
+// Non-exported (internal)
+int helper(int x) {
+    return x * x;
+}</code></pre>
+
+                <h3>Using Modules</h3>
+                <pre><code>// main.cpp
+import math;
+
+int main() {
+    int sum = add(3, 4);       // OK
+    int prod = multiply(2, 5); // OK
+    // helper(5);              // Error: not exported
+}</code></pre>
+
+                <h3>Module Partitions</h3>
+                <pre><code>// math-impl.cppm (partition)
+export module math:impl;
+
+export int addImpl(int a, int b) {
+    return a + b;
+}
+
+// math.cppm (primary interface)
+export module math;
+export import :impl;  // Re-export partition
+
+export int add(int a, int b) {
+    return addImpl(a, b);
+}</code></pre>
+
+                <h3>Benefits</h3>
+                <ul>
+                    <li><strong>Faster compilation</strong>: Modules are compiled once</li>
+                    <li><strong>No header guards needed</strong>: No multiple inclusion</li>
+                    <li><strong>Better encapsulation</strong>: Only exported symbols visible</li>
+                    <li><strong>No macro leakage</strong>: Macros don't leak across modules</li>
+                </ul>
+            </section>
+
+            <section id="coroutines">
+                <h2>C++20 Coroutines</h2>
+                <p>Functions that can suspend and resume execution.</p>
+
+                <h3>Generator Example</h3>
+                <pre><code>#include &lt;coroutine&gt;
+#include &lt;iostream&gt;
+
+template&lt;typename T&gt;
+struct Generator {
+    struct promise_type {
+        T current_value;
+        
+        Generator get_return_object() {
+            return Generator{Handle::from_promise(*this)};
+        }
+        std::suspend_always initial_suspend() { return {}; }
+        std::suspend_always final_suspend() noexcept { return {}; }
+        std::suspend_always yield_value(T value) {
+            current_value = value;
+            return {};
+        }
+        void return_void() {}
+        void unhandled_exception() { std::terminate(); }
+    };
+    
+    using Handle = std::coroutine_handle&lt;promise_type&gt;;
+    Handle handle;
+    
+    Generator(Handle h) : handle(h) {}
+    ~Generator() { if (handle) handle.destroy(); }
+    
+    T next() {
+        handle.resume();
+        return handle.promise().current_value;
+    }
+    
+    bool done() { return handle.done(); }
+};</code></pre>
+
+                <h3>Using the Generator</h3>
+                <pre><code>Generator&lt;int&gt; range(int start, int end) {
+    for (int i = start; i &lt; end; ++i) {
+        co_yield i;  // Suspend and yield value
+    }
+}
+
+int main() {
+    auto gen = range(0, 5);
+    while (!gen.done()) {
+        std::cout &lt;&lt; gen.next() &lt;&lt; " ";
+    }
+    // Output: 0 1 2 3 4
+}</code></pre>
+
+                <h3>Async Coroutine</h3>
+                <pre><code>// Simplified async/await pattern
+Task&lt;int&gt; fetchData(std::string url) {
+    auto response = co_await asyncHttpGet(url);
+    auto data = co_await parseJson(response);
+    co_return data.getValue();
+}
+
+// co_await suspends until result is ready
+// co_return returns value from coroutine</code></pre>
+
+                <h3>Coroutine Keywords</h3>
+                <ul>
+                    <li><code>co_await</code> - Suspend until awaitable is ready</li>
+                    <li><code>co_yield</code> - Suspend and yield a value</li>
+                    <li><code>co_return</code> - Complete and return final value</li>
+                </ul>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Implement a move-only class and demonstrate move semantics.</li>
+                    <li>Create a perfect forwarding factory function for any type.</li>
+                    <li>Write a variadic template function that prints all arguments.</li>
+                    <li>Use SFINAE to create a function that only accepts containers with .size().</li>
+                    <li>Define a C++20 concept for "Addable" types and use it.</li>
+                    <li>Write constexpr functions for compile-time string manipulation.</li>
+                    <li>Create a thread pool that processes tasks from a queue.</li>
+                    <li>Use std::async to parallelize a CPU-intensive computation.</li>
+                    <li>Implement a producer-consumer pattern with condition variables.</li>
+                    <li>Create a simple generator coroutine for Fibonacci numbers.</li>
+                    <li>Use atomic operations to implement a lock-free counter.</li>
+                    <li>Build a module-based library (if your compiler supports modules).</li>
+                    <li>Implement the CRTP pattern for static polymorphism.</li>
+                    <li>Use std::jthread (C++20) with stop tokens for cooperative cancellation.</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-09-memory.html" class="prev">Memory</a>
+                <a href="../index.html" class="next">Back to Home</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 10: Advanced C++</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

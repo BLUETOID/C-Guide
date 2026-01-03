@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 07: Object-Oriented Programming - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html" class="active">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#oop-concepts">OOP Concepts</a></li>
+                    <li><a href="#classes">Classes & Objects</a></li>
+                    <li><a href="#constructors">Constructors</a></li>
+                    <li><a href="#destructors">Destructors</a></li>
+                    <li><a href="#access-modifiers">Access Modifiers</a></li>
+                    <li><a href="#encapsulation">Encapsulation</a></li>
+                    <li><a href="#inheritance">Inheritance</a></li>
+                    <li><a href="#polymorphism">Polymorphism</a></li>
+                    <li><a href="#abstract-classes">Abstract Classes</a></li>
+                    <li><a href="#operator-overloading">Operator Overloading</a></li>
+                    <li><a href="#static-members">Static Members</a></li>
+                    <li><a href="#friend">Friend Functions</a></li>
+                    <li><a href="#solid">SOLID Principles</a></li>
+                    <li><a href="#design-patterns">Design Patterns</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 07</span>
+                <h1>Object-Oriented Programming</h1>
+                <p class="subtitle">Designing modular, reusable, and maintainable code with classes and objects</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>Core OOP concepts: encapsulation, inheritance, polymorphism</li>
+                    <li>How to create classes and objects</li>
+                    <li>Constructors, destructors, and the Rule of Three/Five</li>
+                    <li>Access modifiers and data hiding</li>
+                    <li>Inheritance hierarchies and virtual functions</li>
+                    <li>Abstract classes and interfaces</li>
+                    <li>Operator overloading</li>
+                    <li>Static members and friend functions</li>
+                    <li>SOLID principles for good design</li>
+                    <li>Introduction to common design patterns</li>
+                </ul>
+            </section>
+
+            <section id="oop-concepts">
+                <h2>OOP Core Concepts</h2>
+                <p>Object-Oriented Programming organizes code around objects that contain data and behavior.</p>
+
+                <div class="feature-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                    <div class="info-box note">
+                        <p class="info-box-title">Encapsulation</p>
+                        <p>Bundling data and methods together, hiding implementation details.</p>
+                    </div>
+                    <div class="info-box note">
+                        <p class="info-box-title">Inheritance</p>
+                        <p>Creating new classes based on existing ones, promoting code reuse.</p>
+                    </div>
+                    <div class="info-box note">
+                        <p class="info-box-title">Polymorphism</p>
+                        <p>Objects of different types responding to the same interface.</p>
+                    </div>
+                    <div class="info-box note">
+                        <p class="info-box-title">Abstraction</p>
+                        <p>Exposing essential features while hiding complexity.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="classes">
+                <h2>Classes and Objects</h2>
+                <p>A <strong>class</strong> is a blueprint; an <strong>object</strong> is an instance of that blueprint.</p>
+
+                <h3>Defining a Class</h3>
+                <pre><code>class Person {
+public:
+    // Member variables (attributes)
+    std::string name;
+    int age;
+    
+    // Member functions (methods)
+    void introduce() {
+        std::cout &lt;&lt; "Hi, I'm " &lt;&lt; name 
+                  &lt;&lt; ", " &lt;&lt; age &lt;&lt; " years old.\n";
+    }
+};
+
+// Creating objects
+Person alice;
+alice.name = "Alice";
+alice.age = 30;
+alice.introduce();  // Hi, I'm Alice, 30 years old.</code></pre>
+
+                <h3>Class vs Struct</h3>
+                <pre><code>// The only difference: default access
+class MyClass {
+    int x;  // private by default
+public:
+    int y;
+};
+
+struct MyStruct {
+    int x;  // public by default
+private:
+    int y;
+};
+
+// Convention:
+// - struct: simple data containers (POD)
+// - class: complex types with behavior</code></pre>
+
+                <h3>Member Functions</h3>
+                <pre><code>class Rectangle {
+public:
+    double width, height;
+    
+    // Method defined inside class (implicitly inline)
+    double area() {
+        return width * height;
+    }
+    
+    // Method declared in class, defined outside
+    double perimeter();
+};
+
+// Definition outside class
+double Rectangle::perimeter() {
+    return 2 * (width + height);
+}</code></pre>
+
+                <h3>The this Pointer</h3>
+                <pre><code>class Counter {
+private:
+    int count;
+public:
+    void setCount(int count) {
+        this-&gt;count = count;  // this-&gt; distinguishes member from parameter
+    }
+    
+    // Method chaining
+    Counter&amp; increment() {
+        count++;
+        return *this;  // Return self for chaining
+    }
+};
+
+Counter c;
+c.setCount(5).increment().increment();  // c.count = 7</code></pre>
+            </section>
+
+            <section id="constructors">
+                <h2>Constructors</h2>
+                <p>Special functions called when an object is created.</p>
+
+                <h3>Default Constructor</h3>
+                <pre><code>class Point {
+public:
+    int x, y;
+    
+    // Default constructor
+    Point() {
+        x = 0;
+        y = 0;
+    }
+};
+
+Point p;  // Calls default constructor
+// p.x = 0, p.y = 0</code></pre>
+
+                <h3>Parameterized Constructor</h3>
+                <pre><code>class Point {
+public:
+    int x, y;
+    
+    Point(int x, int y) {
+        this-&gt;x = x;
+        this-&gt;y = y;
+    }
+};
+
+Point p(10, 20);  // x = 10, y = 20</code></pre>
+
+                <h3>Member Initializer List</h3>
+                <pre><code>class Point {
+public:
+    int x, y;
+    const int id;  // Must be initialized in initializer list
+    
+    // Preferred: initializer list
+    Point(int x, int y, int id) : x(x), y(y), id(id) {
+        // Constructor body (optional)
+    }
+};
+
+// Required for:
+// - const members
+// - reference members
+// - base class initialization
+// - members without default constructor</code></pre>
+
+                <h3>Constructor Delegation (C++11)</h3>
+                <pre><code>class Rectangle {
+public:
+    double width, height;
+    
+    Rectangle() : Rectangle(1.0, 1.0) {}  // Delegates
+    
+    Rectangle(double size) : Rectangle(size, size) {}  // Delegates
+    
+    Rectangle(double w, double h) : width(w), height(h) {}  // Main
+};</code></pre>
+
+                <h3>Copy Constructor</h3>
+                <pre><code>class String {
+private:
+    char* data;
+    size_t length;
+    
+public:
+    // Copy constructor
+    String(const String&amp; other) {
+        length = other.length;
+        data = new char[length + 1];
+        strcpy(data, other.data);
+    }
+};
+
+String s1("Hello");
+String s2 = s1;    // Copy constructor called
+String s3(s1);     // Also copy constructor</code></pre>
+
+                <h3>Move Constructor (C++11)</h3>
+                <pre><code>class String {
+public:
+    // Move constructor
+    String(String&amp;&amp; other) noexcept {
+        data = other.data;
+        length = other.length;
+        other.data = nullptr;  // Leave source in valid state
+        other.length = 0;
+    }
+};
+
+String s1("Hello");
+String s2 = std::move(s1);  // Move constructor, s1 is now empty</code></pre>
+
+                <h3>Default and Delete (C++11)</h3>
+                <pre><code>class NonCopyable {
+public:
+    NonCopyable() = default;  // Use compiler-generated
+    
+    NonCopyable(const NonCopyable&amp;) = delete;  // Disable copy
+    NonCopyable&amp; operator=(const NonCopyable&amp;) = delete;
+};
+
+NonCopyable a;
+// NonCopyable b = a;  // Error: copy deleted</code></pre>
+            </section>
+
+            <section id="destructors">
+                <h2>Destructors</h2>
+                <p>Called when an object is destroyed. Used for cleanup.</p>
+
+                <pre><code>class FileHandler {
+private:
+    FILE* file;
+    
+public:
+    FileHandler(const char* filename) {
+        file = fopen(filename, "r");
+    }
+    
+    // Destructor
+    ~FileHandler() {
+        if (file) {
+            fclose(file);
+            std::cout &lt;&lt; "File closed\n";
+        }
+    }
+};
+
+void process() {
+    FileHandler fh("data.txt");
+    // Use file...
+}  // Destructor called here automatically</code></pre>
+
+                <h3>When Destructors Run</h3>
+                <ul>
+                    <li>Local objects: when going out of scope</li>
+                    <li>Dynamic objects: when <code>delete</code> is called</li>
+                    <li>Static objects: at program end</li>
+                    <li>Temporary objects: at end of expression</li>
+                </ul>
+
+                <h3>Rule of Three</h3>
+                <p>If you define any of these, you should define all three:</p>
+                <pre><code>class Resource {
+private:
+    int* data;
+    
+public:
+    // 1. Destructor
+    ~Resource() { delete[] data; }
+    
+    // 2. Copy constructor
+    Resource(const Resource&amp; other) {
+        data = new int[100];
+        std::copy(other.data, other.data + 100, data);
+    }
+    
+    // 3. Copy assignment operator
+    Resource&amp; operator=(const Resource&amp; other) {
+        if (this != &amp;other) {
+            delete[] data;
+            data = new int[100];
+            std::copy(other.data, other.data + 100, data);
+        }
+        return *this;
+    }
+};</code></pre>
+
+                <h3>Rule of Five (C++11)</h3>
+                <p>Also add move constructor and move assignment:</p>
+                <pre><code>class Resource {
+public:
+    // ... Three from above, plus:
+    
+    // 4. Move constructor
+    Resource(Resource&amp;&amp; other) noexcept : data(other.data) {
+        other.data = nullptr;
+    }
+    
+    // 5. Move assignment operator
+    Resource&amp; operator=(Resource&amp;&amp; other) noexcept {
+        if (this != &amp;other) {
+            delete[] data;
+            data = other.data;
+            other.data = nullptr;
+        }
+        return *this;
+    }
+};</code></pre>
+
+                <h3>Rule of Zero</h3>
+                <p>Best practice: use smart pointers and standard containers to avoid manual resource management.</p>
+                <pre><code>class Modern {
+private:
+    std::unique_ptr&lt;int[]&gt; data;
+    std::vector&lt;std::string&gt; names;
+    
+public:
+    // Compiler-generated defaults work correctly!
+    // No custom destructor, copy, or move needed
+};</code></pre>
+            </section>
+
+            <section id="access-modifiers">
+                <h2>Access Modifiers</h2>
+                <pre><code>class MyClass {
+public:      // Accessible from anywhere
+    int publicVar;
+    
+protected:   // Accessible from class and derived classes
+    int protectedVar;
+    
+private:     // Accessible only from within class
+    int privateVar;
+};</code></pre>
+
+                <h3>Access in Inheritance</h3>
+                <pre><code>class Base {
+public:    int a;
+protected: int b;
+private:   int c;
+};
+
+// Public inheritance (most common)
+class Derived1 : public Base {
+    // a is public, b is protected, c is inaccessible
+};
+
+// Protected inheritance
+class Derived2 : protected Base {
+    // a is protected, b is protected, c is inaccessible
+};
+
+// Private inheritance (rare)
+class Derived3 : private Base {
+    // a is private, b is private, c is inaccessible
+};</code></pre>
+            </section>
+
+            <section id="encapsulation">
+                <h2>Encapsulation</h2>
+                <p>Hide internal state and require all interaction through methods.</p>
+
+                <pre><code>class BankAccount {
+private:
+    double balance;  // Hidden state
+    std::string accountNumber;
+    
+public:
+    BankAccount(std::string num) : accountNumber(num), balance(0) {}
+    
+    // Getters (accessors)
+    double getBalance() const {
+        return balance;
+    }
+    
+    std::string getAccountNumber() const {
+        return accountNumber;
+    }
+    
+    // Setters (mutators) with validation
+    void deposit(double amount) {
+        if (amount &gt; 0) {
+            balance += amount;
+        }
+    }
+    
+    bool withdraw(double amount) {
+        if (amount &gt; 0 &amp;&amp; amount &lt;= balance) {
+            balance -= amount;
+            return true;
+        }
+        return false;
+    }
+};
+
+BankAccount acc("123456");
+acc.deposit(1000);
+// acc.balance = 999999;  // Error: private!
+acc.withdraw(500);
+std::cout &lt;&lt; acc.getBalance();  // 500</code></pre>
+
+                <h3>Benefits of Encapsulation</h3>
+                <ul>
+                    <li>Control over data (validation in setters)</li>
+                    <li>Flexibility to change implementation</li>
+                    <li>Reduced complexity for users</li>
+                    <li>Better maintainability</li>
+                </ul>
+            </section>
+
+            <section id="inheritance">
+                <h2>Inheritance</h2>
+                <p>Create new classes based on existing ones.</p>
+
+                <pre><code>// Base class (parent)
+class Animal {
+protected:
+    std::string name;
+    
+public:
+    Animal(std::string n) : name(n) {}
+    
+    void eat() {
+        std::cout &lt;&lt; name &lt;&lt; " is eating.\n";
+    }
+};
+
+// Derived class (child)
+class Dog : public Animal {
+public:
+    Dog(std::string n) : Animal(n) {}  // Call base constructor
+    
+    void bark() {
+        std::cout &lt;&lt; name &lt;&lt; " says Woof!\n";
+    }
+};
+
+Dog dog("Buddy");
+dog.eat();   // Inherited from Animal
+dog.bark();  // Defined in Dog</code></pre>
+
+                <h3>Constructor/Destructor Order</h3>
+                <pre><code>class Base {
+public:
+    Base()  { std::cout &lt;&lt; "Base constructed\n"; }
+    ~Base() { std::cout &lt;&lt; "Base destroyed\n"; }
+};
+
+class Derived : public Base {
+public:
+    Derived()  { std::cout &lt;&lt; "Derived constructed\n"; }
+    ~Derived() { std::cout &lt;&lt; "Derived destroyed\n"; }
+};
+
+Derived d;
+// Output:
+// Base constructed
+// Derived constructed
+// Derived destroyed
+// Base destroyed</code></pre>
+
+                <h3>Multiple Inheritance</h3>
+                <pre><code>class Flyable {
+public:
+    void fly() { std::cout &lt;&lt; "Flying\n"; }
+};
+
+class Swimmable {
+public:
+    void swim() { std::cout &lt;&lt; "Swimming\n"; }
+};
+
+class Duck : public Flyable, public Swimmable {
+public:
+    void quack() { std::cout &lt;&lt; "Quack!\n"; }
+};
+
+Duck d;
+d.fly();   // From Flyable
+d.swim();  // From Swimmable
+d.quack(); // From Duck</code></pre>
+
+                <h3>Diamond Problem</h3>
+                <pre><code>class Animal { public: int age; };
+class Bird : public Animal {};
+class Fish : public Animal {};
+
+// Diamond inheritance
+class FlyingFish : public Bird, public Fish {
+    // Has TWO copies of Animal!
+    // bird.age and fish.age are different
+};
+
+// Solution: Virtual inheritance
+class Bird : virtual public Animal {};
+class Fish : virtual public Animal {};
+class FlyingFish : public Bird, public Fish {
+    // Only ONE copy of Animal
+};</code></pre>
+            </section>
+
+            <section id="polymorphism">
+                <h2>Polymorphism</h2>
+                <p>Objects of different types respond to the same interface.</p>
+
+                <h3>Virtual Functions</h3>
+                <pre><code>class Shape {
+public:
+    virtual double area() const {
+        return 0;
+    }
+    
+    virtual ~Shape() {}  // Virtual destructor!
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    
+    double area() const override {  // override keyword (C++11)
+        return 3.14159 * radius * radius;
+    }
+};
+
+class Rectangle : public Shape {
+private:
+    double width, height;
+public:
+    Rectangle(double w, double h) : width(w), height(h) {}
+    
+    double area() const override {
+        return width * height;
+    }
+};
+
+// Polymorphic behavior
+void printArea(const Shape&amp; shape) {
+    std::cout &lt;&lt; "Area: " &lt;&lt; shape.area() &lt;&lt; "\n";
+}
+
+Circle c(5);
+Rectangle r(4, 6);
+printArea(c);  // Area: 78.5398
+printArea(r);  // Area: 24</code></pre>
+
+                <h3>Virtual Destructor</h3>
+                <pre><code>class Base {
+public:
+    virtual ~Base() {
+        std::cout &lt;&lt; "Base destroyed\n";
+    }
+};
+
+class Derived : public Base {
+private:
+    int* data;
+public:
+    Derived() : data(new int[100]) {}
+    ~Derived() override {
+        delete[] data;
+        std::cout &lt;&lt; "Derived destroyed\n";
+    }
+};
+
+// Without virtual destructor, this would leak memory!
+Base* ptr = new Derived();
+delete ptr;  // Calls both destructors correctly</code></pre>
+
+                <h3>override and final (C++11)</h3>
+                <pre><code>class Base {
+public:
+    virtual void foo() {}
+    virtual void bar() final {}  // Can't override
+};
+
+class Derived : public Base {
+public:
+    void foo() override {}       // Correctly overrides
+    // void foo(int) override {} // Error: doesn't match base
+    // void bar() override {}    // Error: bar is final
+};
+
+class Final final : public Base {
+    // This class can't be inherited from
+};</code></pre>
+            </section>
+
+            <section id="abstract-classes">
+                <h2>Abstract Classes and Interfaces</h2>
+                <p>Abstract classes have at least one pure virtual function and cannot be instantiated.</p>
+
+                <pre><code>class Shape {
+public:
+    // Pure virtual function (= 0)
+    virtual double area() const = 0;
+    virtual double perimeter() const = 0;
+    
+    virtual ~Shape() = default;
+};
+
+// Shape s;  // Error: can't instantiate abstract class
+
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    
+    double area() const override {
+        return 3.14159 * radius * radius;
+    }
+    
+    double perimeter() const override {
+        return 2 * 3.14159 * radius;
+    }
+};</code></pre>
+
+                <h3>Interface (Pure Abstract Class)</h3>
+                <pre><code>// Interface: all pure virtual, no data
+class Drawable {
+public:
+    virtual void draw() const = 0;
+    virtual ~Drawable() = default;
+};
+
+class Printable {
+public:
+    virtual void print() const = 0;
+    virtual ~Printable() = default;
+};
+
+// Implement multiple interfaces
+class Document : public Drawable, public Printable {
+public:
+    void draw() const override {
+        std::cout &lt;&lt; "Drawing document\n";
+    }
+    
+    void print() const override {
+        std::cout &lt;&lt; "Printing document\n";
+    }
+};</code></pre>
+            </section>
+
+            <section id="operator-overloading">
+                <h2>Operator Overloading</h2>
+                <p>Define custom behavior for operators with your classes.</p>
+
+                <h3>Arithmetic Operators</h3>
+                <pre><code>class Vector2D {
+public:
+    double x, y;
+    
+    Vector2D(double x = 0, double y = 0) : x(x), y(y) {}
+    
+    // Addition
+    Vector2D operator+(const Vector2D&amp; other) const {
+        return Vector2D(x + other.x, y + other.y);
+    }
+    
+    // Subtraction
+    Vector2D operator-(const Vector2D&amp; other) const {
+        return Vector2D(x - other.x, y - other.y);
+    }
+    
+    // Scalar multiplication
+    Vector2D operator*(double scalar) const {
+        return Vector2D(x * scalar, y * scalar);
+    }
+};
+
+Vector2D a(1, 2), b(3, 4);
+Vector2D c = a + b;  // (4, 6)
+Vector2D d = a * 2;  // (2, 4)</code></pre>
+
+                <h3>Comparison Operators</h3>
+                <pre><code>class Point {
+public:
+    int x, y;
+    
+    bool operator==(const Point&amp; other) const {
+        return x == other.x &amp;&amp; y == other.y;
+    }
+    
+    bool operator!=(const Point&amp; other) const {
+        return !(*this == other);
+    }
+    
+    bool operator&lt;(const Point&amp; other) const {
+        if (x != other.x) return x &lt; other.x;
+        return y &lt; other.y;
+    }
+    
+    // C++20: spaceship operator
+    auto operator&lt;=&gt;(const Point&amp;) const = default;
+};</code></pre>
+
+                <h3>Stream Operators</h3>
+                <pre><code>class Person {
+public:
+    std::string name;
+    int age;
+    
+    // Output operator (friend function)
+    friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Person&amp; p) {
+        os &lt;&lt; p.name &lt;&lt; " (" &lt;&lt; p.age &lt;&lt; ")";
+        return os;
+    }
+    
+    // Input operator
+    friend std::istream&amp; operator&gt;&gt;(std::istream&amp; is, Person&amp; p) {
+        is &gt;&gt; p.name &gt;&gt; p.age;
+        return is;
+    }
+};
+
+Person p{"Alice", 30};
+std::cout &lt;&lt; p &lt;&lt; "\n";  // Alice (30)</code></pre>
+
+                <h3>Subscript Operator</h3>
+                <pre><code>class Array {
+private:
+    int* data;
+    size_t size;
+    
+public:
+    int&amp; operator[](size_t index) {
+        return data[index];
+    }
+    
+    const int&amp; operator[](size_t index) const {
+        return data[index];
+    }
+};
+
+Array arr;
+arr[0] = 42;
+int x = arr[0];</code></pre>
+
+                <h3>Function Call Operator (Functor)</h3>
+                <pre><code>class Multiplier {
+private:
+    int factor;
+public:
+    Multiplier(int f) : factor(f) {}
+    
+    int operator()(int x) const {
+        return x * factor;
+    }
+};
+
+Multiplier times3(3);
+std::cout &lt;&lt; times3(10);  // 30
+
+// Useful with algorithms
+std::vector&lt;int&gt; nums = {1, 2, 3, 4, 5};
+std::transform(nums.begin(), nums.end(), nums.begin(), Multiplier(2));</code></pre>
+            </section>
+
+            <section id="static-members">
+                <h2>Static Members</h2>
+                <p>Members shared by all instances of a class.</p>
+
+                <pre><code>class Counter {
+private:
+    static int count;  // Declaration
+    int id;
+    
+public:
+    Counter() : id(++count) {}
+    
+    static int getCount() {
+        return count;
+    }
+    
+    int getId() const { return id; }
+};
+
+// Definition (required, usually in .cpp file)
+int Counter::count = 0;
+
+Counter a, b, c;
+std::cout &lt;&lt; Counter::getCount();  // 3
+std::cout &lt;&lt; a.getId();            // 1
+std::cout &lt;&lt; c.getId();            // 3</code></pre>
+
+                <h3>Static Methods</h3>
+                <pre><code>class Math {
+public:
+    static double pi() { return 3.14159265359; }
+    
+    static int max(int a, int b) {
+        return (a &gt; b) ? a : b;
+    }
+    
+    // Can't access non-static members!
+    // static void bad() { return this-&gt;x; }  // Error
+};
+
+double p = Math::pi();
+int m = Math::max(5, 10);</code></pre>
+
+                <h3>Static Const Members</h3>
+                <pre><code>class Config {
+public:
+    static const int MAX_SIZE = 100;           // OK for integral
+    static constexpr double PI = 3.14159;      // C++11 for non-integral
+    static const std::string DEFAULT_NAME;     // Declared here
+};
+
+// Defined in .cpp
+const std::string Config::DEFAULT_NAME = "Default";</code></pre>
+            </section>
+
+            <section id="friend">
+                <h2>Friend Functions and Classes</h2>
+                <p>Friends can access private and protected members.</p>
+
+                <h3>Friend Function</h3>
+                <pre><code>class Box {
+private:
+    double width;
+    
+public:
+    Box(double w) : width(w) {}
+    
+    // Friend function declaration
+    friend void printWidth(const Box&amp; b);
+    friend Box operator+(const Box&amp; a, const Box&amp; b);
+};
+
+// Friend function definition
+void printWidth(const Box&amp; b) {
+    std::cout &lt;&lt; "Width: " &lt;&lt; b.width &lt;&lt; "\n";  // Can access private
+}
+
+Box operator+(const Box&amp; a, const Box&amp; b) {
+    return Box(a.width + b.width);
+}</code></pre>
+
+                <h3>Friend Class</h3>
+                <pre><code>class Engine {
+private:
+    int horsepower;
+    friend class Car;  // Car can access Engine's private members
+    
+public:
+    Engine(int hp) : horsepower(hp) {}
+};
+
+class Car {
+private:
+    Engine engine;
+    
+public:
+    Car(int hp) : engine(hp) {}
+    
+    void showPower() {
+        std::cout &lt;&lt; "HP: " &lt;&lt; engine.horsepower;  // OK: friend
+    }
+};</code></pre>
+
+                <div class="info-box warning">
+                    <p class="info-box-title">Use Friends Sparingly</p>
+                    <p>Friend breaks encapsulation. Use it only when necessary, like for operator overloading that needs private access.</p>
+                </div>
+            </section>
+
+            <section id="solid">
+                <h2>SOLID Principles</h2>
+                <p>Five principles for better object-oriented design.</p>
+
+                <h3>S - Single Responsibility</h3>
+                <p>A class should have only one reason to change.</p>
+                <pre><code>// Bad: Multiple responsibilities
+class User {
+    void saveToDatabase();
+    void sendEmail();
+    void generateReport();
+};
+
+// Good: Single responsibility
+class User { /* user data */ };
+class UserRepository { void save(User&amp; u); };
+class EmailService { void send(User&amp; u, std::string msg); };
+class ReportGenerator { void generate(User&amp; u); };</code></pre>
+
+                <h3>O - Open/Closed</h3>
+                <p>Open for extension, closed for modification.</p>
+                <pre><code>// Use polymorphism to extend without modifying
+class Shape {
+public:
+    virtual double area() const = 0;
+};
+
+// Add new shapes without changing existing code
+class Circle : public Shape { /* ... */ };
+class Rectangle : public Shape { /* ... */ };
+class Triangle : public Shape { /* ... */ };  // New! No changes elsewhere</code></pre>
+
+                <h3>L - Liskov Substitution</h3>
+                <p>Subtypes must be substitutable for their base types.</p>
+                <pre><code>// Bad: Square violates Rectangle's invariants
+class Rectangle {
+public:
+    virtual void setWidth(double w) { width = w; }
+    virtual void setHeight(double h) { height = h; }
+};
+
+class Square : public Rectangle {
+    void setWidth(double w) override { width = height = w; }  // Breaks expectations!
+};
+
+// Better: Use composition or separate hierarchies</code></pre>
+
+                <h3>I - Interface Segregation</h3>
+                <p>Clients shouldn't depend on interfaces they don't use.</p>
+                <pre><code>// Bad: Fat interface
+class Worker {
+    virtual void work() = 0;
+    virtual void eat() = 0;
+    virtual void sleep() = 0;
+};
+
+// Good: Segregated interfaces
+class Workable { virtual void work() = 0; };
+class Eatable { virtual void eat() = 0; };
+class Sleepable { virtual void sleep() = 0; };
+
+class Human : public Workable, public Eatable, public Sleepable { };
+class Robot : public Workable { };  // Robots don't eat or sleep</code></pre>
+
+                <h3>D - Dependency Inversion</h3>
+                <p>Depend on abstractions, not concretions.</p>
+                <pre><code>// Bad: Depends on concrete class
+class Report {
+    MySQLDatabase db;  // Tightly coupled
+};
+
+// Good: Depends on abstraction
+class Database {
+public:
+    virtual void save(std::string data) = 0;
+};
+
+class Report {
+    Database&amp; db;  // Can use any database
+public:
+    Report(Database&amp; database) : db(database) {}
+};</code></pre>
+            </section>
+
+            <section id="design-patterns">
+                <h2>Design Patterns Introduction</h2>
+                <p>Reusable solutions to common design problems.</p>
+
+                <h3>Singleton</h3>
+                <p>Ensure only one instance exists.</p>
+                <pre><code>class Logger {
+private:
+    static Logger* instance;
+    Logger() {}  // Private constructor
+    
+public:
+    static Logger&amp; getInstance() {
+        static Logger instance;  // Thread-safe in C++11
+        return instance;
+    }
+    
+    void log(const std::string&amp; msg) {
+        std::cout &lt;&lt; "[LOG] " &lt;&lt; msg &lt;&lt; "\n";
+    }
+    
+    // Delete copy operations
+    Logger(const Logger&amp;) = delete;
+    Logger&amp; operator=(const Logger&amp;) = delete;
+};
+
+Logger::getInstance().log("Hello!");</code></pre>
+
+                <h3>Factory</h3>
+                <p>Create objects without specifying exact class.</p>
+                <pre><code>class Shape {
+public:
+    virtual void draw() = 0;
+    virtual ~Shape() = default;
+};
+
+class Circle : public Shape {
+    void draw() override { std::cout &lt;&lt; "Drawing circle\n"; }
+};
+
+class Rectangle : public Shape {
+    void draw() override { std::cout &lt;&lt; "Drawing rectangle\n"; }
+};
+
+class ShapeFactory {
+public:
+    static std::unique_ptr&lt;Shape&gt; create(const std::string&amp; type) {
+        if (type == "circle") return std::make_unique&lt;Circle&gt;();
+        if (type == "rectangle") return std::make_unique&lt;Rectangle&gt;();
+        return nullptr;
+    }
+};
+
+auto shape = ShapeFactory::create("circle");
+shape-&gt;draw();</code></pre>
+
+                <h3>Observer</h3>
+                <p>Notify multiple objects about state changes.</p>
+                <pre><code>class Observer {
+public:
+    virtual void update(int value) = 0;
+};
+
+class Subject {
+    std::vector&lt;Observer*&gt; observers;
+    int state;
+    
+public:
+    void attach(Observer* o) { observers.push_back(o); }
+    
+    void setState(int s) {
+        state = s;
+        notify();
+    }
+    
+    void notify() {
+        for (auto* o : observers) {
+            o-&gt;update(state);
+        }
+    }
+};</code></pre>
+
+                <div class="info-box note">
+                    <p class="info-box-title">Note</p>
+                    <p>Design patterns are a deep topic. Consider studying the classic "Gang of Four" book for comprehensive coverage.</p>
+                </div>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Create a <code>BankAccount</code> class with deposit, withdraw, and balance checking.</li>
+                    <li>Implement a <code>Shape</code> hierarchy with <code>Circle</code>, <code>Rectangle</code>, and <code>Triangle</code>.</li>
+                    <li>Write a <code>Fraction</code> class with operator overloading for +, -, *, /.</li>
+                    <li>Create a <code>String</code> class that manages its own memory (Rule of Five).</li>
+                    <li>Implement an <code>Employee</code> hierarchy with different types of employees.</li>
+                    <li>Create a simple <code>LinkedList</code> class with iterator support.</li>
+                    <li>Implement the Factory pattern for creating different types of documents.</li>
+                    <li>Create a <code>Matrix</code> class with operator overloading.</li>
+                    <li>Implement the Observer pattern for an event system.</li>
+                    <li>Create an interface-based plugin system.</li>
+                    <li>Write a <code>SmartArray</code> class that acts like a simple vector.</li>
+                    <li>Implement a class hierarchy that follows SOLID principles.</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-06-pointers.html" class="prev">Pointers</a>
+                <a href="chapter-08-stl.html" class="next">STL</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 07: Object-Oriented Programming</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

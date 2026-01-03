@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 09: Memory Management - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html" class="active">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#memory-model">Memory Model</a></li>
+                    <li><a href="#stack-heap">Stack vs Heap</a></li>
+                    <li><a href="#new-delete">new and delete</a></li>
+                    <li><a href="#raii">RAII</a></li>
+                    <li><a href="#unique-ptr">unique_ptr</a></li>
+                    <li><a href="#shared-ptr">shared_ptr</a></li>
+                    <li><a href="#weak-ptr">weak_ptr</a></li>
+                    <li><a href="#custom-deleters">Custom Deleters</a></li>
+                    <li><a href="#memory-leaks">Memory Leaks</a></li>
+                    <li><a href="#memory-tools">Memory Tools</a></li>
+                    <li><a href="#best-practices">Best Practices</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 09</span>
+                <h1>Memory Management</h1>
+                <p class="subtitle">Understanding and mastering C++ memory for safe, efficient programs</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>The C++ memory model: stack, heap, static, code segments</li>
+                    <li>Stack vs heap allocation and their trade-offs</li>
+                    <li>Dynamic memory with new and delete</li>
+                    <li>RAII: Resource Acquisition Is Initialization</li>
+                    <li>Smart pointers: unique_ptr, shared_ptr, weak_ptr</li>
+                    <li>Custom deleters for specialized cleanup</li>
+                    <li>Detecting and preventing memory leaks</li>
+                    <li>Memory debugging tools</li>
+                    <li>Best practices for modern C++ memory management</li>
+                </ul>
+            </section>
+
+            <section id="memory-model">
+                <h2>C++ Memory Model</h2>
+                <p>A C++ program's memory is divided into several regions.</p>
+
+                <div class="memory-diagram" style="font-family: monospace; background: var(--color-bg-tertiary); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+<pre>High Memory
+┌─────────────────────────┐
+│         Stack           │ ← Local variables, function calls
+│           ↓             │   (grows downward)
+│                         │
+│           ↑             │   (grows upward)
+│          Heap           │ ← Dynamic allocation (new/malloc)
+├─────────────────────────┤
+│     BSS (Uninitialized) │ ← Uninitialized global/static
+├─────────────────────────┤
+│    Data (Initialized)   │ ← Initialized global/static
+├─────────────────────────┤
+│         Code            │ ← Program instructions
+└─────────────────────────┘
+Low Memory</pre>
+                </div>
+
+                <h3>Storage Duration</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Duration</th>
+                        <th>Location</th>
+                        <th>Lifetime</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td>Automatic</td>
+                        <td>Stack</td>
+                        <td>Scope-based</td>
+                        <td><code>int x;</code></td>
+                    </tr>
+                    <tr>
+                        <td>Static</td>
+                        <td>Data segment</td>
+                        <td>Program lifetime</td>
+                        <td><code>static int x;</code></td>
+                    </tr>
+                    <tr>
+                        <td>Dynamic</td>
+                        <td>Heap</td>
+                        <td>Manual (new/delete)</td>
+                        <td><code>int* p = new int;</code></td>
+                    </tr>
+                    <tr>
+                        <td>Thread</td>
+                        <td>TLS</td>
+                        <td>Thread lifetime</td>
+                        <td><code>thread_local int x;</code></td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="stack-heap">
+                <h2>Stack vs Heap</h2>
+
+                <h3>Stack Allocation</h3>
+                <pre><code>void function() {
+    int a = 10;              // Stack
+    double b = 3.14;         // Stack
+    int arr[100];            // Stack (100 ints)
+    std::string str = "Hi";  // Stack (but string's data is on heap)
+}  // All stack variables automatically destroyed here</code></pre>
+
+                <h3>Heap Allocation</h3>
+                <pre><code>void function() {
+    int* ptr = new int(42);       // Heap allocation
+    int* arr = new int[1000];     // Heap array
+    
+    // ... use ptr and arr ...
+    
+    delete ptr;        // Manual cleanup required
+    delete[] arr;      // Use delete[] for arrays
+}</code></pre>
+
+                <h3>Comparison</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Stack</th>
+                        <th>Heap</th>
+                    </tr>
+                    <tr>
+                        <td>Speed</td>
+                        <td>Very fast (pointer bump)</td>
+                        <td>Slower (memory search)</td>
+                    </tr>
+                    <tr>
+                        <td>Size Limit</td>
+                        <td>Limited (1-8 MB typical)</td>
+                        <td>Large (available RAM)</td>
+                    </tr>
+                    <tr>
+                        <td>Lifetime</td>
+                        <td>Automatic (scope-based)</td>
+                        <td>Manual (new/delete)</td>
+                    </tr>
+                    <tr>
+                        <td>Size Known</td>
+                        <td>Must be compile-time</td>
+                        <td>Can be runtime</td>
+                    </tr>
+                    <tr>
+                        <td>Fragmentation</td>
+                        <td>None</td>
+                        <td>Possible</td>
+                    </tr>
+                    <tr>
+                        <td>Thread Safety</td>
+                        <td>Thread-local</td>
+                        <td>Shared (needs sync)</td>
+                    </tr>
+                </table>
+
+                <h3>When to Use Each</h3>
+                <pre><code>// Stack: Small, fixed-size, local lifetime
+void processData() {
+    int count = 0;
+    double values[10];
+    std::array&lt;int, 100&gt; buffer;
+}
+
+// Heap: Large, dynamic size, or outlives function
+std::vector&lt;int&gt;* createLargeVector() {
+    return new std::vector&lt;int&gt;(1000000);  // 1M ints
+}
+
+// Heap: Polymorphism
+std::unique_ptr&lt;Shape&gt; createShape(const std::string&amp; type) {
+    if (type == "circle") return std::make_unique&lt;Circle&gt;();
+    return std::make_unique&lt;Rectangle&gt;();
+}</code></pre>
+            </section>
+
+            <section id="new-delete">
+                <h2>new and delete</h2>
+                <p>C++ operators for dynamic memory allocation.</p>
+
+                <h3>Basic Usage</h3>
+                <pre><code>// Single object
+int* ptr = new int;          // Uninitialized
+int* ptr2 = new int(42);     // Initialized to 42
+int* ptr3 = new int{42};     // Uniform initialization (C++11)
+
+delete ptr;
+delete ptr2;
+delete ptr3;
+
+// Arrays
+int* arr = new int[10];      // Array of 10 ints
+int* arr2 = new int[10]{};   // Zero-initialized
+int* arr3 = new int[5]{1, 2, 3};  // Partial init
+
+delete[] arr;   // Must use delete[] for arrays!
+delete[] arr2;
+delete[] arr3;</code></pre>
+
+                <h3>new vs malloc</h3>
+                <pre><code>// new (C++)
+int* p = new int(42);       // Typed, calls constructor
+delete p;                    // Calls destructor
+
+// malloc (C - avoid in C++)
+int* q = (int*)malloc(sizeof(int));  // Untyped, no constructor
+*q = 42;
+free(q);                     // No destructor
+
+// For objects, new/delete are essential
+MyClass* obj = new MyClass();  // Constructor called
+delete obj;                     // Destructor called</code></pre>
+
+                <h3>Placement new</h3>
+                <pre><code>#include &lt;new&gt;
+
+// Allocate memory without constructing
+char buffer[sizeof(MyClass)];
+
+// Construct object at specific location
+MyClass* obj = new (buffer) MyClass();
+
+// Must manually call destructor (no delete!)
+obj-&gt;~MyClass();</code></pre>
+
+                <h3>Handling Allocation Failure</h3>
+                <pre><code>// Default: throws std::bad_alloc
+try {
+    int* huge = new int[1000000000000];
+} catch (const std::bad_alloc&amp; e) {
+    std::cerr &lt;&lt; "Allocation failed: " &lt;&lt; e.what() &lt;&lt; "\n";
+}
+
+// nothrow version: returns nullptr
+int* ptr = new (std::nothrow) int[1000000000000];
+if (ptr == nullptr) {
+    std::cerr &lt;&lt; "Allocation failed\n";
+}</code></pre>
+            </section>
+
+            <section id="raii">
+                <h2>RAII: Resource Acquisition Is Initialization</h2>
+                <p>A C++ idiom where resource lifetime is tied to object lifetime.</p>
+
+                <h3>The Problem Without RAII</h3>
+                <pre><code>void riskyFunction() {
+    int* data = new int[1000];
+    
+    if (someCondition()) {
+        return;  // Memory leak!
+    }
+    
+    if (anotherCondition()) {
+        throw std::runtime_error("Error");  // Memory leak!
+    }
+    
+    delete[] data;  // Only reached in happy path
+}</code></pre>
+
+                <h3>RAII Solution</h3>
+                <pre><code>class IntArray {
+private:
+    int* data;
+    size_t size;
+    
+public:
+    IntArray(size_t n) : data(new int[n]), size(n) {}
+    
+    ~IntArray() {
+        delete[] data;  // Always runs, even on exception
+    }
+    
+    int&amp; operator[](size_t i) { return data[i]; }
+};
+
+void safeFunction() {
+    IntArray arr(1000);  // Resource acquired in constructor
+    
+    if (someCondition()) {
+        return;  // Destructor called, memory freed
+    }
+    
+    if (anotherCondition()) {
+        throw std::runtime_error("Error");  // Destructor called
+    }
+    
+}  // Destructor called, memory freed</code></pre>
+
+                <h3>RAII for Various Resources</h3>
+                <pre><code>// File handle
+class File {
+    FILE* fp;
+public:
+    File(const char* name) : fp(fopen(name, "r")) {
+        if (!fp) throw std::runtime_error("Can't open file");
+    }
+    ~File() { if (fp) fclose(fp); }
+};
+
+// Mutex lock
+class LockGuard {
+    std::mutex&amp; mtx;
+public:
+    LockGuard(std::mutex&amp; m) : mtx(m) { mtx.lock(); }
+    ~LockGuard() { mtx.unlock(); }
+};
+
+// Standard library provides these!
+// std::ifstream, std::lock_guard, std::unique_ptr, etc.</code></pre>
+
+                <div class="info-box tip">
+                    <p class="info-box-title">Key Insight</p>
+                    <p>RAII leverages C++'s guarantee that destructors run when objects go out of scope, even during stack unwinding from exceptions.</p>
+                </div>
+            </section>
+
+            <section id="unique-ptr">
+                <h2>std::unique_ptr</h2>
+                <p>Exclusive ownership smart pointer. One owner, automatic cleanup.</p>
+
+                <h3>Creating unique_ptr</h3>
+                <pre><code>#include &lt;memory&gt;
+
+// Preferred: make_unique (C++14)
+auto ptr = std::make_unique&lt;int&gt;(42);
+auto arr = std::make_unique&lt;int[]&gt;(10);  // Array
+
+// Direct construction
+std::unique_ptr&lt;int&gt; ptr2(new int(42));
+
+// Default: nullptr
+std::unique_ptr&lt;int&gt; empty;</code></pre>
+
+                <h3>Using unique_ptr</h3>
+                <pre><code>auto ptr = std::make_unique&lt;int&gt;(42);
+
+// Access like raw pointer
+*ptr = 100;              // Dereference
+std::cout &lt;&lt; *ptr;       // 100
+
+// Get raw pointer (don't delete it!)
+int* raw = ptr.get();
+
+// Check if valid
+if (ptr) {
+    std::cout &lt;&lt; "Valid\n";
+}
+
+// Release ownership (returns raw pointer)
+int* released = ptr.release();
+// ptr is now nullptr, you own released
+delete released;
+
+// Reset (delete current, optionally set new)
+ptr.reset();              // Delete and set to nullptr
+ptr.reset(new int(50));   // Delete old, own new</code></pre>
+
+                <h3>Ownership Transfer</h3>
+                <pre><code>auto ptr1 = std::make_unique&lt;int&gt;(42);
+
+// Can't copy (deleted copy constructor)
+// auto ptr2 = ptr1;  // Error!
+
+// Can move
+auto ptr2 = std::move(ptr1);
+// ptr1 is now nullptr, ptr2 owns the data
+
+// Transfer to function
+void consume(std::unique_ptr&lt;int&gt; ptr) {
+    // ptr owns the data here
+}  // Data deleted when function ends
+
+auto ptr = std::make_unique&lt;int&gt;(42);
+consume(std::move(ptr));  // ptr is now nullptr</code></pre>
+
+                <h3>unique_ptr with Classes</h3>
+                <pre><code>class Widget {
+public:
+    Widget() { std::cout &lt;&lt; "Created\n"; }
+    ~Widget() { std::cout &lt;&lt; "Destroyed\n"; }
+    void doWork() { std::cout &lt;&lt; "Working\n"; }
+};
+
+void example() {
+    auto widget = std::make_unique&lt;Widget&gt;();
+    widget-&gt;doWork();
+    
+    // Widget automatically destroyed when widget goes out of scope
+}</code></pre>
+
+                <h3>unique_ptr for Polymorphism</h3>
+                <pre><code>class Shape {
+public:
+    virtual void draw() = 0;
+    virtual ~Shape() = default;
+};
+
+class Circle : public Shape {
+    void draw() override { std::cout &lt;&lt; "Circle\n"; }
+};
+
+std::unique_ptr&lt;Shape&gt; createShape() {
+    return std::make_unique&lt;Circle&gt;();
+}
+
+void useShapes() {
+    std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt; shapes;
+    shapes.push_back(std::make_unique&lt;Circle&gt;());
+    
+    for (const auto&amp; shape : shapes) {
+        shape-&gt;draw();
+    }
+}  // All shapes automatically deleted</code></pre>
+            </section>
+
+            <section id="shared-ptr">
+                <h2>std::shared_ptr</h2>
+                <p>Shared ownership smart pointer with reference counting.</p>
+
+                <h3>Creating shared_ptr</h3>
+                <pre><code>#include &lt;memory&gt;
+
+// Preferred: make_shared (more efficient)
+auto ptr = std::make_shared&lt;int&gt;(42);
+
+// Direct construction
+std::shared_ptr&lt;int&gt; ptr2(new int(42));
+
+// From unique_ptr
+std::unique_ptr&lt;int&gt; unique = std::make_unique&lt;int&gt;(42);
+std::shared_ptr&lt;int&gt; shared = std::move(unique);</code></pre>
+
+                <h3>Shared Ownership</h3>
+                <pre><code>auto ptr1 = std::make_shared&lt;int&gt;(42);
+std::cout &lt;&lt; ptr1.use_count();  // 1
+
+auto ptr2 = ptr1;  // Copy (not move!)
+std::cout &lt;&lt; ptr1.use_count();  // 2
+std::cout &lt;&lt; ptr2.use_count();  // 2
+
+{
+    auto ptr3 = ptr1;
+    std::cout &lt;&lt; ptr1.use_count();  // 3
+}  // ptr3 destroyed
+
+std::cout &lt;&lt; ptr1.use_count();  // 2
+
+ptr1.reset();
+std::cout &lt;&lt; ptr2.use_count();  // 1
+
+// Data deleted when last shared_ptr is destroyed</code></pre>
+
+                <h3>shared_ptr for Shared Resources</h3>
+                <pre><code>class Texture {
+public:
+    Texture(const std::string&amp; path) {
+        std::cout &lt;&lt; "Loading: " &lt;&lt; path &lt;&lt; "\n";
+    }
+    ~Texture() {
+        std::cout &lt;&lt; "Unloading texture\n";
+    }
+};
+
+class Sprite {
+    std::shared_ptr&lt;Texture&gt; texture;
+public:
+    Sprite(std::shared_ptr&lt;Texture&gt; tex) : texture(tex) {}
+};
+
+void game() {
+    auto texture = std::make_shared&lt;Texture&gt;("player.png");
+    
+    Sprite player1(texture);
+    Sprite player2(texture);  // Same texture, no duplicate load
+    
+    // Texture stays alive while any sprite uses it
+}</code></pre>
+
+                <h3>make_shared Efficiency</h3>
+                <pre><code>// Two allocations:
+std::shared_ptr&lt;int&gt; ptr(new int(42));
+// 1. Allocates int
+// 2. Allocates control block (ref count, etc.)
+
+// One allocation (more efficient):
+auto ptr = std::make_shared&lt;int&gt;(42);
+// Single allocation for both int and control block</code></pre>
+
+                <h3>Thread Safety</h3>
+                <pre><code>// Reference count operations are thread-safe
+// But accessing the pointed-to object is NOT automatically safe
+
+std::shared_ptr&lt;int&gt; global;
+
+void thread1() {
+    auto local = global;  // Safe: atomic ref count
+    *local = 42;          // NOT safe without synchronization
+}
+
+void thread2() {
+    global = std::make_shared&lt;int&gt;(100);  // Safe
+    std::cout &lt;&lt; *global;  // Potential race!
+}</code></pre>
+            </section>
+
+            <section id="weak-ptr">
+                <h2>std::weak_ptr</h2>
+                <p>Non-owning observer of shared_ptr. Doesn't affect reference count.</p>
+
+                <h3>Breaking Circular References</h3>
+                <pre><code>// Problem: Circular reference causes memory leak
+class Node {
+public:
+    std::shared_ptr&lt;Node&gt; next;
+    std::shared_ptr&lt;Node&gt; prev;  // Creates cycle!
+};
+
+auto a = std::make_shared&lt;Node&gt;();
+auto b = std::make_shared&lt;Node&gt;();
+a-&gt;next = b;
+b-&gt;prev = a;  // Cycle! Neither ever freed
+
+// Solution: Use weak_ptr for back-references
+class Node {
+public:
+    std::shared_ptr&lt;Node&gt; next;
+    std::weak_ptr&lt;Node&gt; prev;  // Doesn't own
+};
+
+auto a = std::make_shared&lt;Node&gt;();
+auto b = std::make_shared&lt;Node&gt;();
+a-&gt;next = b;
+b-&gt;prev = a;  // OK! a can be freed</code></pre>
+
+                <h3>Using weak_ptr</h3>
+                <pre><code>auto shared = std::make_shared&lt;int&gt;(42);
+std::weak_ptr&lt;int&gt; weak = shared;
+
+// Check if still alive
+if (weak.expired()) {
+    std::cout &lt;&lt; "Object is gone\n";
+}
+
+// Get shared_ptr (safely)
+if (auto locked = weak.lock()) {
+    std::cout &lt;&lt; *locked &lt;&lt; "\n";  // Safe to use
+} else {
+    std::cout &lt;&lt; "Object was deleted\n";
+}
+
+// Reset original
+shared.reset();
+
+// Now weak is expired
+std::cout &lt;&lt; weak.expired();  // true
+auto locked = weak.lock();     // Returns nullptr</code></pre>
+
+                <h3>Cache Pattern</h3>
+                <pre><code>class ResourceCache {
+    std::map&lt;std::string, std::weak_ptr&lt;Resource&gt;&gt; cache;
+    
+public:
+    std::shared_ptr&lt;Resource&gt; get(const std::string&amp; key) {
+        // Try to get from cache
+        if (auto it = cache.find(key); it != cache.end()) {
+            if (auto resource = it-&gt;second.lock()) {
+                return resource;  // Still alive, return it
+            }
+            cache.erase(it);  // Expired, remove from cache
+        }
+        
+        // Create new resource
+        auto resource = std::make_shared&lt;Resource&gt;(key);
+        cache[key] = resource;  // Store weak reference
+        return resource;
+    }
+};</code></pre>
+            </section>
+
+            <section id="custom-deleters">
+                <h2>Custom Deleters</h2>
+                <p>Customize cleanup behavior for smart pointers.</p>
+
+                <h3>With unique_ptr</h3>
+                <pre><code>// Function pointer deleter
+void customDelete(int* p) {
+    std::cout &lt;&lt; "Custom delete\n";
+    delete p;
+}
+
+std::unique_ptr&lt;int, void(*)(int*)&gt; ptr(new int(42), customDelete);
+
+// Lambda deleter
+auto deleter = [](int* p) {
+    std::cout &lt;&lt; "Lambda delete\n";
+    delete p;
+};
+std::unique_ptr&lt;int, decltype(deleter)&gt; ptr2(new int(42), deleter);
+
+// For arrays with custom cleanup
+std::unique_ptr&lt;FILE, decltype(&amp;fclose)&gt; file(fopen("test.txt", "r"), fclose);</code></pre>
+
+                <h3>With shared_ptr</h3>
+                <pre><code>// Shared_ptr deleter is type-erased (easier syntax)
+auto deleter = [](int* p) {
+    std::cout &lt;&lt; "Custom shared delete\n";
+    delete p;
+};
+
+std::shared_ptr&lt;int&gt; ptr(new int(42), deleter);
+
+// No-op deleter for non-owned memory
+int stackValue = 42;
+std::shared_ptr&lt;int&gt; nonOwning(&amp;stackValue, [](int*){});
+
+// C library resources
+std::shared_ptr&lt;FILE&gt; file(fopen("data.txt", "r"), fclose);</code></pre>
+
+                <h3>Real-World Example</h3>
+                <pre><code>// OpenGL texture wrapper
+class GLTexture {
+public:
+    static std::shared_ptr&lt;GLTexture&gt; create() {
+        GLuint id;
+        glGenTextures(1, &amp;id);
+        return std::shared_ptr&lt;GLTexture&gt;(
+            new GLTexture(id),
+            [](GLTexture* t) {
+                glDeleteTextures(1, &amp;t-&gt;id);
+                delete t;
+            }
+        );
+    }
+    
+private:
+    GLuint id;
+    GLTexture(GLuint id) : id(id) {}
+};</code></pre>
+            </section>
+
+            <section id="memory-leaks">
+                <h2>Memory Leaks</h2>
+                <p>Memory that is allocated but never freed.</p>
+
+                <h3>Common Causes</h3>
+                <div class="common-mistakes">
+                    <div class="mistake">
+                        <p class="mistake-title">Forgotten delete</p>
+                        <pre><code>void leak() {
+    int* p = new int(42);
+    // Forgot delete p;
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Exception Before delete</p>
+                        <pre><code>void leak() {
+    int* p = new int(42);
+    mayThrow();  // If throws, p leaks
+    delete p;
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Early Return</p>
+                        <pre><code>void leak() {
+    int* p = new int(42);
+    if (condition) return;  // p leaks
+    delete p;
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Lost Pointer</p>
+                        <pre><code>void leak() {
+    int* p = new int(42);
+    p = new int(100);  // First allocation leaks!
+    delete p;
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Wrong delete Form</p>
+                        <pre><code>void issue() {
+    int* arr = new int[100];
+    delete arr;    // Wrong! Should be delete[]
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Circular shared_ptr</p>
+                        <pre><code>class Node {
+    std::shared_ptr&lt;Node&gt; other;
+};
+// Two Nodes pointing to each other = leak</code></pre>
+                    </div>
+                </div>
+
+                <h3>Prevention</h3>
+                <ul>
+                    <li>Use smart pointers instead of raw new/delete</li>
+                    <li>Apply RAII principles</li>
+                    <li>Prefer stack allocation when possible</li>
+                    <li>Use containers that manage their memory (vector, string)</li>
+                    <li>Be careful with circular references</li>
+                </ul>
+            </section>
+
+            <section id="memory-tools">
+                <h2>Memory Debugging Tools</h2>
+
+                <h3>Valgrind (Linux/macOS)</h3>
+                <pre><code># Compile with debug symbols
+g++ -g program.cpp -o program
+
+# Run with valgrind
+valgrind --leak-check=full ./program
+
+# Output shows:
+# - Definitely lost (memory leaks)
+# - Invalid reads/writes
+# - Use of uninitialized values</code></pre>
+
+                <h3>AddressSanitizer (ASan)</h3>
+                <pre><code># Compile with ASan
+g++ -fsanitize=address -g program.cpp -o program
+clang++ -fsanitize=address -g program.cpp -o program
+
+# Run normally - errors are reported
+./program
+
+# Detects:
+# - Buffer overflows
+# - Use after free
+# - Memory leaks
+# - Double free</code></pre>
+
+                <h3>Visual Studio Memory Tools</h3>
+                <pre><code>// Enable CRT debug heap
+#define _CRTDBG_MAP_ALLOC
+#include &lt;crtdbg.h&gt;
+
+// At program end, report leaks
+_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+
+// Set breakpoint on specific allocation
+_CrtSetBreakAlloc(42);  // Break when allocation #42 happens</code></pre>
+
+                <h3>Custom Tracking</h3>
+                <pre><code>// Override global new/delete for tracking
+void* operator new(size_t size) {
+    void* ptr = malloc(size);
+    std::cout &lt;&lt; "Allocated " &lt;&lt; size &lt;&lt; " bytes at " &lt;&lt; ptr &lt;&lt; "\n";
+    return ptr;
+}
+
+void operator delete(void* ptr) noexcept {
+    std::cout &lt;&lt; "Freed " &lt;&lt; ptr &lt;&lt; "\n";
+    free(ptr);
+}</code></pre>
+            </section>
+
+            <section id="best-practices">
+                <h2>Best Practices</h2>
+
+                <h3>Modern C++ Memory Guidelines</h3>
+                <ol>
+                    <li><strong>Avoid raw new/delete</strong> - Use smart pointers or containers</li>
+                    <li><strong>Prefer make_unique/make_shared</strong> - Exception-safe and efficient</li>
+                    <li><strong>Use unique_ptr by default</strong> - Shared ownership only when needed</li>
+                    <li><strong>Pass smart pointers by reference</strong> when not transferring ownership</li>
+                    <li><strong>Use weak_ptr for observing</strong> - Break cycles, caches</li>
+                    <li><strong>Follow Rule of Zero</strong> - Let the compiler generate special members</li>
+                </ol>
+
+                <h3>Parameter Passing Guidelines</h3>
+                <pre><code>// Don't transfer ownership: use reference or raw pointer
+void observe(const Widget&amp; w);
+void observe(const Widget* w);  // If nullable
+
+// Transfer unique ownership
+void consume(std::unique_ptr&lt;Widget&gt; w);
+
+// Share ownership
+void share(std::shared_ptr&lt;Widget&gt; w);
+
+// May or may not share (rare)
+void mayShare(const std::shared_ptr&lt;Widget&gt;&amp; w);</code></pre>
+
+                <h3>Factory Functions</h3>
+                <pre><code>// Return unique_ptr from factories
+std::unique_ptr&lt;Widget&gt; createWidget() {
+    return std::make_unique&lt;Widget&gt;();
+}
+
+// Caller can convert to shared_ptr if needed
+std::shared_ptr&lt;Widget&gt; shared = createWidget();</code></pre>
+
+                <h3>Container of Smart Pointers</h3>
+                <pre><code>// Polymorphic container
+std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt; shapes;
+shapes.push_back(std::make_unique&lt;Circle&gt;());
+shapes.push_back(std::make_unique&lt;Rectangle&gt;());
+
+for (const auto&amp; shape : shapes) {
+    shape-&gt;draw();
+}
+
+// Shared resources
+std::vector&lt;std::shared_ptr&lt;Texture&gt;&gt; textures;
+// Multiple sprites can reference same texture</code></pre>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Implement a simple RAII wrapper for a file handle.</li>
+                    <li>Create a class that correctly implements Rule of Five.</li>
+                    <li>Build a simple object pool using smart pointers.</li>
+                    <li>Implement a doubly-linked list with weak_ptr for prev pointers.</li>
+                    <li>Create a resource cache using weak_ptr.</li>
+                    <li>Write a factory that returns unique_ptr and demonstrate conversion to shared_ptr.</li>
+                    <li>Implement a custom deleter that logs destructions.</li>
+                    <li>Find and fix memory leaks in a given code sample.</li>
+                    <li>Create a tree structure with parent weak_ptr and children shared_ptr.</li>
+                    <li>Implement enable_shared_from_this for a class.</li>
+                    <li>Build a thread-safe singleton using smart pointers.</li>
+                    <li>Create a scope guard that runs cleanup on exception.</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-08-stl.html" class="prev">STL</a>
+                <a href="chapter-10-advanced.html" class="next">Advanced</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 09: Memory Management</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

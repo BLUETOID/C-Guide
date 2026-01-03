@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 02: Variables & Data Types - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html" class="active">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#variables">Variables</a></li>
+                    <li><a href="#fundamental-types">Fundamental Types</a></li>
+                    <li><a href="#type-modifiers">Type Modifiers</a></li>
+                    <li><a href="#literals">Literals</a></li>
+                    <li><a href="#constants">Constants</a></li>
+                    <li><a href="#auto">Auto Keyword</a></li>
+                    <li><a href="#type-conversion">Type Conversion</a></li>
+                    <li><a href="#operators">Operators</a></li>
+                    <li><a href="#input-output">Input/Output</a></li>
+                    <li><a href="#sizeof">sizeof Operator</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 02</span>
+                <h1>Variables & Data Types</h1>
+                <p class="subtitle">Understanding how data is stored, typed, and manipulated in C++</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>How to declare and initialize variables</li>
+                    <li>All fundamental data types in C++</li>
+                    <li>Type modifiers (signed, unsigned, short, long)</li>
+                    <li>How to write different types of literals</li>
+                    <li>Constants and the const/constexpr keywords</li>
+                    <li>Type inference with auto</li>
+                    <li>Implicit and explicit type conversion</li>
+                    <li>All C++ operators</li>
+                    <li>Reading input and writing output</li>
+                </ul>
+            </section>
+
+            <section class="prerequisites">
+                <h2>Prerequisites</h2>
+                <ul>
+                    <li>Completed Chapter 01: Basics</li>
+                    <li>Ability to compile and run C++ programs</li>
+                </ul>
+            </section>
+
+            <section id="variables">
+                <h2>Variables</h2>
+                <p>A variable is a named storage location in memory. It has a type (what kind of data it holds), a name (identifier), and a value.</p>
+
+                <h3>Declaration</h3>
+                <p>Declaring a variable reserves memory and gives it a name:</p>
+                <pre><code>int age;           // Declaration without initialization
+double salary;     // Declares a double
+char grade;        // Declares a character</code></pre>
+
+                <h3>Initialization</h3>
+                <p>Initialization assigns an initial value. C++ offers several initialization syntaxes:</p>
+                <pre><code>// Copy initialization
+int a = 5;
+
+// Direct initialization
+int b(5);
+
+// Uniform/Brace initialization (C++11, preferred)
+int c{5};
+int d = {5};
+
+// Default initialization (value is undefined for fundamental types)
+int e;  // Contains garbage value!</code></pre>
+
+                <div class="info-box warning">
+                    <p class="info-box-title">Warning</p>
+                    <p>Uninitialized variables contain garbage values. Always initialize your variables.</p>
+                </div>
+
+                <h3>Brace Initialization Benefits</h3>
+                <pre><code>int x = 3.14;   // Compiles! Silently truncates to 3
+int y{3.14};    // Error: narrowing conversion not allowed
+
+int arr[3]{1, 2, 3};  // Works for arrays too
+std::vector&lt;int&gt; v{1, 2, 3};  // And containers</code></pre>
+                <p>Brace initialization prevents accidental narrowing conversions and works consistently across all types.</p>
+
+                <h3>Multiple Declarations</h3>
+                <pre><code>int x, y, z;           // All are int
+int a = 1, b = 2;      // Both initialized
+int *p, q;             // p is pointer, q is int (confusing!)
+int *p1, *p2;          // Both are pointers</code></pre>
+
+                <h3>Variable Scope</h3>
+                <p>Scope determines where a variable is accessible:</p>
+                <pre><code>int global = 10;  // Global scope (avoid if possible)
+
+int main() {
+    int local = 20;  // Local to main
+    
+    {
+        int inner = 30;  // Local to this block
+        // global, local, and inner are all accessible here
+    }
+    // inner is not accessible here
+    
+    return 0;
+}
+// local is not accessible here</code></pre>
+            </section>
+
+            <section id="fundamental-types">
+                <h2>Fundamental Data Types</h2>
+                <p>C++ has several built-in data types for different kinds of values.</p>
+
+                <h3>Integer Types</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Typical Size</th>
+                            <th>Range (signed)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>short</code></td>
+                            <td>2 bytes</td>
+                            <td>-32,768 to 32,767</td>
+                        </tr>
+                        <tr>
+                            <td><code>int</code></td>
+                            <td>4 bytes</td>
+                            <td>-2.1 billion to 2.1 billion</td>
+                        </tr>
+                        <tr>
+                            <td><code>long</code></td>
+                            <td>4-8 bytes</td>
+                            <td>At least int range</td>
+                        </tr>
+                        <tr>
+                            <td><code>long long</code></td>
+                            <td>8 bytes</td>
+                            <td>-9.2 quintillion to 9.2 quintillion</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <pre><code>short s = 100;
+int i = 42;
+long l = 1000000L;
+long long ll = 9000000000000LL;</code></pre>
+
+                <h3>Fixed-Width Integers (C++11)</h3>
+                <p>When you need guaranteed sizes, use <code>&lt;cstdint&gt;</code>:</p>
+                <pre><code>#include &lt;cstdint&gt;
+
+int8_t   tiny = 127;       // Exactly 8 bits
+int16_t  small = 32000;    // Exactly 16 bits
+int32_t  medium = 100000;  // Exactly 32 bits
+int64_t  large = 10000000000LL;  // Exactly 64 bits
+
+uint8_t  utiny = 255;      // Unsigned 8 bits
+uint32_t umed = 4000000000U;  // Unsigned 32 bits</code></pre>
+
+                <h3>Floating-Point Types</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Size</th>
+                            <th>Precision</th>
+                            <th>Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>float</code></td>
+                            <td>4 bytes</td>
+                            <td>~7 digits</td>
+                            <td>~3.4e-38 to ~3.4e38</td>
+                        </tr>
+                        <tr>
+                            <td><code>double</code></td>
+                            <td>8 bytes</td>
+                            <td>~15 digits</td>
+                            <td>~1.7e-308 to ~1.7e308</td>
+                        </tr>
+                        <tr>
+                            <td><code>long double</code></td>
+                            <td>8-16 bytes</td>
+                            <td>~18+ digits</td>
+                            <td>Platform dependent</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <pre><code>float f = 3.14f;        // Note the 'f' suffix
+double d = 3.14159265;  // Default for decimal literals
+long double ld = 3.14159265358979L;
+
+// Scientific notation
+double sci = 1.5e10;    // 1.5 x 10^10
+double small = 2.5e-8;  // 2.5 x 10^-8</code></pre>
+
+                <div class="info-box note">
+                    <p class="info-box-title">Note</p>
+                    <p>Prefer <code>double</code> over <code>float</code> for most applications. Modern CPUs handle double as fast as float, and you get more precision.</p>
+                </div>
+
+                <h3>Character Types</h3>
+                <pre><code>char c = 'A';           // Single character (1 byte)
+char newline = '\n';    // Escape sequence
+char num = 65;          // Same as 'A' (ASCII value)
+
+wchar_t wc = L'A';      // Wide character (platform dependent)
+char16_t c16 = u'A';    // UTF-16 character (C++11)
+char32_t c32 = U'A';    // UTF-32 character (C++11)
+char8_t c8 = u8'A';     // UTF-8 character (C++20)</code></pre>
+
+                <h3>Boolean Type</h3>
+                <pre><code>bool isValid = true;
+bool isEmpty = false;
+
+// Any non-zero value converts to true
+bool b1 = 42;    // true
+bool b2 = 0;     // false
+bool b3 = -1;    // true</code></pre>
+
+                <h3>Void Type</h3>
+                <p><code>void</code> represents the absence of a type. Used for:</p>
+                <pre><code>void printMessage() {  // Function returns nothing
+    std::cout &lt;&lt; "Hello";
+}
+
+void* ptr;  // Generic pointer (can point to any type)</code></pre>
+            </section>
+
+            <section id="type-modifiers">
+                <h2>Type Modifiers</h2>
+                <p>Modifiers change the range or representation of a type.</p>
+
+                <h3>signed and unsigned</h3>
+                <pre><code>signed int a = -10;      // Can be negative (default)
+unsigned int b = 10;     // Only positive values
+
+unsigned int u = 4294967295;  // Max for 32-bit unsigned
+// u + 1 would wrap around to 0 (overflow)</code></pre>
+
+                <h3>short and long</h3>
+                <pre><code>short int small = 100;     // At least 16 bits
+long int big = 100000L;    // At least 32 bits
+long long int huge = 10000000000LL;  // At least 64 bits
+
+// 'int' is optional
+short s = 100;
+long l = 100000L;
+unsigned long ul = 100000UL;</code></pre>
+
+                <h3>Combining Modifiers</h3>
+                <pre><code>unsigned short us = 65535;
+unsigned long long ull = 18446744073709551615ULL;
+signed char sc = -128;  // Explicitly signed
+unsigned char uc = 255;  // Often used for raw bytes</code></pre>
+            </section>
+
+            <section id="literals">
+                <h2>Literals</h2>
+                <p>Literals are fixed values written directly in code.</p>
+
+                <h3>Integer Literals</h3>
+                <pre><code>int decimal = 42;       // Base 10
+int octal = 052;        // Base 8 (starts with 0)
+int hex = 0x2A;         // Base 16 (starts with 0x)
+int binary = 0b101010;  // Base 2 (C++14, starts with 0b)
+
+// With digit separators (C++14)
+int billion = 1'000'000'000;
+int hexBytes = 0xFF'FF'FF'FF;</code></pre>
+
+                <h3>Floating-Point Literals</h3>
+                <pre><code>double d1 = 3.14;
+double d2 = 3.14e10;    // Scientific notation
+double d3 = .5;         // 0.5
+double d4 = 5.;         // 5.0
+
+float f = 3.14f;        // 'f' suffix for float
+long double ld = 3.14L; // 'L' suffix for long double
+
+// Hexadecimal float (C++17)
+double hex_float = 0x1.2p3;  // 1.125 * 2^3 = 9.0</code></pre>
+
+                <h3>Character Literals</h3>
+                <pre><code>char c1 = 'A';
+char c2 = '\n';         // Newline
+char c3 = '\t';         // Tab
+char c4 = '\\';         // Backslash
+char c5 = '\'';         // Single quote
+char c6 = '\0';         // Null character
+char c7 = '\x41';       // Hex: 'A'
+char c8 = '\101';       // Octal: 'A'</code></pre>
+
+                <h3>String Literals</h3>
+                <pre><code>const char* s1 = "Hello";           // C-style string
+std::string s2 = "Hello";           // C++ string
+
+// Raw string literals (C++11)
+const char* path = R"(C:\Users\Name)";  // No escaping needed
+const char* regex = R"(\d{3}-\d{4})";
+
+// Multi-line raw string
+const char* multi = R"(
+    Line 1
+    Line 2
+    Line 3
+)";</code></pre>
+
+                <h3>Boolean Literals</h3>
+                <pre><code>bool t = true;
+bool f = false;</code></pre>
+
+                <h3>Pointer Literal</h3>
+                <pre><code>int* ptr = nullptr;  // C++11, preferred over NULL or 0</code></pre>
+
+                <h3>User-Defined Literals (C++11)</h3>
+                <pre><code>// Standard library examples
+using namespace std::chrono_literals;
+auto duration = 5s;      // 5 seconds
+auto ms = 100ms;         // 100 milliseconds
+
+using namespace std::string_literals;
+auto str = "Hello"s;     // std::string, not const char*</code></pre>
+            </section>
+
+            <section id="constants">
+                <h2>Constants</h2>
+                <p>Constants are values that cannot be changed after initialization.</p>
+
+                <h3>const</h3>
+                <pre><code>const int MAX_SIZE = 100;
+const double PI = 3.14159265358979;
+
+// Must be initialized
+const int x;  // Error: uninitialized const
+
+// Can be initialized at runtime
+const int size = getUserInput();  // OK</code></pre>
+
+                <h3>constexpr (C++11)</h3>
+                <p><code>constexpr</code> indicates that a value can be computed at compile time:</p>
+                <pre><code>constexpr int SIZE = 10;
+constexpr double PI = 3.14159;
+
+// constexpr functions
+constexpr int square(int x) {
+    return x * x;
+}
+constexpr int hundred = square(10);  // Computed at compile time
+
+// Can be used where compile-time constants are required
+int arr[SIZE];  // OK with constexpr
+std::array&lt;int, square(5)&gt; arr2;  // Also OK</code></pre>
+
+                <h3>const vs constexpr</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>const</th>
+                            <th>constexpr</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Compile-time evaluation</td>
+                            <td>Not guaranteed</td>
+                            <td>Guaranteed (if possible)</td>
+                        </tr>
+                        <tr>
+                            <td>Runtime initialization</td>
+                            <td>Allowed</td>
+                            <td>Not allowed</td>
+                        </tr>
+                        <tr>
+                            <td>Array sizes</td>
+                            <td>Sometimes</td>
+                            <td>Always</td>
+                        </tr>
+                        <tr>
+                            <td>Template arguments</td>
+                            <td>No</td>
+                            <td>Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>#define Macros (Avoid)</h3>
+                <pre><code>// Old C-style, avoid in modern C++
+#define MAX 100
+#define PI 3.14159
+
+// Problems: no type safety, no scope, hard to debug
+// Use const or constexpr instead</code></pre>
+
+                <h3>enum and enum class</h3>
+                <pre><code>// C-style enum (values leak into enclosing scope)
+enum Color { RED, GREEN, BLUE };
+int x = RED;  // OK, but maybe unintended
+
+// C++11 enum class (scoped and type-safe)
+enum class Status { OK, ERROR, PENDING };
+Status s = Status::OK;
+
+// With underlying type
+enum class Size : uint8_t {
+    SMALL = 1,
+    MEDIUM = 2,
+    LARGE = 3
+};</code></pre>
+            </section>
+
+            <section id="auto">
+                <h2>Auto Keyword (C++11)</h2>
+                <p><code>auto</code> lets the compiler deduce the variable's type from its initializer.</p>
+
+                <pre><code>auto x = 42;         // int
+auto y = 3.14;       // double
+auto z = "Hello";    // const char*
+auto s = std::string("Hello");  // std::string
+
+// Useful with complex types
+auto it = myVector.begin();  // std::vector&lt;int&gt;::iterator
+
+// With modifiers
+const auto& ref = x;  // const int&
+auto* ptr = &x;       // int*</code></pre>
+
+                <h3>When to Use auto</h3>
+                <pre><code>// Good: complex iterator types
+auto it = std::find(v.begin(), v.end(), target);
+
+// Good: lambda expressions
+auto lambda = [](int x) { return x * 2; };
+
+// Good: avoiding repetition
+auto p = std::make_unique&lt;MyLongClassName&gt;();
+
+// Bad: when type isn't obvious
+auto result = process();  // What type is this?
+
+// Better: explicit when it aids readability
+int count = getCount();</code></pre>
+
+                <h3>decltype</h3>
+                <p><code>decltype</code> gives you the type of an expression:</p>
+                <pre><code>int x = 10;
+decltype(x) y = 20;  // y is int
+
+// Useful for return type deduction
+template&lt;typename T, typename U&gt;
+auto add(T a, U b) -&gt; decltype(a + b) {
+    return a + b;
+}</code></pre>
+            </section>
+
+            <section id="type-conversion">
+                <h2>Type Conversion</h2>
+                <p>Converting values from one type to another.</p>
+
+                <h3>Implicit Conversion (Coercion)</h3>
+                <p>The compiler automatically converts types when needed:</p>
+                <pre><code>int i = 42;
+double d = i;      // int to double (safe, no data loss)
+
+double pi = 3.14;
+int truncated = pi;  // double to int (loses .14)
+
+char c = 'A';
+int ascii = c;      // char to int (65)
+
+bool b = 42;        // int to bool (true)</code></pre>
+
+                <h3>Promotion Rules</h3>
+                <p>When mixing types in expressions, smaller types are "promoted":</p>
+                <pre><code>int i = 10;
+double d = 3.5;
+auto result = i + d;  // i promoted to double, result is double
+
+short s = 5;
+int sum = s + 10;     // s promoted to int</code></pre>
+
+                <h3>Explicit Conversion (Casting)</h3>
+                <pre><code>// C-style cast (avoid)
+double pi = 3.14;
+int i = (int)pi;
+
+// C++ function-style cast
+int j = int(pi);
+
+// C++ named casts (preferred)
+int k = static_cast&lt;int&gt;(pi);  // Safe conversions
+</code></pre>
+
+                <h3>C++ Cast Operators</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cast</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>static_cast</code></td>
+                            <td>Safe, compile-time checked conversions</td>
+                        </tr>
+                        <tr>
+                            <td><code>dynamic_cast</code></td>
+                            <td>Safe downcasting in class hierarchies</td>
+                        </tr>
+                        <tr>
+                            <td><code>const_cast</code></td>
+                            <td>Add/remove const qualifier</td>
+                        </tr>
+                        <tr>
+                            <td><code>reinterpret_cast</code></td>
+                            <td>Low-level bit reinterpretation</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <pre><code>double d = 3.99;
+int i = static_cast&lt;int&gt;(d);  // 3
+
+// const_cast example
+const int x = 10;
+int* p = const_cast&lt;int*&gt;(&x);  // Remove const (dangerous!)</code></pre>
+            </section>
+
+            <section id="operators">
+                <h2>Operators</h2>
+                <p>Operators perform operations on values.</p>
+
+                <h3>Arithmetic Operators</h3>
+                <pre><code>int a = 10, b = 3;
+int sum = a + b;      // 13
+int diff = a - b;     // 7
+int prod = a * b;     // 30
+int quot = a / b;     // 3 (integer division)
+int rem = a % b;      // 1 (modulo)
+
+double x = 10.0, y = 3.0;
+double div = x / y;   // 3.333...</code></pre>
+
+                <h3>Increment and Decrement</h3>
+                <pre><code>int i = 5;
+i++;      // Post-increment: use then increment
+++i;      // Pre-increment: increment then use
+i--;      // Post-decrement
+--i;      // Pre-decrement
+
+int a = 5;
+int b = a++;  // b = 5, a = 6
+int c = ++a;  // a = 7, c = 7</code></pre>
+
+                <h3>Comparison Operators</h3>
+                <pre><code>int a = 5, b = 10;
+bool eq = (a == b);   // false
+bool neq = (a != b);  // true
+bool lt = (a &lt; b);    // true
+bool gt = (a &gt; b);    // false
+bool le = (a &lt;= b);   // true
+bool ge = (a &gt;= b);   // false
+
+// Three-way comparison (C++20)
+auto cmp = (a &lt;=&gt; b);  // Returns ordering</code></pre>
+
+                <h3>Logical Operators</h3>
+                <pre><code>bool a = true, b = false;
+bool and_result = a &amp;&amp; b;  // false (AND)
+bool or_result = a || b;   // true (OR)
+bool not_result = !a;      // false (NOT)
+
+// Short-circuit evaluation
+if (ptr != nullptr &amp;&amp; ptr-&gt;isValid()) {
+    // ptr-&gt;isValid() only called if ptr != nullptr
+}</code></pre>
+
+                <h3>Bitwise Operators</h3>
+                <pre><code>int a = 5;   // 0101 in binary
+int b = 3;   // 0011 in binary
+
+int and_r = a &amp; b;   // 0001 = 1 (AND)
+int or_r = a | b;    // 0111 = 7 (OR)
+int xor_r = a ^ b;   // 0110 = 6 (XOR)
+int not_r = ~a;      // Invert all bits
+int left = a &lt;&lt; 2;   // 010100 = 20 (left shift)
+int right = a &gt;&gt; 1;  // 0010 = 2 (right shift)</code></pre>
+
+                <h3>Assignment Operators</h3>
+                <pre><code>int x = 10;
+x += 5;    // x = x + 5 = 15
+x -= 3;    // x = x - 3 = 12
+x *= 2;    // x = x * 2 = 24
+x /= 4;    // x = x / 4 = 6
+x %= 4;    // x = x % 4 = 2
+x &amp;= 1;    // x = x &amp; 1
+x |= 2;    // x = x | 2
+x ^= 3;    // x = x ^ 3
+x &lt;&lt;= 1;   // x = x &lt;&lt; 1
+x &gt;&gt;= 1;   // x = x &gt;&gt; 1</code></pre>
+
+                <h3>Ternary Operator</h3>
+                <pre><code>int a = 10, b = 20;
+int max = (a &gt; b) ? a : b;  // 20
+
+// Equivalent to:
+int max2;
+if (a &gt; b) {
+    max2 = a;
+} else {
+    max2 = b;
+}</code></pre>
+
+                <h3>Comma Operator</h3>
+                <pre><code>int a = (1, 2, 3);  // a = 3 (evaluates all, returns last)
+
+// Common in for loops
+for (int i = 0, j = 10; i &lt; j; i++, j--) {
+    // ...
+}</code></pre>
+            </section>
+
+            <section id="input-output">
+                <h2>Input/Output</h2>
+                <p>C++ uses streams for I/O. The <code>&lt;iostream&gt;</code> header provides <code>cout</code>, <code>cin</code>, and <code>cerr</code>.</p>
+
+                <h3>Output with cout</h3>
+                <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
+    
+    int age = 25;
+    std::cout &lt;&lt; "Age: " &lt;&lt; age &lt;&lt; "\n";
+    
+    // Chaining
+    std::cout &lt;&lt; "A" &lt;&lt; " " &lt;&lt; "B" &lt;&lt; " " &lt;&lt; "C\n";
+    
+    return 0;
+}</code></pre>
+
+                <h3>Input with cin</h3>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    int age;
+    std::cout &lt;&lt; "Enter your age: ";
+    std::cin &gt;&gt; age;
+    
+    std::string name;
+    std::cout &lt;&lt; "Enter your name: ";
+    std::cin &gt;&gt; name;  // Reads until whitespace
+    
+    // For full lines including spaces
+    std::string fullName;
+    std::cin.ignore();  // Clear newline from previous input
+    std::getline(std::cin, fullName);
+    
+    return 0;
+}</code></pre>
+
+                <h3>Error Output with cerr</h3>
+                <pre><code>std::cerr &lt;&lt; "Error: File not found!" &lt;&lt; std::endl;</code></pre>
+
+                <h3>Formatting Output</h3>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+
+double pi = 3.14159265358979;
+
+// Fixed decimal places
+std::cout &lt;&lt; std::fixed &lt;&lt; std::setprecision(2);
+std::cout &lt;&lt; pi &lt;&lt; "\n";  // 3.14
+
+// Field width
+std::cout &lt;&lt; std::setw(10) &lt;&lt; 42 &lt;&lt; "\n";  // "        42"
+
+// Fill character
+std::cout &lt;&lt; std::setfill('0') &lt;&lt; std::setw(5) &lt;&lt; 42;  // "00042"
+
+// Hexadecimal
+std::cout &lt;&lt; std::hex &lt;&lt; 255;  // ff
+
+// Boolean as text
+std::cout &lt;&lt; std::boolalpha &lt;&lt; true;  // "true"</code></pre>
+            </section>
+
+            <section id="sizeof">
+                <h2>sizeof Operator</h2>
+                <p>The <code>sizeof</code> operator returns the size of a type or variable in bytes.</p>
+
+                <pre><code>std::cout &lt;&lt; sizeof(char) &lt;&lt; "\n";      // 1
+std::cout &lt;&lt; sizeof(int) &lt;&lt; "\n";       // Typically 4
+std::cout &lt;&lt; sizeof(double) &lt;&lt; "\n";    // Typically 8
+std::cout &lt;&lt; sizeof(long long) &lt;&lt; "\n"; // Typically 8
+
+int arr[10];
+std::cout &lt;&lt; sizeof(arr) &lt;&lt; "\n";       // 40 (10 * 4)
+std::cout &lt;&lt; sizeof(arr) / sizeof(arr[0]);  // 10 (array size)
+
+int* ptr;
+std::cout &lt;&lt; sizeof(ptr) &lt;&lt; "\n";       // 4 or 8 (platform dependent)</code></pre>
+
+                <h3>Checking Limits</h3>
+                <pre><code>#include &lt;limits&gt;
+
+std::cout &lt;&lt; std::numeric_limits&lt;int&gt;::min() &lt;&lt; "\n";   // -2147483648
+std::cout &lt;&lt; std::numeric_limits&lt;int&gt;::max() &lt;&lt; "\n";   // 2147483647
+std::cout &lt;&lt; std::numeric_limits&lt;double&gt;::epsilon();    // Smallest diff</code></pre>
+            </section>
+
+            <section id="common-mistakes">
+                <h2>Common Mistakes</h2>
+                <div class="common-mistakes">
+                    <div class="mistake">
+                        <p class="mistake-title">Integer Division</p>
+                        <pre><code>int a = 5, b = 2;
+double result = a / b;  // 2.0, not 2.5!</code></pre>
+                        <p>Solution: Cast at least one operand to double: <code>double result = static_cast&lt;double&gt;(a) / b;</code></p>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Integer Overflow</p>
+                        <pre><code>int big = 2147483647;
+big++;  // Undefined behavior! Wraps to -2147483648</code></pre>
+                        <p>Solution: Use a larger type or check before operations.</p>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Floating-Point Comparison</p>
+                        <pre><code>double a = 0.1 + 0.2;
+if (a == 0.3) { }  // May be false due to precision!</code></pre>
+                        <p>Solution: Compare with tolerance: <code>if (std::abs(a - 0.3) &lt; 0.0001)</code></p>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Using = Instead of ==</p>
+                        <pre><code>int x = 5;
+if (x = 10) { }  // Assignment, always true! Should be x == 10</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Uninitialized Variables</p>
+                        <pre><code>int x;
+std::cout &lt;&lt; x;  // Undefined behavior! Garbage value</code></pre>
+                        <p>Solution: Always initialize variables.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Write a program that declares variables of each fundamental type and prints their sizes.</li>
+                    <li>Create a program that reads two numbers and prints their sum, difference, product, quotient, and remainder.</li>
+                    <li>Write a temperature converter (Celsius to Fahrenheit and vice versa).</li>
+                    <li>Create a program using all comparison and logical operators.</li>
+                    <li>Write a program that demonstrates integer overflow.</li>
+                    <li>Use <code>std::numeric_limits</code> to print the ranges of all integer types.</li>
+                    <li>Create a program that uses formatted output with <code>iomanip</code>.</li>
+                    <li>Write a program using <code>auto</code> and <code>decltype</code>.</li>
+                    <li>Create constants using <code>const</code>, <code>constexpr</code>, and <code>enum class</code>.</li>
+                    <li>Experiment with different literal formats (binary, hex, with separators).</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-01-basics.html" class="prev">Basics</a>
+                <a href="chapter-03-control-flow.html" class="next">Control Flow</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 02: Variables & Data Types</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

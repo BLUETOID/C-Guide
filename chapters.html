@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapters - C++ Guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .chapter-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-4px);
+            text-decoration: none;
+        }
+
+        .chapter-card .chapter-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+        }
+
+        .chapter-card .card-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .chapter-card h3 {
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .chapter-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .chapter-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .chapter-tag.beginner {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .chapter-tag.intermediate {
+            background: var(--color-warning-bg);
+            color: var(--color-warning);
+        }
+
+        .chapter-tag.advanced {
+            background: var(--color-error-bg);
+            color: var(--color-error);
+        }
+
+        .reference-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .reference-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .reference-link:hover {
+            border-color: var(--color-primary);
+            transform: translateX(5px);
+            text-decoration: none;
+        }
+
+        .reference-link .ref-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        .reference-link h4 {
+            color: var(--color-text);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .reference-link p {
+            color: var(--color-text-secondary);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .reference-link .arrow-icon {
+            margin-left: auto;
+            width: 24px;
+            height: 24px;
+            color: var(--color-primary);
+        }
+
+        .sidebar-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Navigation</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chapters.html" class="active">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            All Chapters
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chapters/cpp-functions-reference.html">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                            Functions Reference
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-header" style="margin-top: 1rem;">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapters/chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapters/chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapters/chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapters/chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapters/chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapters/chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapters/chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapters/chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapters/chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapters/chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <h1>C++ Learning Path</h1>
+                <p class="subtitle">Master C++ from fundamentals to advanced concepts</p>
+            </header>
+
+            <section class="chapters-grid">
+                <a href="chapters/chapter-01-basics.html" class="chapter-card">
+                    <span class="chapter-number">01</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    <h3>C++ Basics</h3>
+                    <p>Introduction, history, setup, first program, namespaces</p>
+                    <span class="chapter-tag beginner">Beginner</span>
+                </a>
+
+                <a href="chapters/chapter-02-variables.html" class="chapter-card">
+                    <span class="chapter-number">02</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    <h3>Variables & Data Types</h3>
+                    <p>Primitives, operators, type modifiers, auto, const</p>
+                    <span class="chapter-tag beginner">Beginner</span>
+                </a>
+
+                <a href="chapters/chapter-03-control-flow.html" class="chapter-card">
+                    <span class="chapter-number">03</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                    <h3>Control Flow</h3>
+                    <p>Conditionals, loops, switch, break, continue</p>
+                    <span class="chapter-tag beginner">Beginner</span>
+                </a>
+
+                <a href="chapters/chapter-04-functions.html" class="chapter-card">
+                    <span class="chapter-number">04</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+                    <h3>Functions</h3>
+                    <p>Parameters, overloading, recursion, lambdas</p>
+                    <span class="chapter-tag intermediate">Intermediate</span>
+                </a>
+
+                <a href="chapters/chapter-05-arrays-strings.html" class="chapter-card">
+                    <span class="chapter-number">05</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    <h3>Arrays & Strings</h3>
+                    <p>Arrays, std::array, std::string, string_view</p>
+                    <span class="chapter-tag intermediate">Intermediate</span>
+                </a>
+
+                <a href="chapters/chapter-06-pointers.html" class="chapter-card">
+                    <span class="chapter-number">06</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    <h3>Pointers & References</h3>
+                    <p>Pointers, references, dynamic memory basics</p>
+                    <span class="chapter-tag intermediate">Intermediate</span>
+                </a>
+
+                <a href="chapters/chapter-07-oop.html" class="chapter-card">
+                    <span class="chapter-number">07</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/><polyline points="2 15.5 12 8.5 22 15.5"/><line x1="12" y1="2" x2="12" y2="8.5"/></svg>
+                    <h3>Object-Oriented Programming</h3>
+                    <p>Classes, inheritance, polymorphism, SOLID</p>
+                    <span class="chapter-tag intermediate">Intermediate</span>
+                </a>
+
+                <a href="chapters/chapter-08-stl.html" class="chapter-card">
+                    <span class="chapter-number">08</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <h3>Standard Template Library</h3>
+                    <p>Containers, algorithms, iterators, ranges</p>
+                    <span class="chapter-tag advanced">Advanced</span>
+                </a>
+
+                <a href="chapters/chapter-09-memory.html" class="chapter-card">
+                    <span class="chapter-number">09</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    <h3>Memory Management</h3>
+                    <p>RAII, smart pointers, memory debugging</p>
+                    <span class="chapter-tag advanced">Advanced</span>
+                </a>
+
+                <a href="chapters/chapter-10-advanced.html" class="chapter-card">
+                    <span class="chapter-number">10</span>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    <h3>Advanced C++</h3>
+                    <p>Move semantics, templates, concurrency, modules</p>
+                    <span class="chapter-tag advanced">Advanced</span>
+                </a>
+            </section>
+
+            <section class="reference-section">
+                <h2>Quick Reference</h2>
+                <p>Need to quickly look up a function? Check out our comprehensive reference guide.</p>
+                <a href="chapters/cpp-functions-reference.html" class="reference-link">
+                    <svg class="ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                        <path d="M11 8v6"/>
+                        <path d="M8 11h6"/>
+                    </svg>
+                    <div>
+                        <h4>C++ Built-in Functions Reference</h4>
+                        <p>String, Array, Math, I/O, and more — 50+ functions</p>
+                    </div>
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Your Complete Learning Resource</p>
+    </footer>
+
+    <script src="navigation.js"></script>
+</body>
+</html>

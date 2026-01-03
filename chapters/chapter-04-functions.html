@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 04: Functions - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html" class="active">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#what-are-functions">What Are Functions</a></li>
+                    <li><a href="#syntax">Function Syntax</a></li>
+                    <li><a href="#parameters">Parameters & Arguments</a></li>
+                    <li><a href="#return-values">Return Values</a></li>
+                    <li><a href="#pass-by">Pass by Value vs Reference</a></li>
+                    <li><a href="#default-params">Default Parameters</a></li>
+                    <li><a href="#overloading">Function Overloading</a></li>
+                    <li><a href="#inline">Inline Functions</a></li>
+                    <li><a href="#recursion">Recursion</a></li>
+                    <li><a href="#function-pointers">Function Pointers</a></li>
+                    <li><a href="#lambdas">Lambda Expressions</a></li>
+                    <li><a href="#constexpr">Constexpr Functions</a></li>
+                    <li><a href="#templates-intro">Function Templates</a></li>
+                    <li><a href="#best-practices">Best Practices</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 04</span>
+                <h1>Functions</h1>
+                <p class="subtitle">Organizing code into reusable, modular blocks for cleaner and more maintainable programs</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>How to define and call functions</li>
+                    <li>Parameters, arguments, and return values</li>
+                    <li>Pass by value, reference, and pointer</li>
+                    <li>Default and optional parameters</li>
+                    <li>Function overloading</li>
+                    <li>Inline functions and their optimization</li>
+                    <li>Recursive functions and their applications</li>
+                    <li>Function pointers and callbacks</li>
+                    <li>Lambda expressions for modern C++</li>
+                    <li>constexpr functions for compile-time computation</li>
+                    <li>Introduction to function templates</li>
+                </ul>
+            </section>
+
+            <section id="what-are-functions">
+                <h2>What Are Functions?</h2>
+                <p>Functions are reusable blocks of code that perform specific tasks. They help:</p>
+                <ul>
+                    <li><strong>Organize code</strong> - Break complex problems into smaller pieces</li>
+                    <li><strong>Reduce repetition</strong> - Write once, use many times (DRY principle)</li>
+                    <li><strong>Improve readability</strong> - Give meaningful names to operations</li>
+                    <li><strong>Enable testing</strong> - Test individual parts in isolation</li>
+                    <li><strong>Facilitate maintenance</strong> - Change behavior in one place</li>
+                </ul>
+
+                <pre><code>// Without functions - repetitive
+int a = 5, b = 3;
+int sum1 = a + b;
+int c = 10, d = 7;
+int sum2 = c + d;
+
+// With functions - reusable
+int add(int x, int y) {
+    return x + y;
+}
+int sum1 = add(5, 3);
+int sum2 = add(10, 7);</code></pre>
+            </section>
+
+            <section id="syntax">
+                <h2>Function Syntax</h2>
+                <h3>Function Declaration (Prototype)</h3>
+                <p>A declaration tells the compiler about a function's existence:</p>
+                <pre><code>// Declaration (prototype) - no body
+return_type function_name(parameter_list);
+
+// Examples
+int add(int a, int b);
+void printMessage(std::string msg);
+double calculateArea(double radius);</code></pre>
+
+                <h3>Function Definition</h3>
+                <p>A definition includes the actual code:</p>
+                <pre><code>// Definition - includes body
+return_type function_name(parameter_list) {
+    // function body
+    return value;  // if non-void
+}
+
+// Example
+int add(int a, int b) {
+    return a + b;
+}</code></pre>
+
+                <h3>Declaration vs Definition</h3>
+                <pre><code>// In header file (math_utils.h)
+int add(int a, int b);  // Declaration
+
+// In source file (math_utils.cpp)
+int add(int a, int b) {  // Definition
+    return a + b;
+}
+
+// In main.cpp
+#include "math_utils.h"
+int main() {
+    int result = add(5, 3);  // Function call
+}</code></pre>
+
+                <h3>Void Functions</h3>
+                <p>Functions that don't return a value use <code>void</code>:</p>
+                <pre><code>void greet(std::string name) {
+    std::cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!\n";
+    // No return statement needed (or use: return;)
+}
+
+greet("Alice");  // Output: Hello, Alice!</code></pre>
+            </section>
+
+            <section id="parameters">
+                <h2>Parameters and Arguments</h2>
+                <p><strong>Parameters</strong> are variables in the function declaration. <strong>Arguments</strong> are actual values passed when calling.</p>
+
+                <pre><code>//      parameters
+//      vvvvvvvvvvvvv
+int add(int a, int b) {
+    return a + b;
+}
+
+//   arguments
+//   vvvvvv
+add(5, 3);</code></pre>
+
+                <h3>Multiple Parameters</h3>
+                <pre><code>double calculateBMI(double weight, double height) {
+    return weight / (height * height);
+}
+
+void printPerson(std::string name, int age, std::string city) {
+    std::cout &lt;&lt; name &lt;&lt; ", " &lt;&lt; age &lt;&lt; ", from " &lt;&lt; city &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>No Parameters</h3>
+                <pre><code>int getRandomNumber() {
+    return 42;  // Chosen by fair dice roll
+}
+
+void sayHello() {
+    std::cout &lt;&lt; "Hello!\n";
+}
+
+// Call with empty parentheses
+int num = getRandomNumber();
+sayHello();</code></pre>
+            </section>
+
+            <section id="return-values">
+                <h2>Return Values</h2>
+                <p>Functions can return a single value of any type.</p>
+
+                <h3>Basic Return</h3>
+                <pre><code>int square(int x) {
+    return x * x;
+}
+
+std::string getGreeting(std::string name) {
+    return "Hello, " + name + "!";
+}
+
+bool isEven(int n) {
+    return n % 2 == 0;
+}</code></pre>
+
+                <h3>Early Return</h3>
+                <pre><code>int divide(int a, int b) {
+    if (b == 0) {
+        std::cout &lt;&lt; "Error: Division by zero\n";
+        return 0;  // Early return
+    }
+    return a / b;
+}
+
+bool isPositive(int n) {
+    if (n &lt;= 0) return false;
+    return true;
+}</code></pre>
+
+                <h3>Returning Multiple Values</h3>
+                <p>C++ has several ways to return multiple values:</p>
+                <pre><code>// Method 1: Using std::pair
+std::pair&lt;int, int&gt; minMax(int a, int b) {
+    if (a &lt; b) return {a, b};
+    return {b, a};
+}
+auto [min, max] = minMax(5, 3);  // Structured binding (C++17)
+
+// Method 2: Using std::tuple
+std::tuple&lt;int, int, int&gt; getStats(const std::vector&lt;int&gt;&amp; v) {
+    int sum = 0, min = INT_MAX, max = INT_MIN;
+    for (int x : v) {
+        sum += x;
+        min = std::min(min, x);
+        max = std::max(max, x);
+    }
+    return {sum, min, max};
+}
+auto [sum, minVal, maxVal] = getStats({1, 2, 3, 4, 5});
+
+// Method 3: Using struct
+struct Result {
+    bool success;
+    std::string message;
+    int value;
+};
+Result compute() {
+    return {true, "OK", 42};
+}
+
+// Method 4: Output parameters (less modern)
+void getMinMax(int a, int b, int&amp; min, int&amp; max) {
+    min = (a &lt; b) ? a : b;
+    max = (a &gt; b) ? a : b;
+}</code></pre>
+
+                <h3>Auto Return Type (C++14)</h3>
+                <pre><code>auto add(int a, int b) {
+    return a + b;  // Compiler deduces return type as int
+}
+
+// Trailing return type (C++11)
+auto add(int a, int b) -&gt; int {
+    return a + b;
+}</code></pre>
+            </section>
+
+            <section id="pass-by">
+                <h2>Pass by Value vs Reference vs Pointer</h2>
+                
+                <h3>Pass by Value (Copy)</h3>
+                <p>A copy of the argument is made. Changes don't affect the original.</p>
+                <pre><code>void doubleValue(int x) {
+    x = x * 2;  // Only modifies the copy
+}
+
+int num = 5;
+doubleValue(num);
+std::cout &lt;&lt; num;  // Still 5!</code></pre>
+
+                <h3>Pass by Reference</h3>
+                <p>The function receives the original variable. Changes affect the original.</p>
+                <pre><code>void doubleValue(int&amp; x) {
+    x = x * 2;  // Modifies original
+}
+
+int num = 5;
+doubleValue(num);
+std::cout &lt;&lt; num;  // Now 10!</code></pre>
+
+                <h3>Pass by Const Reference</h3>
+                <p>Efficient (no copy) but read-only. Best for large objects.</p>
+                <pre><code>void printVector(const std::vector&lt;int&gt;&amp; v) {
+    for (int x : v) {
+        std::cout &lt;&lt; x &lt;&lt; " ";
+    }
+    // v.push_back(1);  // Error! Can't modify const
+}
+
+// Use for:
+// - Large objects (strings, vectors, classes)
+// - When you don't need to modify the parameter</code></pre>
+
+                <h3>Pass by Pointer</h3>
+                <pre><code>void doubleValue(int* x) {
+    *x = *x * 2;  // Dereference to modify
+}
+
+int num = 5;
+doubleValue(&amp;num);  // Pass address
+std::cout &lt;&lt; num;   // Now 10!
+
+// Pointers can be null
+void process(int* ptr) {
+    if (ptr == nullptr) {
+        std::cout &lt;&lt; "Null pointer!\n";
+        return;
+    }
+    // Safe to use *ptr
+}</code></pre>
+
+                <h3>When to Use Each</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Method</th>
+                        <th>Use When</th>
+                        <th>Example Types</th>
+                    </tr>
+                    <tr>
+                        <td>Value</td>
+                        <td>Small types, need a copy</td>
+                        <td>int, double, char, bool</td>
+                    </tr>
+                    <tr>
+                        <td>Reference (&amp;)</td>
+                        <td>Need to modify original</td>
+                        <td>Any modifiable type</td>
+                    </tr>
+                    <tr>
+                        <td>Const Reference (const &amp;)</td>
+                        <td>Large objects, read-only</td>
+                        <td>string, vector, classes</td>
+                    </tr>
+                    <tr>
+                        <td>Pointer (*)</td>
+                        <td>Optional parameter (nullable)</td>
+                        <td>Arrays, optional objects</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="default-params">
+                <h2>Default Parameters</h2>
+                <p>Functions can have default values for parameters.</p>
+
+                <pre><code>void greet(std::string name = "World") {
+    std::cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!\n";
+}
+
+greet("Alice");  // Hello, Alice!
+greet();         // Hello, World!</code></pre>
+
+                <h3>Multiple Default Parameters</h3>
+                <pre><code>void printInfo(std::string name, int age = 0, std::string city = "Unknown") {
+    std::cout &lt;&lt; name &lt;&lt; ", " &lt;&lt; age &lt;&lt; ", " &lt;&lt; city &lt;&lt; "\n";
+}
+
+printInfo("Alice", 30, "NYC");  // Alice, 30, NYC
+printInfo("Bob", 25);           // Bob, 25, Unknown
+printInfo("Charlie");           // Charlie, 0, Unknown</code></pre>
+
+                <h3>Rules for Default Parameters</h3>
+                <pre><code>// Default parameters must be rightmost
+void func(int a, int b = 10, int c = 20);  // OK
+// void func(int a = 5, int b, int c);     // Error!
+
+// Defaults in declaration (header), not definition
+// In header:
+void greet(std::string name = "World");
+// In source:
+void greet(std::string name) {  // No default here
+    std::cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!\n";
+}</code></pre>
+            </section>
+
+            <section id="overloading">
+                <h2>Function Overloading</h2>
+                <p>Multiple functions can share the same name if they have different parameter lists.</p>
+
+                <pre><code>// Same name, different parameters
+int add(int a, int b) {
+    return a + b;
+}
+
+double add(double a, double b) {
+    return a + b;
+}
+
+int add(int a, int b, int c) {
+    return a + b + c;
+}
+
+// Compiler chooses based on arguments
+add(1, 2);       // Calls int version
+add(1.5, 2.5);   // Calls double version
+add(1, 2, 3);    // Calls three-parameter version</code></pre>
+
+                <h3>Overload Resolution</h3>
+                <pre><code>void print(int x)    { std::cout &lt;&lt; "int: " &lt;&lt; x &lt;&lt; "\n"; }
+void print(double x) { std::cout &lt;&lt; "double: " &lt;&lt; x &lt;&lt; "\n"; }
+void print(std::string x) { std::cout &lt;&lt; "string: " &lt;&lt; x &lt;&lt; "\n"; }
+
+print(42);       // int: 42
+print(3.14);     // double: 3.14
+print("hello");  // string: hello
+print('a');      // int: 97 (char promoted to int)</code></pre>
+
+                <h3>Overloading Rules</h3>
+                <ul>
+                    <li>Functions must differ in parameter types or count</li>
+                    <li>Return type alone doesn't distinguish overloads</li>
+                    <li>const and non-const references count as different</li>
+                </ul>
+
+                <pre><code>// Error: Can't overload by return type only
+int getValue();
+// double getValue();  // Error!
+
+// OK: Different const-ness
+void process(int&amp; x);
+void process(const int&amp; x);  // Different overload</code></pre>
+
+                <div class="info-box warning">
+                    <p class="info-box-title">Avoid Ambiguity</p>
+                    <pre><code>void func(int a, double b);
+void func(double a, int b);
+// func(1, 1);  // Error: ambiguous!</code></pre>
+                </div>
+            </section>
+
+            <section id="inline">
+                <h2>Inline Functions</h2>
+                <p>The <code>inline</code> keyword suggests the compiler replace function calls with the function body.</p>
+
+                <pre><code>inline int square(int x) {
+    return x * x;
+}
+
+// When compiled, this:
+int result = square(5);
+// Might become:
+int result = 5 * 5;</code></pre>
+
+                <h3>Benefits</h3>
+                <ul>
+                    <li>Eliminates function call overhead</li>
+                    <li>Enables further optimizations</li>
+                    <li>Useful for small, frequently-called functions</li>
+                </ul>
+
+                <h3>Modern C++ and Inline</h3>
+                <pre><code>// constexpr functions are implicitly inline
+constexpr int square(int x) { return x * x; }
+
+// Functions defined in class body are implicitly inline
+class Calculator {
+public:
+    int add(int a, int b) { return a + b; }  // Implicitly inline
+};
+
+// Modern compilers often inline automatically
+// The 'inline' keyword is now mainly about linkage</code></pre>
+
+                <div class="info-box tip">
+                    <p class="info-box-title">Tip</p>
+                    <p>Don't overuse <code>inline</code>. Modern compilers are smart about inlining. Use it primarily to allow function definitions in headers without ODR (One Definition Rule) violations.</p>
+                </div>
+            </section>
+
+            <section id="recursion">
+                <h2>Recursion</h2>
+                <p>A recursive function calls itself. Every recursive function needs a <strong>base case</strong> to stop.</p>
+
+                <h3>Factorial Example</h3>
+                <pre><code>int factorial(int n) {
+    // Base case
+    if (n &lt;= 1) {
+        return 1;
+    }
+    // Recursive case
+    return n * factorial(n - 1);
+}
+
+// factorial(5) = 5 * factorial(4)
+//              = 5 * 4 * factorial(3)
+//              = 5 * 4 * 3 * factorial(2)
+//              = 5 * 4 * 3 * 2 * factorial(1)
+//              = 5 * 4 * 3 * 2 * 1
+//              = 120</code></pre>
+
+                <h3>Fibonacci</h3>
+                <pre><code>// Simple but inefficient (exponential time)
+int fib(int n) {
+    if (n &lt;= 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+// Efficient with memoization
+std::unordered_map&lt;int, long long&gt; memo;
+long long fibMemo(int n) {
+    if (n &lt;= 1) return n;
+    if (memo.count(n)) return memo[n];
+    memo[n] = fibMemo(n - 1) + fibMemo(n - 2);
+    return memo[n];
+}</code></pre>
+
+                <h3>Tail Recursion</h3>
+                <pre><code>// Tail recursive - the recursive call is the last operation
+int factorialTail(int n, int accumulator = 1) {
+    if (n &lt;= 1) return accumulator;
+    return factorialTail(n - 1, n * accumulator);
+}
+
+// Some compilers optimize tail recursion into a loop</code></pre>
+
+                <h3>When to Use Recursion</h3>
+                <ul>
+                    <li>Tree/graph traversal</li>
+                    <li>Divide and conquer algorithms</li>
+                    <li>Problems with natural recursive structure</li>
+                    <li>When the recursive solution is clearer</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <p class="info-box-title">Stack Overflow</p>
+                    <p>Deep recursion can cause stack overflow. Each call uses stack space. For deep recursion, consider iteration or tail recursion optimization.</p>
+                </div>
+            </section>
+
+            <section id="function-pointers">
+                <h2>Function Pointers</h2>
+                <p>Functions can be stored in variables and passed as arguments.</p>
+
+                <h3>Basic Syntax</h3>
+                <pre><code>int add(int a, int b) { return a + b; }
+int subtract(int a, int b) { return a - b; }
+
+// Function pointer declaration
+int (*operation)(int, int);
+
+// Assign and call
+operation = add;
+std::cout &lt;&lt; operation(5, 3);  // 8
+
+operation = subtract;
+std::cout &lt;&lt; operation(5, 3);  // 2</code></pre>
+
+                <h3>Using Type Aliases</h3>
+                <pre><code>// typedef (old style)
+typedef int (*BinaryOp)(int, int);
+
+// using (modern, preferred)
+using BinaryOp = int (*)(int, int);
+
+BinaryOp op = add;
+std::cout &lt;&lt; op(10, 5);  // 15</code></pre>
+
+                <h3>Callback Functions</h3>
+                <pre><code>void forEach(int arr[], int size, void (*callback)(int)) {
+    for (int i = 0; i &lt; size; i++) {
+        callback(arr[i]);
+    }
+}
+
+void printDouble(int x) {
+    std::cout &lt;&lt; x * 2 &lt;&lt; " ";
+}
+
+int arr[] = {1, 2, 3, 4, 5};
+forEach(arr, 5, printDouble);  // 2 4 6 8 10</code></pre>
+
+                <h3>std::function (Modern C++)</h3>
+                <pre><code>#include &lt;functional&gt;
+
+std::function&lt;int(int, int)&gt; operation;
+
+operation = add;
+operation = [](int a, int b) { return a * b; };  // Lambda
+
+// More flexible than raw function pointers
+// Can hold functions, lambdas, and functors</code></pre>
+            </section>
+
+            <section id="lambdas">
+                <h2>Lambda Expressions (C++11)</h2>
+                <p>Lambdas are anonymous functions defined inline.</p>
+
+                <h3>Basic Syntax</h3>
+                <pre><code>// [capture](parameters) -&gt; return_type { body }
+
+auto add = [](int a, int b) {
+    return a + b;
+};
+
+std::cout &lt;&lt; add(3, 4);  // 7</code></pre>
+
+                <h3>Capture Clause</h3>
+                <pre><code>int multiplier = 10;
+
+// Capture by value (copy)
+auto mult = [multiplier](int x) {
+    return x * multiplier;
+};
+
+// Capture by reference
+auto increment = [&amp;multiplier]() {
+    multiplier++;  // Modifies original
+};
+
+// Capture all by value
+auto f1 = [=]() { return multiplier; };
+
+// Capture all by reference
+auto f2 = [&amp;]() { multiplier++; };
+
+// Mixed captures
+int a = 1, b = 2;
+auto f3 = [a, &amp;b]() { b = a; };  // a by value, b by reference</code></pre>
+
+                <h3>With STL Algorithms</h3>
+                <pre><code>#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+
+std::vector&lt;int&gt; nums = {5, 2, 8, 1, 9};
+
+// Sort descending
+std::sort(nums.begin(), nums.end(), [](int a, int b) {
+    return a &gt; b;
+});
+
+// Find first greater than 4
+auto it = std::find_if(nums.begin(), nums.end(), [](int x) {
+    return x &gt; 4;
+});
+
+// Count even numbers
+int count = std::count_if(nums.begin(), nums.end(), [](int x) {
+    return x % 2 == 0;
+});
+
+// Transform
+std::vector&lt;int&gt; doubled;
+std::transform(nums.begin(), nums.end(), std::back_inserter(doubled),
+    [](int x) { return x * 2; });</code></pre>
+
+                <h3>Generic Lambdas (C++14)</h3>
+                <pre><code>// auto parameters
+auto add = [](auto a, auto b) {
+    return a + b;
+};
+
+std::cout &lt;&lt; add(1, 2);      // 3
+std::cout &lt;&lt; add(1.5, 2.5);  // 4.0
+std::cout &lt;&lt; add(std::string("Hello"), std::string(" World"));  // Hello World</code></pre>
+
+                <h3>Mutable Lambdas</h3>
+                <pre><code>int count = 0;
+// By default, captured-by-value variables are const
+auto counter = [count]() mutable {
+    return ++count;  // OK with mutable
+};
+
+std::cout &lt;&lt; counter();  // 1
+std::cout &lt;&lt; counter();  // 2
+std::cout &lt;&lt; count;      // Still 0 (original unchanged)</code></pre>
+
+                <h3>Immediately Invoked Lambda</h3>
+                <pre><code>// IIFE - Immediately Invoked Function Expression
+const int result = []() {
+    // Complex initialization
+    int x = heavyComputation();
+    return x * 2;
+}();  // Note the () at the end</code></pre>
+            </section>
+
+            <section id="constexpr">
+                <h2>Constexpr Functions (C++11/14/17)</h2>
+                <p><code>constexpr</code> functions can be evaluated at compile time.</p>
+
+                <pre><code>constexpr int factorial(int n) {
+    return (n &lt;= 1) ? 1 : n * factorial(n - 1);
+}
+
+// Computed at compile time
+constexpr int fact5 = factorial(5);  // 120
+
+// Can also be used at runtime
+int x;
+std::cin &gt;&gt; x;
+int result = factorial(x);  // Computed at runtime</code></pre>
+
+                <h3>constexpr vs const</h3>
+                <pre><code>const int a = 5;            // Constant, might be runtime
+constexpr int b = 5;        // Guaranteed compile-time
+
+const int c = getInput();   // OK: runtime constant
+// constexpr int d = getInput();  // Error! Must be compile-time</code></pre>
+
+                <h3>C++14 Relaxed constexpr</h3>
+                <pre><code>// C++14 allows loops and local variables
+constexpr int factorial(int n) {
+    int result = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        result *= i;
+    }
+    return result;
+}</code></pre>
+
+                <h3>consteval (C++20)</h3>
+                <pre><code>// Must be evaluated at compile time (immediate function)
+consteval int compiletimeOnly(int n) {
+    return n * n;
+}
+
+constexpr int a = compiletimeOnly(5);  // OK
+// int b = compiletimeOnly(x);  // Error if x is runtime</code></pre>
+            </section>
+
+            <section id="templates-intro">
+                <h2>Function Templates (Introduction)</h2>
+                <p>Templates allow writing generic functions that work with any type.</p>
+
+                <pre><code>template &lt;typename T&gt;
+T max(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+// Compiler generates specific versions
+std::cout &lt;&lt; max(3, 7);        // max&lt;int&gt;
+std::cout &lt;&lt; max(3.5, 7.2);    // max&lt;double&gt;
+std::cout &lt;&lt; max('a', 'z');    // max&lt;char&gt;</code></pre>
+
+                <h3>Multiple Template Parameters</h3>
+                <pre><code>template &lt;typename T, typename U&gt;
+auto add(T a, U b) {
+    return a + b;
+}
+
+auto result = add(5, 3.14);  // int + double = double</code></pre>
+
+                <h3>Template Specialization</h3>
+                <pre><code>// General template
+template &lt;typename T&gt;
+void print(T value) {
+    std::cout &lt;&lt; value &lt;&lt; "\n";
+}
+
+// Specialization for bool
+template &lt;&gt;
+void print&lt;bool&gt;(bool value) {
+    std::cout &lt;&lt; (value ? "true" : "false") &lt;&lt; "\n";
+}
+
+print(42);      // 42
+print(true);    // true (not 1)</code></pre>
+
+                <div class="info-box note">
+                    <p class="info-box-title">Note</p>
+                    <p>Templates are covered in more depth in Chapter 10: Advanced Topics.</p>
+                </div>
+            </section>
+
+            <section id="best-practices">
+                <h2>Best Practices</h2>
+                <ul>
+                    <li><strong>Single Responsibility</strong> - Each function should do one thing well</li>
+                    <li><strong>Meaningful Names</strong> - Use verb phrases: <code>calculateArea()</code>, <code>isValid()</code></li>
+                    <li><strong>Keep Functions Short</strong> - If it's too long, break it into smaller functions</li>
+                    <li><strong>Prefer const reference</strong> for parameters that don't need modification</li>
+                    <li><strong>Use nodiscard</strong> (C++17) for functions whose return value shouldn't be ignored</li>
+                    <li><strong>Document complex functions</strong> with comments explaining parameters and return values</li>
+                </ul>
+
+                <pre><code>// Good practices example
+/**
+ * Calculates the area of a rectangle.
+ * @param width The width of the rectangle (must be positive)
+ * @param height The height of the rectangle (must be positive)
+ * @return The area, or -1 if dimensions are invalid
+ */
+[[nodiscard]] double calculateArea(double width, double height) {
+    if (width &lt;= 0 || height &lt;= 0) {
+        return -1;
+    }
+    return width * height;
+}</code></pre>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Write a function that returns the maximum of three numbers.</li>
+                    <li>Create a function to check if a number is prime.</li>
+                    <li>Write a function to reverse a string.</li>
+                    <li>Implement a recursive function to calculate the nth Fibonacci number.</li>
+                    <li>Create overloaded functions to calculate the area of different shapes (circle, rectangle, triangle).</li>
+                    <li>Write a function that takes a callback and applies it to each element of an array.</li>
+                    <li>Create a lambda that captures a variable and counts how many times it's called.</li>
+                    <li>Write a constexpr function to calculate the sum of digits in a number.</li>
+                    <li>Implement a function template that swaps two values of any type.</li>
+                    <li>Create a function that returns multiple values using std::tuple.</li>
+                    <li>Write a function using default parameters to format a date string.</li>
+                    <li>Implement binary search as a recursive function.</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-03-control-flow.html" class="prev">Control Flow</a>
+                <a href="chapter-05-arrays-strings.html" class="next">Arrays & Strings</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 04: Functions</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

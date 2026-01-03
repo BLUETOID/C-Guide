@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 06: Pointers - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html" class="active">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#what-are-pointers">What Are Pointers</a></li>
+                    <li><a href="#declaring">Declaring Pointers</a></li>
+                    <li><a href="#dereferencing">Dereferencing</a></li>
+                    <li><a href="#null-pointers">Null Pointers</a></li>
+                    <li><a href="#pointer-arithmetic">Pointer Arithmetic</a></li>
+                    <li><a href="#pointers-arrays">Pointers and Arrays</a></li>
+                    <li><a href="#pointer-to-pointer">Pointer to Pointer</a></li>
+                    <li><a href="#void-pointers">Void Pointers</a></li>
+                    <li><a href="#const-pointers">Const and Pointers</a></li>
+                    <li><a href="#function-pointers">Function Pointers</a></li>
+                    <li><a href="#references">References vs Pointers</a></li>
+                    <li><a href="#smart-pointers">Smart Pointers Intro</a></li>
+                    <li><a href="#common-errors">Common Errors</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 06</span>
+                <h1>Pointers</h1>
+                <p class="subtitle">Understanding memory addresses and indirect access to data</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>What pointers are and why they're useful</li>
+                    <li>How to declare, initialize, and use pointers</li>
+                    <li>Pointer arithmetic and array relationships</li>
+                    <li>Working with null pointers safely</li>
+                    <li>Void pointers and type casting</li>
+                    <li>Const correctness with pointers</li>
+                    <li>Function pointers for callbacks</li>
+                    <li>Differences between pointers and references</li>
+                    <li>Introduction to smart pointers</li>
+                </ul>
+            </section>
+
+            <section id="what-are-pointers">
+                <h2>What Are Pointers?</h2>
+                <p>A pointer is a variable that stores the memory address of another variable.</p>
+
+                <pre><code>int x = 42;       // x is stored at some memory address
+int* ptr = &amp;x;   // ptr stores the address of x
+
+// Visualization:
+// Variable   Value    Address (example)
+// x          42       0x7ffd5e8c
+// ptr        0x7ffd5e8c  0x7ffd5e90</code></pre>
+
+                <h3>Why Use Pointers?</h3>
+                <ul>
+                    <li><strong>Dynamic memory</strong> - Allocate memory at runtime</li>
+                    <li><strong>Efficient passing</strong> - Pass large objects without copying</li>
+                    <li><strong>Data structures</strong> - Build linked lists, trees, graphs</li>
+                    <li><strong>Polymorphism</strong> - Enable runtime polymorphism in OOP</li>
+                    <li><strong>Hardware access</strong> - Work with memory-mapped I/O</li>
+                    <li><strong>Callbacks</strong> - Pass functions as arguments</li>
+                </ul>
+            </section>
+
+            <section id="declaring">
+                <h2>Declaring Pointers</h2>
+                <pre><code>// Syntax: type* pointer_name;
+int* intPtr;           // Pointer to int
+double* doublePtr;     // Pointer to double
+char* charPtr;         // Pointer to char
+
+// The * can be placed differently (all equivalent)
+int *ptr1;   // Style 1
+int* ptr2;   // Style 2 (preferred in modern C++)
+int * ptr3;  // Style 3
+
+// Multiple declarations (be careful!)
+int* a, b;   // a is pointer, b is int!
+int *a, *b;  // Both are pointers</code></pre>
+
+                <h3>Initializing Pointers</h3>
+                <pre><code>int x = 42;
+
+// Get address with & (address-of operator)
+int* ptr = &amp;x;
+
+// Initialize to null
+int* nullPtr = nullptr;  // C++11 and later
+int* nullPtr2 = NULL;    // C-style (avoid)
+int* nullPtr3 = 0;       // Also works (avoid)
+
+// Never leave uninitialized!
+int* dangerous;  // Points to random memory - DANGEROUS!</code></pre>
+            </section>
+
+            <section id="dereferencing">
+                <h2>Dereferencing</h2>
+                <p>Dereferencing accesses the value at the address a pointer holds.</p>
+
+                <pre><code>int x = 42;
+int* ptr = &amp;x;
+
+// Dereference with * operator
+std::cout &lt;&lt; *ptr;  // 42 (value of x)
+
+// Modify through pointer
+*ptr = 100;
+std::cout &lt;&lt; x;     // 100 (x was modified!)
+
+// Read and write
+int y = *ptr;       // y = 100
+*ptr = *ptr + 1;    // x = 101</code></pre>
+
+                <h3>Address vs Value</h3>
+                <pre><code>int x = 42;
+int* ptr = &amp;x;
+
+std::cout &lt;&lt; ptr;   // 0x7ffd5e8c (address)
+std::cout &lt;&lt; *ptr;  // 42 (value at address)
+std::cout &lt;&lt; &amp;ptr;  // 0x7ffd5e90 (address of pointer itself)</code></pre>
+            </section>
+
+            <section id="null-pointers">
+                <h2>Null Pointers</h2>
+                <p>A null pointer doesn't point to any valid memory location.</p>
+
+                <pre><code>// nullptr (C++11) - the preferred way
+int* ptr = nullptr;
+
+// Checking for null
+if (ptr == nullptr) {
+    std::cout &lt;&lt; "Pointer is null\n";
+}
+
+// Implicit conversion to bool
+if (ptr) {
+    std::cout &lt;&lt; "Pointer is valid\n";
+} else {
+    std::cout &lt;&lt; "Pointer is null\n";
+}
+
+// DANGER: Dereferencing null causes crash!
+// *ptr = 42;  // Segmentation fault!</code></pre>
+
+                <h3>Safe Pointer Access</h3>
+                <pre><code>void processData(int* data) {
+    // Always check before dereferencing
+    if (data == nullptr) {
+        std::cout &lt;&lt; "Error: null pointer\n";
+        return;
+    }
+    
+    // Safe to use
+    std::cout &lt;&lt; "Value: " &lt;&lt; *data &lt;&lt; "\n";
+}
+
+// Optional: Use references when null isn't allowed
+void processDataSafe(int&amp; data) {
+    // References can't be null
+    std::cout &lt;&lt; "Value: " &lt;&lt; data &lt;&lt; "\n";
+}</code></pre>
+            </section>
+
+            <section id="pointer-arithmetic">
+                <h2>Pointer Arithmetic</h2>
+                <p>Pointers can be incremented/decremented to navigate memory.</p>
+
+                <pre><code>int arr[] = {10, 20, 30, 40, 50};
+int* ptr = arr;
+
+std::cout &lt;&lt; *ptr;      // 10
+std::cout &lt;&lt; *(ptr+1);  // 20
+std::cout &lt;&lt; *(ptr+2);  // 30
+
+// Increment moves by sizeof(type)
+ptr++;                   // Now points to arr[1]
+std::cout &lt;&lt; *ptr;      // 20
+
+ptr += 2;                // Now points to arr[3]
+std::cout &lt;&lt; *ptr;      // 40
+
+ptr--;                   // Now points to arr[2]
+std::cout &lt;&lt; *ptr;      // 30</code></pre>
+
+                <h3>Pointer Subtraction</h3>
+                <pre><code>int arr[] = {10, 20, 30, 40, 50};
+int* start = &amp;arr[0];
+int* end = &amp;arr[4];
+
+// Difference gives number of elements
+ptrdiff_t diff = end - start;  // 4
+
+// Useful for finding index
+int* ptr = &amp;arr[2];
+int index = ptr - arr;  // 2</code></pre>
+
+                <h3>Comparison</h3>
+                <pre><code>int arr[5];
+int* p1 = &amp;arr[1];
+int* p2 = &amp;arr[3];
+
+if (p1 &lt; p2) {
+    std::cout &lt;&lt; "p1 comes before p2\n";
+}
+
+// Useful for iteration
+int* ptr = arr;
+int* end = arr + 5;
+while (ptr &lt; end) {
+    std::cout &lt;&lt; *ptr++ &lt;&lt; " ";
+}</code></pre>
+
+                <h3>How Pointer Arithmetic Works</h3>
+                <pre><code>// Adding 1 doesn't add 1 byte, but sizeof(type) bytes
+int* intPtr;
+char* charPtr;
+double* doublePtr;
+
+// If all start at address 0x1000:
+// intPtr + 1 = 0x1004     (4 bytes for int)
+// charPtr + 1 = 0x1001    (1 byte for char)
+// doublePtr + 1 = 0x1008  (8 bytes for double)</code></pre>
+            </section>
+
+            <section id="pointers-arrays">
+                <h2>Pointers and Arrays</h2>
+                <p>Array names decay to pointers in most contexts.</p>
+
+                <pre><code>int arr[] = {10, 20, 30, 40, 50};
+
+// Array name is a pointer to first element
+int* ptr = arr;        // Same as: int* ptr = &amp;arr[0];
+
+// These are equivalent
+std::cout &lt;&lt; arr[2];   // 30
+std::cout &lt;&lt; *(arr+2); // 30
+std::cout &lt;&lt; ptr[2];   // 30
+std::cout &lt;&lt; *(ptr+2); // 30</code></pre>
+
+                <h3>Iterating with Pointers</h3>
+                <pre><code>int arr[] = {1, 2, 3, 4, 5};
+int size = 5;
+
+// Method 1: Index
+for (int i = 0; i &lt; size; i++) {
+    std::cout &lt;&lt; arr[i] &lt;&lt; " ";
+}
+
+// Method 2: Pointer arithmetic
+for (int* p = arr; p &lt; arr + size; p++) {
+    std::cout &lt;&lt; *p &lt;&lt; " ";
+}
+
+// Method 3: Pointer with index
+int* ptr = arr;
+for (int i = 0; i &lt; size; i++) {
+    std::cout &lt;&lt; ptr[i] &lt;&lt; " ";
+}</code></pre>
+
+                <h3>Arrays as Function Parameters</h3>
+                <pre><code>// These declarations are equivalent for parameters
+void func(int arr[]);     // Looks like array
+void func(int arr[10]);   // Size is ignored
+void func(int* arr);      // Actually a pointer
+
+// You need to pass size separately
+void printArray(int* arr, int size) {
+    for (int i = 0; i &lt; size; i++) {
+        std::cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+}
+
+int main() {
+    int arr[] = {1, 2, 3, 4, 5};
+    printArray(arr, 5);
+}</code></pre>
+
+                <h3>Differences</h3>
+                <pre><code>int arr[5] = {1, 2, 3, 4, 5};
+int* ptr = arr;
+
+// sizeof difference
+sizeof(arr);   // 20 (5 * 4 bytes)
+sizeof(ptr);   // 8 (pointer size on 64-bit)
+
+// Assignment
+// arr = ptr;  // Error! Can't reassign array
+ptr = arr;     // OK
+
+// Address-of
+&amp;arr;    // Pointer to array: int(*)[5]
+&amp;ptr;    // Pointer to pointer: int**</code></pre>
+            </section>
+
+            <section id="pointer-to-pointer">
+                <h2>Pointer to Pointer</h2>
+                <p>Pointers can point to other pointers, creating multiple levels of indirection.</p>
+
+                <pre><code>int x = 42;
+int* ptr = &amp;x;        // Pointer to x
+int** pptr = &amp;ptr;    // Pointer to ptr
+
+std::cout &lt;&lt; x;       // 42
+std::cout &lt;&lt; *ptr;    // 42
+std::cout &lt;&lt; **pptr;  // 42
+
+// Modify through double pointer
+**pptr = 100;
+std::cout &lt;&lt; x;       // 100</code></pre>
+
+                <h3>Use Cases</h3>
+                <pre><code>// 1. Dynamic 2D arrays
+int** matrix = new int*[rows];
+for (int i = 0; i &lt; rows; i++) {
+    matrix[i] = new int[cols];
+}
+
+// 2. Modifying a pointer in a function
+void allocate(int** ptr) {
+    *ptr = new int(42);
+}
+
+int* myPtr = nullptr;
+allocate(&amp;myPtr);
+std::cout &lt;&lt; *myPtr;  // 42
+
+// 3. Array of strings (C-style)
+const char* names[] = {"Alice", "Bob", "Charlie"};
+// names is: const char**</code></pre>
+            </section>
+
+            <section id="void-pointers">
+                <h2>Void Pointers</h2>
+                <p><code>void*</code> is a generic pointer that can point to any type.</p>
+
+                <pre><code>int x = 42;
+double y = 3.14;
+
+void* ptr;
+ptr = &amp;x;   // OK
+ptr = &amp;y;   // OK
+
+// Can't dereference directly
+// std::cout &lt;&lt; *ptr;  // Error!
+
+// Must cast first
+ptr = &amp;x;
+int* intPtr = static_cast&lt;int*&gt;(ptr);
+std::cout &lt;&lt; *intPtr;  // 42</code></pre>
+
+                <h3>Use Cases</h3>
+                <pre><code>// Generic functions (like C's qsort)
+void* memcpy(void* dest, const void* src, size_t n);
+
+// Custom allocators
+void* myAlloc(size_t size) {
+    return malloc(size);
+}
+
+// Type-erased callbacks
+struct Callback {
+    void (*func)(void* data);
+    void* data;
+};
+
+// Note: Prefer templates in modern C++</code></pre>
+
+                <div class="info-box tip">
+                    <p class="info-box-title">Modern Alternative</p>
+                    <p>In modern C++, prefer templates, <code>std::any</code>, or <code>std::variant</code> over void pointers for type-safe generics.</p>
+                </div>
+            </section>
+
+            <section id="const-pointers">
+                <h2>Const and Pointers</h2>
+                <p>There are multiple ways to combine const with pointers.</p>
+
+                <h3>Pointer to Const</h3>
+                <p>Can't modify the value, but can change what it points to.</p>
+                <pre><code>int x = 10, y = 20;
+const int* ptr = &amp;x;  // Or: int const* ptr
+
+// *ptr = 15;   // Error! Can't modify value
+ptr = &amp;y;       // OK, can point elsewhere
+std::cout &lt;&lt; *ptr;  // 20</code></pre>
+
+                <h3>Const Pointer</h3>
+                <p>Can modify the value, but can't change what it points to.</p>
+                <pre><code>int x = 10, y = 20;
+int* const ptr = &amp;x;
+
+*ptr = 15;       // OK, can modify value
+// ptr = &amp;y;     // Error! Can't point elsewhere
+std::cout &lt;&lt; *ptr;  // 15</code></pre>
+
+                <h3>Const Pointer to Const</h3>
+                <p>Can't modify value or change what it points to.</p>
+                <pre><code>int x = 10, y = 20;
+const int* const ptr = &amp;x;
+
+// *ptr = 15;   // Error!
+// ptr = &amp;y;    // Error!</code></pre>
+
+                <h3>Reading Const Declarations</h3>
+                <pre><code>// Read right to left:
+int* ptr;              // ptr is a pointer to int
+const int* ptr;        // ptr is a pointer to const int
+int* const ptr;        // ptr is a const pointer to int
+const int* const ptr;  // ptr is a const pointer to const int
+
+// Mnemonic: const before * = const value
+//           const after * = const pointer</code></pre>
+            </section>
+
+            <section id="function-pointers">
+                <h2>Function Pointers</h2>
+                <p>Pointers can store the address of functions.</p>
+
+                <pre><code>// Function to point to
+int add(int a, int b) { return a + b; }
+int subtract(int a, int b) { return a - b; }
+
+// Declare function pointer
+int (*operation)(int, int);
+
+// Assign and call
+operation = add;
+std::cout &lt;&lt; operation(5, 3);  // 8
+
+operation = subtract;
+std::cout &lt;&lt; operation(5, 3);  // 2</code></pre>
+
+                <h3>Type Aliases</h3>
+                <pre><code>// Using (modern, preferred)
+using BinaryOp = int(*)(int, int);
+
+// Typedef (old style)
+typedef int (*BinaryOp)(int, int);
+
+BinaryOp op = add;
+std::cout &lt;&lt; op(10, 5);  // 15</code></pre>
+
+                <h3>Callbacks</h3>
+                <pre><code>void forEach(int arr[], int size, void (*callback)(int)) {
+    for (int i = 0; i &lt; size; i++) {
+        callback(arr[i]);
+    }
+}
+
+void printDouble(int x) {
+    std::cout &lt;&lt; x * 2 &lt;&lt; " ";
+}
+
+void printSquare(int x) {
+    std::cout &lt;&lt; x * x &lt;&lt; " ";
+}
+
+int arr[] = {1, 2, 3, 4, 5};
+forEach(arr, 5, printDouble);  // 2 4 6 8 10
+forEach(arr, 5, printSquare);  // 1 4 9 16 25</code></pre>
+
+                <h3>Array of Function Pointers</h3>
+                <pre><code>int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+int mul(int a, int b) { return a * b; }
+int div(int a, int b) { return a / b; }
+
+// Array of function pointers
+int (*operations[])(int, int) = {add, sub, mul, div};
+
+// Call by index
+std::cout &lt;&lt; operations[0](10, 5);  // 15 (add)
+std::cout &lt;&lt; operations[2](10, 5);  // 50 (mul)
+
+// Calculator example
+int calculate(int a, int b, int opIndex) {
+    return operations[opIndex](a, b);
+}</code></pre>
+            </section>
+
+            <section id="references">
+                <h2>References vs Pointers</h2>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Feature</th>
+                        <th>Pointer</th>
+                        <th>Reference</th>
+                    </tr>
+                    <tr>
+                        <td>Syntax</td>
+                        <td><code>int* ptr</code></td>
+                        <td><code>int&amp; ref</code></td>
+                    </tr>
+                    <tr>
+                        <td>Null</td>
+                        <td>Can be null</td>
+                        <td>Cannot be null</td>
+                    </tr>
+                    <tr>
+                        <td>Reassignment</td>
+                        <td>Can point elsewhere</td>
+                        <td>Bound forever</td>
+                    </tr>
+                    <tr>
+                        <td>Initialization</td>
+                        <td>Can be uninitialized</td>
+                        <td>Must be initialized</td>
+                    </tr>
+                    <tr>
+                        <td>Dereferencing</td>
+                        <td>Need <code>*</code></td>
+                        <td>Automatic</td>
+                    </tr>
+                    <tr>
+                        <td>Arithmetic</td>
+                        <td>Supported</td>
+                        <td>Not supported</td>
+                    </tr>
+                    <tr>
+                        <td>Memory</td>
+                        <td>Has own address</td>
+                        <td>Alias (no memory)</td>
+                    </tr>
+                </table>
+
+                <pre><code>// Pointer
+int x = 10;
+int* ptr = &amp;x;
+*ptr = 20;     // Need to dereference
+ptr = nullptr; // Can be null
+
+// Reference
+int&amp; ref = x;
+ref = 30;      // No dereference needed
+// Can't make ref refer to something else
+// Can't be null</code></pre>
+
+                <h3>When to Use Each</h3>
+                <pre><code>// Use references when:
+// - You need an alias that won't be null
+// - Passing to functions (cleaner syntax)
+void process(const std::string&amp; str);
+
+// Use pointers when:
+// - Value might be null (optional)
+// - Need to reassign to different objects
+// - Working with dynamic memory
+// - Need pointer arithmetic
+void process(Data* optional);  // Can pass nullptr</code></pre>
+            </section>
+
+            <section id="smart-pointers">
+                <h2>Smart Pointers Introduction</h2>
+                <p>Smart pointers manage memory automatically, preventing leaks.</p>
+
+                <h3>The Problem with Raw Pointers</h3>
+                <pre><code>void function() {
+    int* ptr = new int(42);
+    
+    // ... code that might throw or return early ...
+    
+    delete ptr;  // Might never be reached!
+}</code></pre>
+
+                <h3>std::unique_ptr</h3>
+                <p>Exclusive ownership - one owner, automatic deletion.</p>
+                <pre><code>#include &lt;memory&gt;
+
+// Create
+std::unique_ptr&lt;int&gt; ptr = std::make_unique&lt;int&gt;(42);
+
+// Use like regular pointer
+std::cout &lt;&lt; *ptr;  // 42
+
+// Automatic cleanup when out of scope
+// No delete needed!
+
+// Transfer ownership
+std::unique_ptr&lt;int&gt; ptr2 = std::move(ptr);
+// ptr is now null, ptr2 owns the memory</code></pre>
+
+                <h3>std::shared_ptr</h3>
+                <p>Shared ownership - multiple owners, deleted when last owner dies.</p>
+                <pre><code>#include &lt;memory&gt;
+
+std::shared_ptr&lt;int&gt; ptr1 = std::make_shared&lt;int&gt;(42);
+std::shared_ptr&lt;int&gt; ptr2 = ptr1;  // Both own it
+
+std::cout &lt;&lt; ptr1.use_count();  // 2
+
+ptr1.reset();  // ptr1 releases ownership
+std::cout &lt;&lt; ptr2.use_count();  // 1
+// Memory freed when ptr2 dies</code></pre>
+
+                <h3>std::weak_ptr</h3>
+                <p>Non-owning observer of shared_ptr.</p>
+                <pre><code>std::shared_ptr&lt;int&gt; shared = std::make_shared&lt;int&gt;(42);
+std::weak_ptr&lt;int&gt; weak = shared;
+
+// Check if still alive
+if (auto locked = weak.lock()) {
+    std::cout &lt;&lt; *locked;  // 42
+}
+
+shared.reset();  // Memory freed
+
+if (weak.expired()) {
+    std::cout &lt;&lt; "Object is gone\n";
+}</code></pre>
+
+                <div class="info-box note">
+                    <p class="info-box-title">Note</p>
+                    <p>Smart pointers are covered in depth in Chapter 09: Memory Management.</p>
+                </div>
+            </section>
+
+            <section id="common-errors">
+                <h2>Common Pointer Errors</h2>
+                <div class="common-mistakes">
+                    <div class="mistake">
+                        <p class="mistake-title">Dangling Pointer</p>
+                        <pre><code>int* ptr;
+{
+    int x = 42;
+    ptr = &amp;x;
+}  // x destroyed
+// *ptr is now dangling!</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Memory Leak</p>
+                        <pre><code>void leak() {
+    int* ptr = new int(42);
+    // Forgot delete ptr;
+}  // Memory leaked!</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Double Delete</p>
+                        <pre><code>int* ptr = new int(42);
+delete ptr;
+delete ptr;  // Undefined behavior!</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Null Dereference</p>
+                        <pre><code>int* ptr = nullptr;
+*ptr = 42;  // Crash!</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Array Delete Mismatch</p>
+                        <pre><code>int* arr = new int[10];
+delete arr;    // Wrong! Should be delete[]
+
+int* single = new int(42);
+delete[] single;  // Wrong! Should be delete</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Uninitialized Pointer</p>
+                        <pre><code>int* ptr;        // Contains garbage address
+*ptr = 42;       // Undefined behavior!</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Buffer Overflow</p>
+                        <pre><code>int arr[5];
+int* ptr = arr;
+*(ptr + 10) = 42;  // Out of bounds!</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Write a function that swaps two integers using pointers.</li>
+                    <li>Implement a function to reverse an array using pointers.</li>
+                    <li>Create a dynamic array and resize it (similar to vector growth).</li>
+                    <li>Write a function to find the maximum element using pointer arithmetic.</li>
+                    <li>Implement a simple linked list with add and display operations.</li>
+                    <li>Create a function that takes a callback to transform array elements.</li>
+                    <li>Write a safe function that handles null pointers gracefully.</li>
+                    <li>Implement a 2D dynamic array using pointer to pointer.</li>
+                    <li>Create a program that demonstrates const correctness with pointers.</li>
+                    <li>Write code comparing performance of passing by value, reference, and pointer.</li>
+                    <li>Implement a simple memory pool allocator.</li>
+                    <li>Convert a pointer-based function to use smart pointers.</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-05-arrays-strings.html" class="prev">Arrays & Strings</a>
+                <a href="chapter-07-oop.html" class="next">OOP</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 06: Pointers</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

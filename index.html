@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Guide - Master Modern C++</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Game Canvas Background */
+        #gameCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Overlay gradient */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Main Content */
+        .landing {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Stylized C++ Logo */
+        .logo-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .cpp-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(8rem, 20vw, 16rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #06b6d4 0%, #6366f1 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: clamp(1.25rem, 4vw, 2rem);
+            color: #fff;
+            margin-bottom: 3rem;
+            font-weight: 500;
+            max-width: 600px;
+        }
+
+        .tagline span {
+            background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Get Started Button */
+        .cta-button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .cta-button svg {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(99, 102, 241, 0.6);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Code snippets floating */
+        .floating-code {
+            position: fixed;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: rgba(99, 102, 241, 0.12);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatCode 20s linear infinite;
+        }
+
+        @keyframes floatCode {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Bottom info */
+        .bottom-info {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 3rem;
+            z-index: 2;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-item .number {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info-item .label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Corner decorations */
+        .corner-decoration {
+            position: fixed;
+            width: 150px;
+            height: 150px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .corner-decoration.top-left {
+            top: 2rem;
+            left: 2rem;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.top-right {
+            top: 2rem;
+            right: 2rem;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: 2rem;
+            left: 2rem;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 2rem;
+            right: 2rem;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Version badge */
+        .version-badge {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #a5b4fc;
+            z-index: 3;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .bottom-info {
+                gap: 1.5rem;
+            }
+
+            .info-item .number {
+                font-size: 1.5rem;
+            }
+
+            .corner-decoration {
+                display: none;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Game Canvas - Snake Game Running in Background -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Floating Code Snippets -->
+    <div id="floatingCode"></div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Corner Decorations -->
+    <div class="corner-decoration top-left"></div>
+    <div class="corner-decoration top-right"></div>
+    <div class="corner-decoration bottom-left"></div>
+    <div class="corner-decoration bottom-right"></div>
+
+    <!-- Version Badge -->
+    <div class="version-badge">C++23</div>
+
+    <!-- Main Content -->
+    <main class="landing">
+        <div class="logo-container">
+            <h1 class="cpp-logo">C++</h1>
+        </div>
+        
+        <p class="subtitle">The Complete Guide</p>
+        
+        <p class="tagline">From <span>zero</span> to <span>hero</span> — master the most powerful programming language</p>
+        
+        <a href="chapters.html" class="cta-button">
+            Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </a>
+    </main>
+
+    <!-- Bottom Stats -->
+    <div class="bottom-info">
+        <div class="info-item">
+            <div class="number">10+</div>
+            <div class="label">Chapters</div>
+        </div>
+        <div class="info-item">
+            <div class="number">100+</div>
+            <div class="label">Examples</div>
+        </div>
+        <div class="info-item">
+            <div class="number">50+</div>
+            <div class="label">Functions</div>
+        </div>
+    </div>
+
+    <script>
+        // Snake Game Background
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Snake game variables
+        const gridSize = 20;
+        let snake = [
+            { x: 10, y: 10 },
+            { x: 9, y: 10 },
+            { x: 8, y: 10 }
+        ];
+        let direction = { x: 1, y: 0 };
+        let food = { x: 15, y: 15 };
+        let score = 0;
+
+        // Multiple AI snakes for visual interest
+        const snakes = [];
+        const numSnakes = 4;
+        const colors = [
+            { head: '#06b6d4', body: 'rgba(6, 182, 212, 0.3)' },
+            { head: '#6366f1', body: 'rgba(99, 102, 241, 0.3)' },
+            { head: '#8b5cf6', body: 'rgba(139, 92, 246, 0.3)' },
+            { head: '#22c55e', body: 'rgba(34, 197, 94, 0.3)' }
+        ];
+
+        for (let i = 0; i < numSnakes; i++) {
+            const startX = Math.floor(Math.random() * 30) + 5;
+            const startY = Math.floor(Math.random() * 20) + 5;
+            snakes.push({
+                segments: [
+                    { x: startX, y: startY },
+                    { x: startX - 1, y: startY },
+                    { x: startX - 2, y: startY },
+                    { x: startX - 3, y: startY },
+                    { x: startX - 4, y: startY }
+                ],
+                direction: { x: 1, y: 0 },
+                color: colors[i],
+                turnCounter: 0,
+                nextTurn: Math.floor(Math.random() * 20) + 10
+            });
+        }
+
+        // Food particles
+        const foods = [];
+        for (let i = 0; i < 5; i++) {
+            foods.push({
+                x: Math.floor(Math.random() * (canvas.width / gridSize)),
+                y: Math.floor(Math.random() * (canvas.height / gridSize)),
+                pulse: Math.random() * Math.PI * 2
+            });
+        }
+
+        function drawSnake(snake, color) {
+            snake.segments.forEach((segment, index) => {
+                const x = segment.x * gridSize;
+                const y = segment.y * gridSize;
+                const size = index === 0 ? gridSize - 2 : gridSize - 4;
+                const offset = index === 0 ? 1 : 2;
+
+                ctx.fillStyle = index === 0 ? color.head : color.body;
+                ctx.beginPath();
+                ctx.roundRect(x + offset, y + offset, size, size, 4);
+                ctx.fill();
+            });
+        }
+
+        function drawFood(food) {
+            const x = food.x * gridSize + gridSize / 2;
+            const y = food.y * gridSize + gridSize / 2;
+            const pulse = Math.sin(food.pulse) * 2 + 6;
+
+            ctx.fillStyle = '#06b6d4';
+            ctx.beginPath();
+            ctx.arc(x, y, pulse, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawGrid() {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+            ctx.lineWidth = 1;
+
+            for (let x = 0; x < canvas.width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+
+            for (let y = 0; y < canvas.height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+
+        function moveSnake(snake) {
+            const head = { ...snake.segments[0] };
+            head.x += snake.direction.x;
+            head.y += snake.direction.y;
+
+            // Wrap around screen
+            const maxX = Math.floor(canvas.width / gridSize);
+            const maxY = Math.floor(canvas.height / gridSize);
+            
+            if (head.x >= maxX) head.x = 0;
+            if (head.x < 0) head.x = maxX - 1;
+            if (head.y >= maxY) head.y = 0;
+            if (head.y < 0) head.y = maxY - 1;
+
+            snake.segments.unshift(head);
+
+            // Check food collision
+            let ate = false;
+            foods.forEach(food => {
+                if (head.x === food.x && head.y === food.y) {
+                    food.x = Math.floor(Math.random() * maxX);
+                    food.y = Math.floor(Math.random() * maxY);
+                    ate = true;
+                }
+            });
+
+            if (!ate) {
+                snake.segments.pop();
+            }
+
+            // Random direction change for AI
+            snake.turnCounter++;
+            if (snake.turnCounter >= snake.nextTurn) {
+                snake.turnCounter = 0;
+                snake.nextTurn = Math.floor(Math.random() * 30) + 15;
+                
+                const directions = [
+                    { x: 1, y: 0 },
+                    { x: -1, y: 0 },
+                    { x: 0, y: 1 },
+                    { x: 0, y: -1 }
+                ];
+                
+                // Don't go backwards
+                const validDirs = directions.filter(d => 
+                    !(d.x === -snake.direction.x && d.y === -snake.direction.y)
+                );
+                
+                snake.direction = validDirs[Math.floor(Math.random() * validDirs.length)];
+            }
+        }
+
+        function gameLoop() {
+            // Clear with fade effect
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw subtle grid
+            drawGrid();
+
+            // Update and draw foods
+            foods.forEach(food => {
+                food.pulse += 0.1;
+                drawFood(food);
+            });
+
+            // Update and draw snakes
+            snakes.forEach(snake => {
+                moveSnake(snake);
+                drawSnake(snake, snake.color);
+            });
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Slower game loop for smooth visuals
+        setInterval(() => {
+            // Movement is handled in the faster animation loop
+        }, 150);
+
+        gameLoop();
+
+        // Create floating code snippets
+        const codeSnippets = [
+            '#include <iostream>',
+            'int main() {',
+            'std::cout << "Hello";',
+            'return 0;',
+            'class Object {};',
+            'template<typename T>',
+            'std::vector<int> v;',
+            'auto x = 42;',
+            'constexpr int n = 10;',
+            'std::unique_ptr<T>',
+            'lambda = []() {};',
+            'for (auto& i : v)',
+            'namespace cpp {}',
+            'virtual void f();',
+            'std::string s;'
+        ];
+
+        function createFloatingCode() {
+            const container = document.getElementById('floatingCode');
+            
+            setInterval(() => {
+                const code = document.createElement('div');
+                code.className = 'floating-code';
+                code.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+                code.style.left = Math.random() * 100 + '%';
+                code.style.animationDuration = (15 + Math.random() * 10) + 's';
+                code.style.animationDelay = '0s';
+                container.appendChild(code);
+
+                setTimeout(() => code.remove(), 25000);
+            }, 2000);
+        }
+
+        createFloatingCode();
+
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (5 + Math.random() * 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                const colors = ['rgba(6, 182, 212, 0.5)', 'rgba(99, 102, 241, 0.5)', 'rgba(139, 92, 246, 0.5)'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.width = (2 + Math.random() * 4) + 'px';
+                particle.style.height = particle.style.width;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+</body>
+</html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Functions Reference - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Quick Jump</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#string-functions">String Functions</a></li>
+                    <li><a href="#array-functions">Array/Vector</a></li>
+                    <li><a href="#math-functions">Math Functions</a></li>
+                    <li><a href="#io-functions">I/O Functions</a></li>
+                    <li><a href="#algorithm-functions">Algorithms</a></li>
+                    <li><a href="#utility-functions">Utilities</a></li>
+                    <li><a href="#memory-functions">Memory</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-header" style="margin-top:1rem"><h3>Chapters</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <h1><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:36px;height:36px;vertical-align:middle;margin-right:0.5rem;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>C++ Built-in Functions Reference</h1>
+                <p class="subtitle">Quick reference for commonly used C++ functions</p>
+            </header>
+
+            <!-- STRING FUNCTIONS -->
+            <section id="string-functions">
+                <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;vertical-align:middle;margin-right:0.5rem;"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>String Functions</h2>
+                <p>Include: <code>#include &lt;string&gt;</code></p>
+                
+                <div class="function-grid">
+                    <div class="function-card">
+                        <h4>length() / size()</h4>
+                        <p>Get string length</p>
+                        <pre><code>std::string s = "Hello";
+s.length();  // 5
+s.size();    // 5</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>empty()</h4>
+                        <p>Check if string is empty</p>
+                        <pre><code>std::string s = "";
+s.empty();  // true</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>substr(pos, len)</h4>
+                        <p>Extract substring</p>
+                        <pre><code>std::string s = "Hello World";
+s.substr(0, 5);  // "Hello"
+s.substr(6);     // "World"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>find(str)</h4>
+                        <p>Find substring position</p>
+                        <pre><code>std::string s = "Hello World";
+s.find("World");  // 6
+s.find("xyz");    // string::npos</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>rfind(str)</h4>
+                        <p>Find last occurrence</p>
+                        <pre><code>std::string s = "hello hello";
+s.rfind("hello");  // 6</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>append() / +=</h4>
+                        <p>Add to end of string</p>
+                        <pre><code>std::string s = "Hello";
+s.append(" World");
+s += "!";  // "Hello World!"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>insert(pos, str)</h4>
+                        <p>Insert at position</p>
+                        <pre><code>std::string s = "Helo";
+s.insert(3, "l");  // "Hello"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>erase(pos, len)</h4>
+                        <p>Remove characters</p>
+                        <pre><code>std::string s = "Hello World";
+s.erase(5, 6);  // "Hello"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>replace(pos, len, str)</h4>
+                        <p>Replace substring</p>
+                        <pre><code>std::string s = "Hello World";
+s.replace(6, 5, "C++");
+// "Hello C++"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>c_str()</h4>
+                        <p>Get C-style string</p>
+                        <pre><code>std::string s = "Hello";
+const char* c = s.c_str();</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>at(index) / []</h4>
+                        <p>Access character</p>
+                        <pre><code>std::string s = "Hello";
+s[0];     // 'H' (no bounds check)
+s.at(0);  // 'H' (throws if out)</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>front() / back()</h4>
+                        <p>First/last character</p>
+                        <pre><code>std::string s = "Hello";
+s.front();  // 'H'
+s.back();   // 'o'</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>clear()</h4>
+                        <p>Remove all characters</p>
+                        <pre><code>std::string s = "Hello";
+s.clear();  // ""</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>compare(str)</h4>
+                        <p>Compare strings</p>
+                        <pre><code>std::string s = "abc";
+s.compare("abc");  // 0
+s.compare("abd");  // -1</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>starts_with() (C++20)</h4>
+                        <p>Check prefix</p>
+                        <pre><code>std::string s = "Hello";
+s.starts_with("He");  // true</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>ends_with() (C++20)</h4>
+                        <p>Check suffix</p>
+                        <pre><code>std::string s = "Hello";
+s.ends_with("lo");  // true</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>stoi(), stol(), stod()</h4>
+                        <p>String to number</p>
+                        <pre><code>std::stoi("42");     // 42
+std::stod("3.14");   // 3.14
+std::stol("999999"); // 999999L</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>to_string()</h4>
+                        <p>Number to string</p>
+                        <pre><code>std::to_string(42);    // "42"
+std::to_string(3.14);  // "3.140000"</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ARRAY/VECTOR FUNCTIONS -->
+            <section id="array-functions">
+                <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;vertical-align:middle;margin-right:0.5rem;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Array & Vector Functions</h2>
+                <p>Include: <code>#include &lt;vector&gt;</code> <code>#include &lt;array&gt;</code></p>
+                
+                <div class="function-grid">
+                    <div class="function-card">
+                        <h4>size()</h4>
+                        <p>Get number of elements</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+v.size();  // 3</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>empty()</h4>
+                        <p>Check if empty</p>
+                        <pre><code>std::vector&lt;int&gt; v;
+v.empty();  // true</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>push_back(val)</h4>
+                        <p>Add element at end</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2};
+v.push_back(3);  // {1,2,3}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>pop_back()</h4>
+                        <p>Remove last element</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+v.pop_back();  // {1,2}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>emplace_back(args)</h4>
+                        <p>Construct at end</p>
+                        <pre><code>std::vector&lt;std::pair&lt;int,int&gt;&gt; v;
+v.emplace_back(1, 2);</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>front() / back()</h4>
+                        <p>First/last element</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+v.front();  // 1
+v.back();   // 3</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>at(index) / []</h4>
+                        <p>Access element</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+v[0];     // 1 (no check)
+v.at(0);  // 1 (throws)</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>clear()</h4>
+                        <p>Remove all elements</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+v.clear();  // {}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>insert(pos, val)</h4>
+                        <p>Insert at position</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,3};
+v.insert(v.begin()+1, 2);
+// {1,2,3}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>erase(pos)</h4>
+                        <p>Remove at position</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+v.erase(v.begin()+1);
+// {1,3}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>resize(n)</h4>
+                        <p>Change size</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2};
+v.resize(5);  // {1,2,0,0,0}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>reserve(n)</h4>
+                        <p>Reserve capacity</p>
+                        <pre><code>std::vector&lt;int&gt; v;
+v.reserve(100);  // Preallocate</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>capacity()</h4>
+                        <p>Get capacity</p>
+                        <pre><code>std::vector&lt;int&gt; v;
+v.reserve(100);
+v.capacity();  // 100</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>shrink_to_fit()</h4>
+                        <p>Reduce capacity to size</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+v.shrink_to_fit();</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>begin() / end()</h4>
+                        <p>Iterator to start/end</p>
+                        <pre><code>for (auto it = v.begin(); 
+     it != v.end(); ++it)</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>rbegin() / rend()</h4>
+                        <p>Reverse iterators</p>
+                        <pre><code>for (auto it = v.rbegin();
+     it != v.rend(); ++it)</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>data()</h4>
+                        <p>Get raw pointer</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+int* p = v.data();</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>swap(other)</h4>
+                        <p>Swap contents</p>
+                        <pre><code>std::vector&lt;int&gt; a={1}, b={2};
+a.swap(b);  // a={2}, b={1}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Continued in Part 2... -->
+            <div class="continue-note">
+                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;vertical-align:middle;margin-right:0.5rem;"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>Scroll down for Math, I/O, Algorithm, and Utility functions</p>
+            </div>
+
+            <!-- MATH FUNCTIONS -->
+            <section id="math-functions">
+                <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;vertical-align:middle;margin-right:0.5rem;"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>Math Functions</h2>
+                <p>Include: <code>#include &lt;cmath&gt;</code></p>
+                
+                <div class="function-grid">
+                    <div class="function-card">
+                        <h4>abs(x)</h4>
+                        <p>Absolute value</p>
+                        <pre><code>std::abs(-5);    // 5
+std::abs(-3.14); // 3.14</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>pow(base, exp)</h4>
+                        <p>Power function</p>
+                        <pre><code>std::pow(2, 3);   // 8.0
+std::pow(9, 0.5); // 3.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>sqrt(x)</h4>
+                        <p>Square root</p>
+                        <pre><code>std::sqrt(16);  // 4.0
+std::sqrt(2);   // 1.414...</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>cbrt(x)</h4>
+                        <p>Cube root</p>
+                        <pre><code>std::cbrt(27);  // 3.0
+std::cbrt(8);   // 2.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>ceil(x)</h4>
+                        <p>Round up</p>
+                        <pre><code>std::ceil(2.3);   // 3.0
+std::ceil(-2.3);  // -2.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>floor(x)</h4>
+                        <p>Round down</p>
+                        <pre><code>std::floor(2.7);  // 2.0
+std::floor(-2.7); // -3.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>round(x)</h4>
+                        <p>Round to nearest</p>
+                        <pre><code>std::round(2.5);  // 3.0
+std::round(2.4);  // 2.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>trunc(x)</h4>
+                        <p>Truncate decimal</p>
+                        <pre><code>std::trunc(2.9);  // 2.0
+std::trunc(-2.9); // -2.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>fmod(x, y)</h4>
+                        <p>Floating-point modulo</p>
+                        <pre><code>std::fmod(5.3, 2);  // 1.3</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>max(a, b) / min(a, b)</h4>
+                        <p>Maximum/minimum</p>
+                        <pre><code>std::max(3, 7);  // 7
+std::min(3, 7);  // 3</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>log(x) / log10(x)</h4>
+                        <p>Logarithm</p>
+                        <pre><code>std::log(2.718);   // ~1.0
+std::log10(100);   // 2.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>exp(x)</h4>
+                        <p>e raised to power</p>
+                        <pre><code>std::exp(1);  // 2.718...</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>sin, cos, tan</h4>
+                        <p>Trigonometric (radians)</p>
+                        <pre><code>std::sin(0);     // 0.0
+std::cos(0);     // 1.0
+std::tan(0.785); // ~1.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>asin, acos, atan</h4>
+                        <p>Inverse trig</p>
+                        <pre><code>std::asin(1);  // π/2
+std::acos(0);  // π/2</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>hypot(x, y)</h4>
+                        <p>Hypotenuse</p>
+                        <pre><code>std::hypot(3, 4);  // 5.0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>isnan, isinf</h4>
+                        <p>Check special values</p>
+                        <pre><code>std::isnan(0.0/0.0); // true
+std::isinf(1.0/0.0); // true</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- I/O FUNCTIONS -->
+            <section id="io-functions">
+                <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;vertical-align:middle;margin-right:0.5rem;"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/></svg>Input/Output Functions</h2>
+                <p>Include: <code>#include &lt;iostream&gt;</code> <code>#include &lt;fstream&gt;</code> <code>#include &lt;iomanip&gt;</code></p>
+                
+                <div class="function-grid">
+                    <div class="function-card">
+                        <h4>cout &lt;&lt;</h4>
+                        <p>Output to console</p>
+                        <pre><code>std::cout &lt;&lt; "Hello";
+std::cout &lt;&lt; 42 &lt;&lt; "\n";</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>cin &gt;&gt;</h4>
+                        <p>Input from console</p>
+                        <pre><code>int x;
+std::cin &gt;&gt; x;</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>getline()</h4>
+                        <p>Read entire line</p>
+                        <pre><code>std::string line;
+std::getline(std::cin, line);</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>endl</h4>
+                        <p>Newline + flush</p>
+                        <pre><code>std::cout &lt;&lt; "Hi" &lt;&lt; std::endl;</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>setw(n)</h4>
+                        <p>Set field width</p>
+                        <pre><code>std::cout &lt;&lt; std::setw(10) 
+          &lt;&lt; 42;  // "        42"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>setprecision(n)</h4>
+                        <p>Set decimal precision</p>
+                        <pre><code>std::cout &lt;&lt; std::setprecision(2)
+          &lt;&lt; 3.14159;  // "3.1"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>fixed / scientific</h4>
+                        <p>Number format</p>
+                        <pre><code>std::cout &lt;&lt; std::fixed &lt;&lt; 3.14;
+std::cout &lt;&lt; std::scientific;</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>boolalpha</h4>
+                        <p>Print bool as text</p>
+                        <pre><code>std::cout &lt;&lt; std::boolalpha
+          &lt;&lt; true;  // "true"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>hex / dec / oct</h4>
+                        <p>Number base</p>
+                        <pre><code>std::cout &lt;&lt; std::hex &lt;&lt; 255;
+// "ff"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>ifstream</h4>
+                        <p>Read from file</p>
+                        <pre><code>std::ifstream file("data.txt");
+std::string line;
+std::getline(file, line);</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>ofstream</h4>
+                        <p>Write to file</p>
+                        <pre><code>std::ofstream file("out.txt");
+file &lt;&lt; "Hello";</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>cerr / clog</h4>
+                        <p>Error/log output</p>
+                        <pre><code>std::cerr &lt;&lt; "Error!";
+std::clog &lt;&lt; "Log msg";</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ALGORITHM FUNCTIONS -->
+            <section id="algorithm-functions">
+                <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;vertical-align:middle;margin-right:0.5rem;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Algorithm Functions</h2>
+                <p>Include: <code>#include &lt;algorithm&gt;</code> <code>#include &lt;numeric&gt;</code></p>
+                
+                <div class="function-grid">
+                    <div class="function-card">
+                        <h4>sort(begin, end)</h4>
+                        <p>Sort elements</p>
+                        <pre><code>std::vector&lt;int&gt; v = {3,1,2};
+std::sort(v.begin(), v.end());
+// {1,2,3}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>reverse(begin, end)</h4>
+                        <p>Reverse elements</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+std::reverse(v.begin(), v.end());
+// {3,2,1}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>find(begin, end, val)</h4>
+                        <p>Find element</p>
+                        <pre><code>auto it = std::find(
+    v.begin(), v.end(), 2);</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>count(begin, end, val)</h4>
+                        <p>Count occurrences</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,2,3};
+std::count(v.begin(), v.end(), 2);
+// 2</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>accumulate()</h4>
+                        <p>Sum elements</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+std::accumulate(v.begin(), 
+    v.end(), 0);  // 6</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>max_element()</h4>
+                        <p>Find maximum</p>
+                        <pre><code>auto it = std::max_element(
+    v.begin(), v.end());
+// *it is max value</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>min_element()</h4>
+                        <p>Find minimum</p>
+                        <pre><code>auto it = std::min_element(
+    v.begin(), v.end());</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>binary_search()</h4>
+                        <p>Search sorted container</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3,4};
+std::binary_search(
+    v.begin(), v.end(), 3); // true</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>lower_bound()</h4>
+                        <p>First not less than</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,3,5,7};
+auto it = std::lower_bound(
+    v.begin(), v.end(), 4);
+// points to 5</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>upper_bound()</h4>
+                        <p>First greater than</p>
+                        <pre><code>auto it = std::upper_bound(
+    v.begin(), v.end(), 3);
+// points to 5</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>fill(begin, end, val)</h4>
+                        <p>Fill with value</p>
+                        <pre><code>std::vector&lt;int&gt; v(5);
+std::fill(v.begin(), v.end(), 7);
+// {7,7,7,7,7}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>copy()</h4>
+                        <p>Copy elements</p>
+                        <pre><code>std::copy(src.begin(), 
+    src.end(), dst.begin());</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>transform()</h4>
+                        <p>Apply function to each</p>
+                        <pre><code>std::transform(v.begin(), v.end(),
+    v.begin(), [](int x) { 
+        return x * 2; 
+    });</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>for_each()</h4>
+                        <p>Apply to each element</p>
+                        <pre><code>std::for_each(v.begin(), v.end(),
+    [](int x) { 
+        std::cout &lt;&lt; x; 
+    });</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>unique()</h4>
+                        <p>Remove consecutive dups</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,1,2,2,3};
+auto end = std::unique(
+    v.begin(), v.end());
+v.erase(end, v.end());</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>remove_if()</h4>
+                        <p>Remove matching elements</p>
+                        <pre><code>auto end = std::remove_if(
+    v.begin(), v.end(),
+    [](int x) { return x &lt; 3; });
+v.erase(end, v.end());</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>all_of / any_of / none_of</h4>
+                        <p>Check predicate</p>
+                        <pre><code>std::all_of(v.begin(), v.end(),
+    [](int x) { return x &gt; 0; });
+// true if all positive</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>next_permutation()</h4>
+                        <p>Generate permutations</p>
+                        <pre><code>std::vector&lt;int&gt; v = {1,2,3};
+std::next_permutation(
+    v.begin(), v.end());
+// {1,3,2}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UTILITY FUNCTIONS -->
+            <section id="utility-functions">
+                <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;vertical-align:middle;margin-right:0.5rem;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Utility Functions</h2>
+                <p>Include: <code>#include &lt;utility&gt;</code> <code>#include &lt;tuple&gt;</code> <code>#include &lt;chrono&gt;</code></p>
+                
+                <div class="function-grid">
+                    <div class="function-card">
+                        <h4>make_pair()</h4>
+                        <p>Create pair</p>
+                        <pre><code>auto p = std::make_pair(1, "hi");
+p.first;   // 1
+p.second;  // "hi"</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>make_tuple()</h4>
+                        <p>Create tuple</p>
+                        <pre><code>auto t = std::make_tuple(1, 3.14, "hi");
+std::get&lt;0&gt;(t);  // 1</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>swap(a, b)</h4>
+                        <p>Swap values</p>
+                        <pre><code>int a = 1, b = 2;
+std::swap(a, b);  // a=2, b=1</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>move()</h4>
+                        <p>Enable move semantics</p>
+                        <pre><code>std::vector&lt;int&gt; a = {1,2,3};
+auto b = std::move(a);
+// a is now empty</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>tie()</h4>
+                        <p>Unpack tuple</p>
+                        <pre><code>int a; std::string b;
+std::tie(a, b) = 
+    std::make_tuple(1, "hi");</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>optional (C++17)</h4>
+                        <p>Optional value</p>
+                        <pre><code>std::optional&lt;int&gt; opt = 42;
+if (opt) { 
+    std::cout &lt;&lt; *opt;
+}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>clamp() (C++17)</h4>
+                        <p>Clamp to range</p>
+                        <pre><code>std::clamp(15, 0, 10);  // 10
+std::clamp(-5, 0, 10);  // 0</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>chrono - duration</h4>
+                        <p>Time measurement</p>
+                        <pre><code>auto start = 
+    std::chrono::steady_clock::now();
+// ... work ...
+auto end = 
+    std::chrono::steady_clock::now();</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MEMORY FUNCTIONS -->
+            <section id="memory-functions">
+                <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;vertical-align:middle;margin-right:0.5rem;"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>Memory Functions</h2>
+                <p>Include: <code>#include &lt;memory&gt;</code></p>
+                
+                <div class="function-grid">
+                    <div class="function-card">
+                        <h4>make_unique() (C++14)</h4>
+                        <p>Create unique_ptr</p>
+                        <pre><code>auto ptr = 
+    std::make_unique&lt;int&gt;(42);</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>make_shared()</h4>
+                        <p>Create shared_ptr</p>
+                        <pre><code>auto ptr = 
+    std::make_shared&lt;int&gt;(42);</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>unique_ptr methods</h4>
+                        <p>Smart pointer ops</p>
+                        <pre><code>ptr.get();      // Raw pointer
+ptr.reset();    // Delete
+ptr.release();  // Release ownership</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>shared_ptr methods</h4>
+                        <p>Reference counting</p>
+                        <pre><code>ptr.use_count(); // Ref count
+ptr.unique();    // Is sole owner?</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>weak_ptr</h4>
+                        <p>Non-owning reference</p>
+                        <pre><code>std::weak_ptr&lt;int&gt; weak = shared;
+if (auto p = weak.lock()) {
+    // Use p
+}</code></pre>
+                    </div>
+
+                    <div class="function-card">
+                        <h4>sizeof()</h4>
+                        <p>Size in bytes</p>
+                        <pre><code>sizeof(int);      // 4
+sizeof(double);   // 8
+sizeof(myArray);  // total bytes</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="../chapters.html" class="prev">← Back to Chapters</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Functions Reference</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+    <style>
+        .function-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .function-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .function-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .function-card h4 {
+            color: var(--color-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .function-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.85rem;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .function-card pre {
+            margin: 0;
+            font-size: 0.8rem;
+        }
+
+        .function-card code {
+            font-size: 0.8rem;
+        }
+
+        .continue-note {
+            text-align: center;
+            padding: 2rem;
+            color: var(--color-text-muted);
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 05: Arrays & Strings - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html" class="active">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#arrays-intro">Arrays Introduction</a></li>
+                    <li><a href="#array-operations">Array Operations</a></li>
+                    <li><a href="#multi-dimensional">Multi-Dimensional Arrays</a></li>
+                    <li><a href="#c-strings">C-Style Strings</a></li>
+                    <li><a href="#std-string">std::string</a></li>
+                    <li><a href="#string-methods">String Methods</a></li>
+                    <li><a href="#string-streams">String Streams</a></li>
+                    <li><a href="#string-view">std::string_view</a></li>
+                    <li><a href="#std-array">std::array</a></li>
+                    <li><a href="#std-vector">std::vector Preview</a></li>
+                    <li><a href="#comparison">Arrays Comparison</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 05</span>
+                <h1>Arrays & Strings</h1>
+                <p class="subtitle">Working with collections of data and text manipulation in C++</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>How to declare and use C-style arrays</li>
+                    <li>Multi-dimensional arrays for matrices and grids</li>
+                    <li>C-style strings (char arrays)</li>
+                    <li>Modern std::string and its powerful methods</li>
+                    <li>String manipulation techniques</li>
+                    <li>String streams for parsing and formatting</li>
+                    <li>std::string_view for efficient string handling</li>
+                    <li>std::array for safe, fixed-size arrays</li>
+                    <li>Preview of std::vector</li>
+                </ul>
+            </section>
+
+            <section id="arrays-intro">
+                <h2>Arrays Introduction</h2>
+                <p>An array is a fixed-size collection of elements of the same type, stored in contiguous memory.</p>
+
+                <h3>Declaring Arrays</h3>
+                <pre><code>// Syntax: type name[size];
+int numbers[5];           // Uninitialized (contains garbage)
+int scores[5] = {0};      // All elements initialized to 0
+int values[5] = {1, 2, 3, 4, 5};  // Explicit initialization
+
+// Size can be omitted if initialized
+int arr[] = {10, 20, 30};  // Size is 3
+
+// Partial initialization (remaining elements are 0)
+int data[10] = {1, 2, 3};  // data[3] to data[9] are 0</code></pre>
+
+                <h3>Accessing Elements</h3>
+                <pre><code>int arr[5] = {10, 20, 30, 40, 50};
+
+// Access with index (0-based)
+std::cout &lt;&lt; arr[0];  // 10 (first element)
+std::cout &lt;&lt; arr[4];  // 50 (last element)
+
+// Modify elements
+arr[2] = 100;  // arr is now {10, 20, 100, 40, 50}
+
+// WARNING: No bounds checking!
+// arr[5] = 60;  // Undefined behavior! Out of bounds</code></pre>
+
+                <h3>Array Size</h3>
+                <pre><code>int arr[] = {1, 2, 3, 4, 5};
+
+// Calculate size
+int size = sizeof(arr) / sizeof(arr[0]);  // 5
+
+// With std::size (C++17)
+#include &lt;iterator&gt;
+int size2 = std::size(arr);  // 5
+
+// Note: This doesn't work with pointers
+void printSize(int* arr) {
+    // sizeof(arr) returns pointer size, not array size!
+}</code></pre>
+            </section>
+
+            <section id="array-operations">
+                <h2>Array Operations</h2>
+                
+                <h3>Iterating Over Arrays</h3>
+                <pre><code>int arr[] = {1, 2, 3, 4, 5};
+int size = sizeof(arr) / sizeof(arr[0]);
+
+// Traditional for loop
+for (int i = 0; i &lt; size; i++) {
+    std::cout &lt;&lt; arr[i] &lt;&lt; " ";
+}
+
+// Range-based for loop (C++11)
+for (int x : arr) {
+    std::cout &lt;&lt; x &lt;&lt; " ";
+}
+
+// Modify with reference
+for (int&amp; x : arr) {
+    x *= 2;  // Doubles each element
+}</code></pre>
+
+                <h3>Finding Elements</h3>
+                <pre><code>int arr[] = {10, 20, 30, 40, 50};
+int size = 5;
+int target = 30;
+
+// Linear search
+int index = -1;
+for (int i = 0; i &lt; size; i++) {
+    if (arr[i] == target) {
+        index = i;
+        break;
+    }
+}
+// index = 2
+
+// Using std::find
+#include &lt;algorithm&gt;
+auto it = std::find(std::begin(arr), std::end(arr), target);
+if (it != std::end(arr)) {
+    std::cout &lt;&lt; "Found at index: " &lt;&lt; (it - std::begin(arr));
+}</code></pre>
+
+                <h3>Sorting Arrays</h3>
+                <pre><code>#include &lt;algorithm&gt;
+
+int arr[] = {5, 2, 8, 1, 9};
+
+// Sort ascending
+std::sort(std::begin(arr), std::end(arr));
+// arr = {1, 2, 5, 8, 9}
+
+// Sort descending
+std::sort(std::begin(arr), std::end(arr), std::greater&lt;int&gt;());
+// arr = {9, 8, 5, 2, 1}
+
+// Custom comparison
+std::sort(std::begin(arr), std::end(arr), [](int a, int b) {
+    return a &gt; b;  // Descending
+});</code></pre>
+
+                <h3>Copying Arrays</h3>
+                <pre><code>int source[] = {1, 2, 3, 4, 5};
+int dest[5];
+
+// Method 1: Loop
+for (int i = 0; i &lt; 5; i++) {
+    dest[i] = source[i];
+}
+
+// Method 2: std::copy
+#include &lt;algorithm&gt;
+std::copy(std::begin(source), std::end(source), std::begin(dest));
+
+// Method 3: memcpy (for POD types)
+#include &lt;cstring&gt;
+std::memcpy(dest, source, sizeof(source));</code></pre>
+
+                <h3>Filling Arrays</h3>
+                <pre><code>int arr[10];
+
+// Fill with a value
+std::fill(std::begin(arr), std::end(arr), 42);
+// arr = {42, 42, 42, ...}
+
+// Fill with memset (bytes only, works for 0 or -1)
+std::memset(arr, 0, sizeof(arr));
+// arr = {0, 0, 0, ...}</code></pre>
+            </section>
+
+            <section id="multi-dimensional">
+                <h2>Multi-Dimensional Arrays</h2>
+                <p>Arrays can have multiple dimensions for representing matrices, grids, and tables.</p>
+
+                <h3>2D Arrays</h3>
+                <pre><code>// Syntax: type name[rows][cols];
+int matrix[3][4];  // 3 rows, 4 columns
+
+// Initialization
+int grid[3][3] = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+
+// Access elements
+std::cout &lt;&lt; grid[0][0];  // 1 (top-left)
+std::cout &lt;&lt; grid[2][2];  // 9 (bottom-right)
+grid[1][1] = 100;         // Modify center element</code></pre>
+
+                <h3>Iterating 2D Arrays</h3>
+                <pre><code>int matrix[3][4] = {
+    {1, 2, 3, 4},
+    {5, 6, 7, 8},
+    {9, 10, 11, 12}
+};
+
+// Nested loops
+for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 4; j++) {
+        std::cout &lt;&lt; matrix[i][j] &lt;&lt; " ";
+    }
+    std::cout &lt;&lt; "\n";
+}
+
+// Range-based (C++11)
+for (const auto&amp; row : matrix) {
+    for (int val : row) {
+        std::cout &lt;&lt; val &lt;&lt; " ";
+    }
+    std::cout &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>3D Arrays</h3>
+                <pre><code>// 3D array: depth x rows x cols
+int cube[2][3][4];
+
+// Access
+cube[0][1][2] = 42;
+
+// Useful for:
+// - RGB images (height x width x 3)
+// - 3D game worlds
+// - Time series of matrices</code></pre>
+
+                <h3>Passing 2D Arrays to Functions</h3>
+                <pre><code>// Must specify all dimensions except first
+void print2D(int arr[][4], int rows) {
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; 4; j++) {
+            std::cout &lt;&lt; arr[i][j] &lt;&lt; " ";
+        }
+        std::cout &lt;&lt; "\n";
+    }
+}
+
+// With templates (more flexible)
+template &lt;size_t R, size_t C&gt;
+void print2D(int (&amp;arr)[R][C]) {
+    for (size_t i = 0; i &lt; R; i++) {
+        for (size_t j = 0; j &lt; C; j++) {
+            std::cout &lt;&lt; arr[i][j] &lt;&lt; " ";
+        }
+        std::cout &lt;&lt; "\n";
+    }
+}</code></pre>
+
+                <h3>Matrix Operations</h3>
+                <pre><code>// Matrix addition
+void addMatrices(int a[][3], int b[][3], int result[][3], int rows) {
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; 3; j++) {
+            result[i][j] = a[i][j] + b[i][j];
+        }
+    }
+}
+
+// Matrix multiplication
+void multiplyMatrices(int a[][3], int b[][3], int result[][3], 
+                       int r1, int c1, int c2) {
+    for (int i = 0; i &lt; r1; i++) {
+        for (int j = 0; j &lt; c2; j++) {
+            result[i][j] = 0;
+            for (int k = 0; k &lt; c1; k++) {
+                result[i][j] += a[i][k] * b[k][j];
+            }
+        }
+    }
+}</code></pre>
+            </section>
+
+            <section id="c-strings">
+                <h2>C-Style Strings</h2>
+                <p>C-style strings are character arrays terminated with a null character <code>'\0'</code>.</p>
+
+                <h3>Declaring C-Strings</h3>
+                <pre><code>// String literal (null-terminated automatically)
+char greeting[] = "Hello";  // Size is 6 (includes '\0')
+
+// Character array
+char name[20] = "World";    // Extra space for longer names
+
+// As char pointer (read-only string literal)
+const char* message = "Hello, World!";</code></pre>
+
+                <h3>C-String Functions (&lt;cstring&gt;)</h3>
+                <pre><code>#include &lt;cstring&gt;
+
+char str1[50] = "Hello";
+char str2[] = " World";
+
+// strlen - get length (excluding '\0')
+size_t len = strlen(str1);  // 5
+
+// strcpy - copy string
+char dest[50];
+strcpy(dest, str1);  // dest = "Hello"
+
+// strcat - concatenate
+strcat(str1, str2);  // str1 = "Hello World"
+
+// strcmp - compare strings
+int result = strcmp("abc", "abd");  // &lt; 0 (a &lt; b)
+
+// strncpy, strncat - safer versions with length limit
+strncpy(dest, str1, 10);
+strncat(dest, str2, 10);</code></pre>
+
+                <h3>Reading C-Strings</h3>
+                <pre><code>char name[100];
+
+// Using cin (stops at whitespace)
+std::cin &gt;&gt; name;  // "John Doe" only reads "John"
+
+// Using getline
+std::cin.getline(name, 100);  // Reads entire line
+
+// Gets deprecated - use fgets or getline
+// gets(name);  // Dangerous! No bounds checking</code></pre>
+
+                <div class="info-box warning">
+                    <p class="info-box-title">C-String Dangers</p>
+                    <ul>
+                        <li>Buffer overflow if string exceeds array size</li>
+                        <li>No automatic memory management</li>
+                        <li>Missing null terminator causes undefined behavior</li>
+                        <li>Prefer <code>std::string</code> in modern C++</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="std-string">
+                <h2>std::string</h2>
+                <p><code>std::string</code> is the modern, safe way to work with strings in C++.</p>
+
+                <h3>Creating Strings</h3>
+                <pre><code>#include &lt;string&gt;
+
+std::string s1;                    // Empty string
+std::string s2 = "Hello";          // From string literal
+std::string s3("World");           // Constructor syntax
+std::string s4(5, 'a');            // "aaaaa" (repeat character)
+std::string s5 = s2;               // Copy
+std::string s6 = s2 + " " + s3;    // Concatenation
+
+// From C-string
+const char* cstr = "Hello";
+std::string s7 = cstr;
+std::string s8(cstr);</code></pre>
+
+                <h3>Basic Operations</h3>
+                <pre><code>std::string s = "Hello, World!";
+
+// Length
+size_t len = s.length();   // 13
+size_t len2 = s.size();    // Same as length()
+
+// Empty check
+bool empty = s.empty();    // false
+
+// Access characters
+char first = s[0];         // 'H'
+char last = s.back();      // '!'
+char safe = s.at(0);       // 'H' (with bounds checking)
+
+// Modify
+s[0] = 'h';                // "hello, World!"
+s.front() = 'H';           // "Hello, World!"
+
+// Concatenation
+std::string a = "Hello";
+a += " World";             // "Hello World"
+a.append("!");             // "Hello World!"
+
+// Clear
+s.clear();                 // s is now ""</code></pre>
+
+                <h3>Comparing Strings</h3>
+                <pre><code>std::string a = "apple";
+std::string b = "banana";
+
+// Comparison operators
+bool eq = (a == b);        // false
+bool lt = (a &lt; b);         // true (lexicographic)
+bool ne = (a != b);        // true
+
+// compare() method
+int cmp = a.compare(b);    // &lt; 0 because a &lt; b
+
+// Case-insensitive comparison (no built-in, use algorithm)
+#include &lt;algorithm&gt;
+#include &lt;cctype&gt;
+
+bool equalsIgnoreCase(const std::string&amp; a, const std::string&amp; b) {
+    return a.size() == b.size() &amp;&amp;
+           std::equal(a.begin(), a.end(), b.begin(),
+               [](char c1, char c2) {
+                   return std::tolower(c1) == std::tolower(c2);
+               });
+}</code></pre>
+
+                <h3>Input/Output</h3>
+                <pre><code>std::string name;
+
+// Read word (stops at whitespace)
+std::cin &gt;&gt; name;
+
+// Read entire line
+std::getline(std::cin, name);
+
+// Read with custom delimiter
+std::getline(std::cin, name, ',');
+
+// After cin, clear newline before getline
+std::cin &gt;&gt; age;
+std::cin.ignore();          // Skip newline
+std::getline(std::cin, address);
+
+// Output
+std::cout &lt;&lt; name &lt;&lt; "\n";</code></pre>
+            </section>
+
+            <section id="string-methods">
+                <h2>String Methods</h2>
+
+                <h3>Searching</h3>
+                <pre><code>std::string s = "Hello, World!";
+
+// Find substring (returns position or npos if not found)
+size_t pos = s.find("World");     // 7
+size_t pos2 = s.find("xyz");      // std::string::npos
+
+if (s.find("Hello") != std::string::npos) {
+    std::cout &lt;&lt; "Found!\n";
+}
+
+// Find from position
+size_t pos3 = s.find("o", 5);     // 8 (second 'o')
+
+// Find last occurrence
+size_t pos4 = s.rfind("o");       // 8
+
+// Find any character from set
+size_t pos5 = s.find_first_of("aeiou");  // 1 ('e')
+size_t pos6 = s.find_last_of("aeiou");   // 8 ('o')
+
+// Find character not in set
+size_t pos7 = s.find_first_not_of(" ");  // First non-space</code></pre>
+
+                <h3>Substrings</h3>
+                <pre><code>std::string s = "Hello, World!";
+
+// substr(pos, len) - extract substring
+std::string sub = s.substr(7, 5);     // "World"
+std::string sub2 = s.substr(7);       // "World!" (to end)
+
+// Get prefix/suffix
+std::string prefix = s.substr(0, 5);  // "Hello"</code></pre>
+
+                <h3>Modifying Strings</h3>
+                <pre><code>std::string s = "Hello, World!";
+
+// Replace
+s.replace(7, 5, "C++");           // "Hello, C++!"
+s.replace(0, 5, "Hi");            // "Hi, C++!"
+
+// Insert
+s.insert(3, "there ");            // "Hi,there  C++!"
+
+// Erase
+s.erase(3, 6);                    // "Hi, C++!"
+s.erase(0, 4);                    // "C++!"
+
+// Pop back
+s.pop_back();                     // "C++"
+
+// Resize
+s.resize(10, '!');                // "C++!!!!!!!"
+s.resize(3);                      // "C++"</code></pre>
+
+                <h3>Useful Transformations</h3>
+                <pre><code>#include &lt;algorithm&gt;
+#include &lt;cctype&gt;
+
+std::string s = "Hello, World!";
+
+// To uppercase
+std::transform(s.begin(), s.end(), s.begin(), ::toupper);
+// "HELLO, WORLD!"
+
+// To lowercase
+std::transform(s.begin(), s.end(), s.begin(), ::tolower);
+// "hello, world!"
+
+// Reverse
+std::reverse(s.begin(), s.end());
+// "!dlrow ,olleh"
+
+// Trim whitespace (no built-in)
+std::string trim(const std::string&amp; s) {
+    size_t start = s.find_first_not_of(" \t\n\r");
+    size_t end = s.find_last_not_of(" \t\n\r");
+    if (start == std::string::npos) return "";
+    return s.substr(start, end - start + 1);
+}</code></pre>
+
+                <h3>Splitting Strings</h3>
+                <pre><code>// Split by delimiter
+std::vector&lt;std::string&gt; split(const std::string&amp; s, char delim) {
+    std::vector&lt;std::string&gt; tokens;
+    std::stringstream ss(s);
+    std::string token;
+    while (std::getline(ss, token, delim)) {
+        tokens.push_back(token);
+    }
+    return tokens;
+}
+
+auto parts = split("apple,banana,cherry", ',');
+// {"apple", "banana", "cherry"}
+
+// Using find and substr
+std::vector&lt;std::string&gt; split2(const std::string&amp; s, 
+                                 const std::string&amp; delim) {
+    std::vector&lt;std::string&gt; tokens;
+    size_t start = 0, end;
+    while ((end = s.find(delim, start)) != std::string::npos) {
+        tokens.push_back(s.substr(start, end - start));
+        start = end + delim.length();
+    }
+    tokens.push_back(s.substr(start));
+    return tokens;
+}</code></pre>
+
+                <h3>Conversion</h3>
+                <pre><code>// String to number
+std::string numStr = "42";
+int num = std::stoi(numStr);           // 42
+long numL = std::stol(numStr);         // 42L
+double numD = std::stod("3.14");       // 3.14
+float numF = std::stof("2.5");         // 2.5f
+
+// Number to string
+std::string s1 = std::to_string(42);       // "42"
+std::string s2 = std::to_string(3.14159);  // "3.141590"
+
+// C-string conversion
+std::string str = "Hello";
+const char* cstr = str.c_str();        // Get C-string
+const char* data = str.data();         // Same in C++11+</code></pre>
+            </section>
+
+            <section id="string-streams">
+                <h2>String Streams</h2>
+                <p><code>std::stringstream</code> allows treating strings like streams for parsing and formatting.</p>
+
+                <pre><code>#include &lt;sstream&gt;
+
+// Parsing with stringstream
+std::string data = "42 3.14 Hello";
+std::stringstream ss(data);
+
+int num;
+double pi;
+std::string word;
+ss &gt;&gt; num &gt;&gt; pi &gt;&gt; word;
+// num = 42, pi = 3.14, word = "Hello"
+
+// Building strings
+std::stringstream builder;
+builder &lt;&lt; "Value: " &lt;&lt; 42 &lt;&lt; ", Pi: " &lt;&lt; std::fixed 
+        &lt;&lt; std::setprecision(2) &lt;&lt; 3.14159;
+std::string result = builder.str();
+// "Value: 42, Pi: 3.14"
+
+// Clear and reuse
+builder.str("");        // Clear contents
+builder.clear();        // Clear error flags</code></pre>
+
+                <h3>Input/Output String Streams</h3>
+                <pre><code>// Input only
+std::istringstream iss("10 20 30");
+int a, b, c;
+iss &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+// Output only
+std::ostringstream oss;
+oss &lt;&lt; "Hello" &lt;&lt; " " &lt;&lt; "World";
+std::string result = oss.str();</code></pre>
+
+                <h3>Parsing CSV</h3>
+                <pre><code>std::string csv = "John,25,NYC";
+std::stringstream ss(csv);
+std::string name, city;
+int age;
+
+std::getline(ss, name, ',');
+ss &gt;&gt; age;
+ss.ignore();  // Skip comma
+std::getline(ss, city, ',');
+
+// name = "John", age = 25, city = "NYC"</code></pre>
+            </section>
+
+            <section id="string-view">
+                <h2>std::string_view (C++17)</h2>
+                <p><code>std::string_view</code> is a non-owning reference to a string. It avoids copying.</p>
+
+                <pre><code>#include &lt;string_view&gt;
+
+void print(std::string_view sv) {
+    std::cout &lt;&lt; sv &lt;&lt; "\n";
+}
+
+// Works with different string types without copying
+print("Hello");                    // String literal
+print(std::string("World"));       // std::string
+print(std::string_view("Hi"));     // Another string_view
+
+// Creating string_view
+std::string str = "Hello, World!";
+std::string_view sv1 = str;                 // View of entire string
+std::string_view sv2(str.data(), 5);        // "Hello"
+std::string_view sv3 = str.substr(0, 5);    // Also "Hello"
+
+// Useful methods (similar to string)
+sv1.size();
+sv1.substr(0, 5);
+sv1.find("World");
+sv1[0];
+sv1.remove_prefix(7);  // Now views "World!"
+sv1.remove_suffix(1);  // Now views "World"</code></pre>
+
+                <div class="info-box warning">
+                    <p class="info-box-title">string_view Pitfalls</p>
+                    <ul>
+                        <li>The underlying string must outlive the view</li>
+                        <li>Don't return string_view to local strings</li>
+                        <li>No null termination guaranteed</li>
+                    </ul>
+                    <pre><code>// Dangerous!
+std::string_view bad() {
+    std::string local = "Hello";
+    return local;  // local destroyed, view dangles!
+}</code></pre>
+                </div>
+            </section>
+
+            <section id="std-array">
+                <h2>std::array (C++11)</h2>
+                <p><code>std::array</code> is a fixed-size container that wraps C-style arrays with added safety.</p>
+
+                <pre><code>#include &lt;array&gt;
+
+// Declaration
+std::array&lt;int, 5&gt; arr = {1, 2, 3, 4, 5};
+
+// Access
+arr[0];           // No bounds checking
+arr.at(0);        // With bounds checking (throws if out of range)
+arr.front();      // First element
+arr.back();       // Last element
+arr.data();       // Pointer to underlying array
+
+// Size (always known)
+arr.size();       // 5
+arr.empty();      // false
+arr.max_size();   // 5
+
+// Iteration
+for (int x : arr) {
+    std::cout &lt;&lt; x &lt;&lt; " ";
+}
+
+// Fill
+arr.fill(0);      // All elements become 0
+
+// Swap
+std::array&lt;int, 5&gt; arr2 = {10, 20, 30, 40, 50};
+arr.swap(arr2);
+
+// Comparison
+if (arr == arr2) { /* ... */ }
+if (arr &lt; arr2) { /* ... */ }  // Lexicographic</code></pre>
+
+                <h3>Benefits Over C-Arrays</h3>
+                <ul>
+                    <li>Knows its own size (<code>.size()</code>)</li>
+                    <li>Bounds checking with <code>.at()</code></li>
+                    <li>Can be passed by value/reference without decay</li>
+                    <li>Works with STL algorithms</li>
+                    <li>Supports comparison operators</li>
+                </ul>
+
+                <pre><code>// C-array decays to pointer when passed
+void func(int arr[]);  // Actually takes int*
+
+// std::array doesn't decay
+void func(std::array&lt;int, 5&gt; arr);  // Receives copy
+void func(const std::array&lt;int, 5&gt;&amp; arr);  // Reference</code></pre>
+            </section>
+
+            <section id="std-vector">
+                <h2>std::vector Preview</h2>
+                <p><code>std::vector</code> is a dynamic array that can grow and shrink. It's covered in depth in the STL chapter.</p>
+
+                <pre><code>#include &lt;vector&gt;
+
+// Dynamic size
+std::vector&lt;int&gt; v;              // Empty
+std::vector&lt;int&gt; v2 = {1, 2, 3}; // With elements
+std::vector&lt;int&gt; v3(10);         // 10 zeros
+std::vector&lt;int&gt; v4(10, 5);      // 10 fives
+
+// Add elements
+v.push_back(42);                  // Add to end
+v.emplace_back(100);              // Construct in place
+
+// Access
+v[0];
+v.at(0);
+v.front();
+v.back();
+
+// Size operations
+v.size();
+v.capacity();                     // Allocated space
+v.resize(20);                     // Change size
+v.reserve(100);                   // Pre-allocate
+
+// Remove
+v.pop_back();                     // Remove last
+v.clear();                        // Remove all
+v.erase(v.begin());               // Remove first</code></pre>
+            </section>
+
+            <section id="comparison">
+                <h2>Arrays Comparison</h2>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Feature</th>
+                        <th>C-Array</th>
+                        <th>std::array</th>
+                        <th>std::vector</th>
+                    </tr>
+                    <tr>
+                        <td>Size</td>
+                        <td>Fixed, compile-time</td>
+                        <td>Fixed, compile-time</td>
+                        <td>Dynamic</td>
+                    </tr>
+                    <tr>
+                        <td>Bounds Check</td>
+                        <td>No</td>
+                        <td>Yes (.at())</td>
+                        <td>Yes (.at())</td>
+                    </tr>
+                    <tr>
+                        <td>Memory</td>
+                        <td>Stack</td>
+                        <td>Stack</td>
+                        <td>Heap</td>
+                    </tr>
+                    <tr>
+                        <td>Knows Size</td>
+                        <td>No (decays)</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Can Resize</td>
+                        <td>No</td>
+                        <td>No</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>STL Compatible</td>
+                        <td>Limited</td>
+                        <td>Full</td>
+                        <td>Full</td>
+                    </tr>
+                    <tr>
+                        <td>When to Use</td>
+                        <td>C compatibility</td>
+                        <td>Fixed size, stack</td>
+                        <td>Dynamic needs</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Write a function to find the maximum element in an array.</li>
+                    <li>Implement a function to reverse an array in place.</li>
+                    <li>Create a 2D array representing a tic-tac-toe board and display it.</li>
+                    <li>Write a program to transpose a matrix (swap rows and columns).</li>
+                    <li>Implement a function to count vowels in a string.</li>
+                    <li>Write a palindrome checker for strings.</li>
+                    <li>Create a function to split a string by a delimiter.</li>
+                    <li>Implement a simple word count program.</li>
+                    <li>Write a program to remove duplicate characters from a string.</li>
+                    <li>Convert a sentence to title case (first letter of each word uppercase).</li>
+                    <li>Implement string compression ("aabbbcc" → "a2b3c2").</li>
+                    <li>Create a program to find all anagrams of a word from a list.</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-04-functions.html" class="prev">Functions</a>
+                <a href="chapter-06-pointers.html" class="next">Pointers</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 05: Arrays & Strings</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

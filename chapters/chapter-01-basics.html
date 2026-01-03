@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 01: Basics - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html" class="active">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#what-is-cpp">What is C++</a></li>
+                    <li><a href="#history">History of C++</a></li>
+                    <li><a href="#why-cpp">Why Learn C++</a></li>
+                    <li><a href="#setting-up">Setting Up</a></li>
+                    <li><a href="#first-program">First Program</a></li>
+                    <li><a href="#compilation">Compilation</a></li>
+                    <li><a href="#program-structure">Program Structure</a></li>
+                    <li><a href="#namespaces">Namespaces</a></li>
+                    <li><a href="#comments">Comments</a></li>
+                    <li><a href="#coding-style">Coding Style</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 01</span>
+                <h1>Basics</h1>
+                <p class="subtitle">Introduction to C++, its history, setting up your environment, and writing your first program</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>What C++ is and its role in software development</li>
+                    <li>The history and evolution of C++</li>
+                    <li>Why C++ remains relevant today</li>
+                    <li>How to set up a development environment</li>
+                    <li>How to write, compile, and run your first C++ program</li>
+                    <li>The structure and components of a C++ program</li>
+                    <li>How to use namespaces and comments</li>
+                    <li>Best practices for code formatting and style</li>
+                </ul>
+            </section>
+
+            <section id="what-is-cpp">
+                <h2>What is C++</h2>
+                <p>C++ is a general-purpose, compiled programming language that supports multiple programming paradigms including procedural, object-oriented, and generic programming. It was designed to be efficient and flexible, giving programmers control over system resources while providing high-level abstractions.</p>
+                
+                <p>C++ is known as a "middle-level" language because it combines features of both high-level languages (like Python or Java) and low-level languages (like C or Assembly). This means you can write abstract, readable code while still having the ability to directly manipulate hardware and memory when needed.</p>
+
+                <h3>Key Characteristics</h3>
+                <ul>
+                    <li><strong>Compiled:</strong> C++ code is compiled directly to machine code, resulting in fast execution</li>
+                    <li><strong>Statically Typed:</strong> Variable types are checked at compile time, catching errors early</li>
+                    <li><strong>Multi-paradigm:</strong> Supports procedural, object-oriented, and generic programming</li>
+                    <li><strong>System-level Access:</strong> Direct memory manipulation through pointers</li>
+                    <li><strong>Zero-overhead Abstractions:</strong> High-level features don't sacrifice performance</li>
+                    <li><strong>Standard Library:</strong> Rich set of containers, algorithms, and utilities (STL)</li>
+                </ul>
+
+                <h3>Where C++ is Used</h3>
+                <p>C++ is used in domains where performance, efficiency, and control over hardware are critical:</p>
+                <ul>
+                    <li><strong>Operating Systems:</strong> Windows, macOS, Linux kernel modules, and device drivers</li>
+                    <li><strong>Game Development:</strong> Unreal Engine, Unity (core), CryEngine, and most AAA game titles</li>
+                    <li><strong>Web Browsers:</strong> Chrome, Firefox, Safari, and Edge are written in C++</li>
+                    <li><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB, and Redis</li>
+                    <li><strong>Embedded Systems:</strong> Automotive software, IoT devices, robotics, and medical devices</li>
+                    <li><strong>Financial Systems:</strong> High-frequency trading platforms and banking software</li>
+                    <li><strong>Graphics and Visualization:</strong> Photoshop, Illustrator, Blender, and Maya</li>
+                    <li><strong>Machine Learning:</strong> TensorFlow, PyTorch (backend), and ONNX Runtime</li>
+                    <li><strong>Compilers and Tools:</strong> GCC, Clang, LLVM, and many IDEs</li>
+                </ul>
+            </section>
+
+            <section id="history">
+                <h2>History of C++</h2>
+                <p>Understanding C++'s history helps you appreciate why the language is designed the way it is.</p>
+
+                <h3>Origins (1979-1983)</h3>
+                <p>C++ was created by <strong>Bjarne Stroustrup</strong> at Bell Labs in Murray Hill, New Jersey. In 1979, Stroustrup began working on "C with Classes," which added object-oriented features to C. The goal was to combine the efficiency and flexibility of C with the organizational benefits of Simula's classes.</p>
+
+                <h3>The Name "C++" (1983)</h3>
+                <p>In 1983, the language was renamed to C++. The "++" is the increment operator in C, symbolizing that C++ is an enhanced ("incremented") version of C. Rick Mascitti is credited with coining the name.</p>
+
+                <h3>Standardization</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Standard</th>
+                            <th>Year</th>
+                            <th>Key Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>C++98</td>
+                            <td>1998</td>
+                            <td>First ISO standard, STL, templates, exceptions</td>
+                        </tr>
+                        <tr>
+                            <td>C++03</td>
+                            <td>2003</td>
+                            <td>Bug fixes and clarifications</td>
+                        </tr>
+                        <tr>
+                            <td>C++11</td>
+                            <td>2011</td>
+                            <td>auto, lambdas, move semantics, smart pointers, range-for</td>
+                        </tr>
+                        <tr>
+                            <td>C++14</td>
+                            <td>2014</td>
+                            <td>Generic lambdas, relaxed constexpr, binary literals</td>
+                        </tr>
+                        <tr>
+                            <td>C++17</td>
+                            <td>2017</td>
+                            <td>Structured bindings, if-init, std::optional, filesystem</td>
+                        </tr>
+                        <tr>
+                            <td>C++20</td>
+                            <td>2020</td>
+                            <td>Concepts, ranges, coroutines, modules, three-way comparison</td>
+                        </tr>
+                        <tr>
+                            <td>C++23</td>
+                            <td>2023</td>
+                            <td>std::expected, deducing this, more constexpr</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>C++11 is often called "Modern C++" because it introduced fundamental changes to how C++ is written. This guide focuses on Modern C++ (C++17 and later) practices.</p>
+            </section>
+
+            <section id="why-cpp">
+                <h2>Why Learn C++</h2>
+                <p>Despite being over 40 years old, C++ remains one of the most important programming languages. Here's why you should learn it:</p>
+
+                <h3>Performance</h3>
+                <p>C++ produces highly optimized machine code. When milliseconds matter (gaming, trading, real-time systems), C++ is often the only choice. Unlike garbage-collected languages, C++ gives you deterministic memory management.</p>
+
+                <h3>Industry Demand</h3>
+                <p>C++ developers are in high demand across multiple industries. Major tech companies (Google, Microsoft, Apple, Meta, Amazon) use C++ extensively. Game studios, financial institutions, and embedded systems companies actively hire C++ developers.</p>
+
+                <h3>Understanding Computers</h3>
+                <p>Learning C++ teaches you how computers actually work. You'll understand memory layout, the call stack, pointers, and how high-level abstractions are implemented. This knowledge transfers to any programming language.</p>
+
+                <h3>Foundation for Other Languages</h3>
+                <p>Many languages (Java, C#, Rust, Go) were influenced by C++. Understanding C++ makes learning other languages easier. Concepts like classes, templates (generics), and memory management appear everywhere.</p>
+
+                <h3>Longevity</h3>
+                <p>C++ code written decades ago still runs. The language prioritizes backward compatibility, ensuring your skills and code remain valuable. Unlike trendy frameworks, C++ fundamentals don't become obsolete.</p>
+            </section>
+
+            <section id="setting-up">
+                <h2>Setting Up Your Environment</h2>
+                <p>Before writing C++ code, you need a compiler and a text editor or IDE.</p>
+
+                <h3>Compilers</h3>
+                <p>A compiler translates your C++ source code into executable machine code. Popular compilers include:</p>
+                <ul>
+                    <li><strong>GCC (GNU Compiler Collection):</strong> Free, open-source, available on Linux/Mac/Windows (via MinGW or WSL)</li>
+                    <li><strong>Clang:</strong> Fast, excellent error messages, default on macOS</li>
+                    <li><strong>MSVC (Microsoft Visual C++):</strong> Comes with Visual Studio on Windows</li>
+                </ul>
+
+                <h3>Windows Setup</h3>
+                <p>Option 1: Install <strong>Visual Studio Community</strong> (free) with the "Desktop development with C++" workload.</p>
+                <p>Option 2: Install <strong>MinGW-w64</strong> for GCC on Windows, then use any text editor.</p>
+                <p>Option 3: Use <strong>WSL (Windows Subsystem for Linux)</strong> to get a full Linux environment with GCC.</p>
+
+                <h3>macOS Setup</h3>
+                <p>Install Xcode Command Line Tools by running in Terminal:</p>
+                <pre><code>xcode-select --install</code></pre>
+                <p>This installs Clang, which you can invoke using <code>clang++</code> or <code>g++</code> (which is aliased to Clang on macOS).</p>
+
+                <h3>Linux Setup</h3>
+                <p>Most distributions include GCC. If not, install it:</p>
+                <pre><code># Debian/Ubuntu
+sudo apt update
+sudo apt install build-essential
+
+# Fedora
+sudo dnf install gcc-c++
+
+# Arch
+sudo pacman -S base-devel</code></pre>
+
+                <h3>Recommended Editors/IDEs</h3>
+                <ul>
+                    <li><strong>Visual Studio Code:</strong> Free, lightweight, excellent C++ extension</li>
+                    <li><strong>Visual Studio:</strong> Full-featured IDE for Windows</li>
+                    <li><strong>CLion:</strong> JetBrains IDE, cross-platform, paid (free for students)</li>
+                    <li><strong>Code::Blocks:</strong> Free, cross-platform, designed for C/C++</li>
+                </ul>
+
+                <h3>Verify Your Setup</h3>
+                <p>Open a terminal and check your compiler version:</p>
+                <pre><code>g++ --version
+# or
+clang++ --version</code></pre>
+                <p>If you see version information, you're ready to write C++.</p>
+            </section>
+
+            <section id="first-program">
+                <h2>Your First Program</h2>
+                <p>The traditional first program in any language prints "Hello, World!" to the screen. Create a file named <code>hello.cpp</code>:</p>
+
+                <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+
+                <h3>Line-by-Line Explanation</h3>
+
+                <p><strong>Line 1: <code>#include &lt;iostream&gt;</code></strong></p>
+                <p>This is a preprocessor directive. The <code>#include</code> statement tells the preprocessor to include the contents of another file. <code>&lt;iostream&gt;</code> is a standard library header that provides input/output functionality (<code>std::cout</code>, <code>std::cin</code>, etc.). The angle brackets <code>&lt; &gt;</code> indicate a system/standard header.</p>
+
+                <p><strong>Line 3: <code>int main()</code></strong></p>
+                <p>This is the main function. Every C++ program must have exactly one <code>main</code> function. Execution begins here. The <code>int</code> before <code>main</code> indicates the function returns an integer. The parentheses <code>()</code> contain function parameters (empty here).</p>
+
+                <p><strong>Line 4: <code>std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;</code></strong></p>
+                <p><code>std::cout</code> is the standard output stream (prints to the console). <code>&lt;&lt;</code> is the insertion operator (sends data to the stream). <code>"Hello, World!"</code> is a string literal. <code>std::endl</code> inserts a newline and flushes the buffer. The semicolon <code>;</code> ends the statement.</p>
+
+                <p><strong>Line 5: <code>return 0;</code></strong></p>
+                <p>This returns the value 0 to the operating system. A return value of 0 conventionally means "success." Non-zero values indicate errors. The braces <code>{ }</code> define the function body.</p>
+
+                <h3>Alternative: Using '\n' Instead of std::endl</h3>
+                <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, World!\n";
+    return 0;
+}</code></pre>
+                <p><code>\n</code> is a newline character. Unlike <code>std::endl</code>, it doesn't flush the buffer. Use <code>\n</code> for performance; use <code>std::endl</code> when you need to ensure output is displayed immediately.</p>
+            </section>
+
+            <section id="compilation">
+                <h2>Compilation</h2>
+                <p>C++ is a compiled language. Your source code must be translated into machine code before it can run. This process involves several steps:</p>
+
+                <h3>The Compilation Process</h3>
+                <ol>
+                    <li><strong>Preprocessing:</strong> Handles directives like <code>#include</code>, expanding macros and including header files</li>
+                    <li><strong>Compilation:</strong> Translates preprocessed code into assembly language</li>
+                    <li><strong>Assembly:</strong> Converts assembly into object code (.o or .obj files)</li>
+                    <li><strong>Linking:</strong> Combines object files and libraries into the final executable</li>
+                </ol>
+
+                <h3>Compiling with g++</h3>
+                <pre><code># Basic compilation
+g++ hello.cpp -o hello
+
+# Run the program
+./hello     # Linux/Mac
+hello.exe   # Windows</code></pre>
+
+                <h3>Compiler Flags</h3>
+                <p>Flags modify compiler behavior. Common flags include:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Flag</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>-o &lt;name&gt;</code></td>
+                            <td>Specify output file name</td>
+                        </tr>
+                        <tr>
+                            <td><code>-std=c++17</code></td>
+                            <td>Use C++17 standard</td>
+                        </tr>
+                        <tr>
+                            <td><code>-Wall</code></td>
+                            <td>Enable all common warnings</td>
+                        </tr>
+                        <tr>
+                            <td><code>-Wextra</code></td>
+                            <td>Enable extra warnings</td>
+                        </tr>
+                        <tr>
+                            <td><code>-Werror</code></td>
+                            <td>Treat warnings as errors</td>
+                        </tr>
+                        <tr>
+                            <td><code>-g</code></td>
+                            <td>Include debug information</td>
+                        </tr>
+                        <tr>
+                            <td><code>-O2</code></td>
+                            <td>Optimize for speed</td>
+                        </tr>
+                        <tr>
+                            <td><code>-O3</code></td>
+                            <td>Aggressive optimization</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Recommended Compilation Command</h3>
+                <pre><code>g++ -std=c++17 -Wall -Wextra -o hello hello.cpp</code></pre>
+                <p>This compiles using C++17, enables useful warnings, and creates an executable named <code>hello</code>.</p>
+
+                <h3>Compilation Errors vs Runtime Errors</h3>
+                <p><strong>Compilation errors</strong> occur before the program runs. They're caught by the compiler (syntax errors, type mismatches, missing includes). The program won't be created until you fix them.</p>
+                <p><strong>Runtime errors</strong> occur while the program is running. They include crashes (segmentation faults), logic errors, and exceptions. The program compiles but behaves incorrectly.</p>
+            </section>
+
+            <section id="program-structure">
+                <h2>Program Structure</h2>
+                <p>A typical C++ program has several components:</p>
+
+                <pre><code>// Preprocessor directives
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+// Using declarations (optional)
+using std::cout;
+using std::endl;
+
+// Constants and global variables (use sparingly)
+const int VERSION = 1;
+
+// Function declarations (prototypes)
+void greet(const std::string&amp; name);
+
+// Main function
+int main() {
+    greet("World");
+    return 0;
+}
+
+// Function definitions
+void greet(const std::string&amp; name) {
+    cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; endl;
+}</code></pre>
+
+                <h3>Preprocessor Directives</h3>
+                <p>Lines starting with <code>#</code> are preprocessor directives. They are processed before compilation. Common directives:</p>
+                <ul>
+                    <li><code>#include</code> - Include a header file</li>
+                    <li><code>#define</code> - Define a macro</li>
+                    <li><code>#ifdef</code>, <code>#ifndef</code>, <code>#endif</code> - Conditional compilation</li>
+                    <li><code>#pragma</code> - Compiler-specific instructions</li>
+                </ul>
+
+                <h3>Header Files</h3>
+                <p>Headers contain declarations that can be shared across files:</p>
+                <ul>
+                    <li><strong>Standard headers:</strong> <code>&lt;iostream&gt;</code>, <code>&lt;vector&gt;</code>, <code>&lt;string&gt;</code> (no .h extension)</li>
+                    <li><strong>C headers:</strong> <code>&lt;cstdio&gt;</code>, <code>&lt;cmath&gt;</code>, <code>&lt;cstring&gt;</code> (C++ versions of C headers)</li>
+                    <li><strong>Custom headers:</strong> <code>"myheader.h"</code> (quotes for local files)</li>
+                </ul>
+
+                <h3>Statements and Expressions</h3>
+                <p>A <strong>statement</strong> is a complete instruction ending with a semicolon. An <strong>expression</strong> is a combination of values, variables, and operators that produces a result.</p>
+                <pre><code>int x = 5;           // Declaration statement
+x = x + 1;           // Assignment statement
+cout &lt;&lt; x;           // Expression statement
+if (x &gt; 0) { }       // Control statement</code></pre>
+
+                <h3>Blocks</h3>
+                <p>A block is a group of statements enclosed in braces <code>{ }</code>. Blocks define scope - variables declared inside a block exist only within that block.</p>
+                <pre><code>{
+    int x = 10;  // x exists only in this block
+}
+// x is not accessible here</code></pre>
+            </section>
+
+            <section id="namespaces">
+                <h2>Namespaces</h2>
+                <p>Namespaces prevent name conflicts by grouping related code. The standard library uses the <code>std</code> namespace.</p>
+
+                <h3>Using the std Namespace</h3>
+                <p>There are three ways to access items in a namespace:</p>
+
+                <pre><code>// Method 1: Fully qualified name (preferred)
+std::cout &lt;&lt; "Hello";
+
+// Method 2: Using declaration (imports specific items)
+using std::cout;
+using std::endl;
+cout &lt;&lt; "Hello" &lt;&lt; endl;
+
+// Method 3: Using directive (imports everything - avoid in headers)
+using namespace std;
+cout &lt;&lt; "Hello" &lt;&lt; endl;</code></pre>
+
+                <h3>Why Avoid "using namespace std;"</h3>
+                <p><code>using namespace std;</code> imports everything from the std namespace, which can cause name conflicts. It's acceptable in small programs or inside functions, but avoid it in header files or large projects.</p>
+
+                <h3>Creating Your Own Namespace</h3>
+                <pre><code>namespace myproject {
+    void doSomething() {
+        std::cout &lt;&lt; "Doing something!" &lt;&lt; std::endl;
+    }
+}
+
+// Usage
+myproject::doSomething();</code></pre>
+            </section>
+
+            <section id="comments">
+                <h2>Comments</h2>
+                <p>Comments explain your code to other developers (including your future self). They are ignored by the compiler.</p>
+
+                <h3>Single-Line Comments</h3>
+                <pre><code>// This is a single-line comment
+int x = 5;  // Comment at end of line</code></pre>
+
+                <h3>Multi-Line Comments</h3>
+                <pre><code>/* This is a
+   multi-line comment
+   that spans several lines */
+
+/*
+ * Some developers format
+ * multi-line comments
+ * like this for readability
+ */</code></pre>
+
+                <h3>Documentation Comments</h3>
+                <p>Many projects use documentation generators like Doxygen. They use special comment formats:</p>
+                <pre><code>/**
+ * @brief Calculates the sum of two integers.
+ * @param a First integer
+ * @param b Second integer
+ * @return The sum of a and b
+ */
+int add(int a, int b) {
+    return a + b;
+}</code></pre>
+
+                <h3>Comment Best Practices</h3>
+                <ul>
+                    <li>Explain <strong>why</strong>, not <strong>what</strong> (the code shows what)</li>
+                    <li>Keep comments up to date when code changes</li>
+                    <li>Don't comment obvious code</li>
+                    <li>Use comments to explain complex algorithms or business logic</li>
+                    <li>Comment public APIs with documentation comments</li>
+                </ul>
+
+                <div class="info-box tip">
+                    <p class="info-box-title">Tip</p>
+                    <p>Bad: <code>x++; // Increment x</code></p>
+                    <p>Good: <code>retryCount++; // Retry the operation if it failed</code></p>
+                </div>
+            </section>
+
+            <section id="coding-style">
+                <h2>Coding Style</h2>
+                <p>Consistent coding style makes code easier to read and maintain. While there's no single "correct" style, consistency within a project is important.</p>
+
+                <h3>Naming Conventions</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Convention</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Variables</td>
+                            <td>camelCase or snake_case</td>
+                            <td><code>firstName</code> or <code>first_name</code></td>
+                        </tr>
+                        <tr>
+                            <td>Constants</td>
+                            <td>ALL_CAPS</td>
+                            <td><code>MAX_SIZE</code></td>
+                        </tr>
+                        <tr>
+                            <td>Functions</td>
+                            <td>camelCase or snake_case</td>
+                            <td><code>calculateSum</code></td>
+                        </tr>
+                        <tr>
+                            <td>Classes</td>
+                            <td>PascalCase</td>
+                            <td><code>MyClass</code></td>
+                        </tr>
+                        <tr>
+                            <td>Member variables</td>
+                            <td>m_ prefix or _ suffix</td>
+                            <td><code>m_value</code> or <code>value_</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Indentation and Braces</h3>
+                <pre><code>// Allman style
+int main()
+{
+    if (condition)
+    {
+        // code
+    }
+}
+
+// K&amp;R / One True Brace style
+int main() {
+    if (condition) {
+        // code
+    }
+}</code></pre>
+                <p>Both styles are valid. Pick one and be consistent.</p>
+
+                <h3>General Guidelines</h3>
+                <ul>
+                    <li>Use meaningful variable names (<code>userAge</code> not <code>x</code>)</li>
+                    <li>Keep functions small and focused</li>
+                    <li>Limit line length to 80-120 characters</li>
+                    <li>Use blank lines to separate logical sections</li>
+                    <li>Put spaces around operators: <code>x = a + b;</code></li>
+                </ul>
+            </section>
+
+            <section id="common-mistakes">
+                <h2>Common Mistakes</h2>
+                <div class="common-mistakes">
+                    <div class="mistake">
+                        <p class="mistake-title">Forgetting Semicolons</p>
+                        <pre><code>int x = 5   // Error: missing semicolon
+int y = 10;</code></pre>
+                        <p>Every statement must end with a semicolon.</p>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Case Sensitivity</p>
+                        <pre><code>int Main() { }  // Wrong: must be 'main', not 'Main'
+Int x = 5;      // Wrong: 'int', not 'Int'</code></pre>
+                        <p>C++ is case-sensitive. <code>main</code>, <code>Main</code>, and <code>MAIN</code> are different.</p>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Missing Include</p>
+                        <pre><code>int main() {
+    std::cout &lt;&lt; "Hello";  // Error: 'cout' not declared
+    return 0;
+}</code></pre>
+                        <p>You must include <code>&lt;iostream&gt;</code> to use <code>cout</code>.</p>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Forgetting std:: Prefix</p>
+                        <pre><code>#include &lt;iostream&gt;
+int main() {
+    cout &lt;&lt; "Hello";  // Error: 'cout' not declared
+    return 0;
+}</code></pre>
+                        <p>Without <code>using namespace std;</code> or <code>using std::cout;</code>, you must write <code>std::cout</code>.</p>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Mismatched Braces</p>
+                        <pre><code>int main() {
+    if (true) {
+        // code
+    // Missing closing brace for if
+}</code></pre>
+                        <p>Every opening brace needs a matching closing brace.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Write a program that prints your name to the console.</li>
+                    <li>Modify the Hello World program to print on multiple lines.</li>
+                    <li>Create a program that prints a simple ASCII art pattern.</li>
+                    <li>Write a program with comments explaining each line.</li>
+                    <li>Compile a program with the <code>-Wall</code> flag and fix any warnings.</li>
+                    <li>Create a namespace for your project and put a function inside it.</li>
+                    <li>Write a program that uses both single-line and multi-line comments.</li>
+                    <li>Research and try the <code>-Werror</code> flag. What happens when you have warnings?</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="../index.html" class="prev">Home</a>
+                <a href="chapter-02-variables.html" class="next">Variables</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 01: Basics</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

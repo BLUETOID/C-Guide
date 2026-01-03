@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 03: Control Flow - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html" class="active">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#if-else">If-Else</a></li>
+                    <li><a href="#nested-conditions">Nested Conditions</a></li>
+                    <li><a href="#ternary">Ternary Operator</a></li>
+                    <li><a href="#switch">Switch Statement</a></li>
+                    <li><a href="#while-loop">While Loop</a></li>
+                    <li><a href="#do-while">Do-While Loop</a></li>
+                    <li><a href="#for-loop">For Loop</a></li>
+                    <li><a href="#range-for">Range-Based For</a></li>
+                    <li><a href="#nested-loops">Nested Loops</a></li>
+                    <li><a href="#break-continue">Break & Continue</a></li>
+                    <li><a href="#goto">Goto Statement</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 03</span>
+                <h1>Control Flow</h1>
+                <p class="subtitle">Directing program execution with conditions, loops, and branching statements</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>How to make decisions with if-else statements</li>
+                    <li>Nested and chained conditional statements</li>
+                    <li>The ternary conditional operator</li>
+                    <li>Multi-way branching with switch</li>
+                    <li>All types of loops: while, do-while, for, and range-based for</li>
+                    <li>Nested loop patterns</li>
+                    <li>Controlling loops with break and continue</li>
+                    <li>Best practices for clean control flow</li>
+                </ul>
+            </section>
+
+            <section class="prerequisites">
+                <h2>Prerequisites</h2>
+                <ul>
+                    <li>Completed Chapters 01 and 02</li>
+                    <li>Understanding of variables, data types, and operators</li>
+                </ul>
+            </section>
+
+            <section id="if-else">
+                <h2>If-Else Statements</h2>
+                <p>The <code>if</code> statement executes code only when a condition is true.</p>
+
+                <h3>Basic If Statement</h3>
+                <pre><code>int age = 18;
+
+if (age &gt;= 18) {
+    std::cout &lt;&lt; "You are an adult.\n";
+}</code></pre>
+
+                <h3>If-Else</h3>
+                <pre><code>int score = 75;
+
+if (score &gt;= 60) {
+    std::cout &lt;&lt; "You passed!\n";
+} else {
+    std::cout &lt;&lt; "You failed.\n";
+}</code></pre>
+
+                <h3>If-Else-If Chain</h3>
+                <pre><code>int score = 85;
+
+if (score &gt;= 90) {
+    std::cout &lt;&lt; "Grade: A\n";
+} else if (score &gt;= 80) {
+    std::cout &lt;&lt; "Grade: B\n";
+} else if (score &gt;= 70) {
+    std::cout &lt;&lt; "Grade: C\n";
+} else if (score &gt;= 60) {
+    std::cout &lt;&lt; "Grade: D\n";
+} else {
+    std::cout &lt;&lt; "Grade: F\n";
+}</code></pre>
+
+                <h3>If with Initializer (C++17)</h3>
+                <p>You can declare and initialize a variable within the if statement:</p>
+                <pre><code>// The variable is scoped to the if-else block
+if (int result = calculate(); result &gt; 0) {
+    std::cout &lt;&lt; "Positive: " &lt;&lt; result &lt;&lt; "\n";
+} else {
+    std::cout &lt;&lt; "Non-positive: " &lt;&lt; result &lt;&lt; "\n";
+}
+// 'result' is not accessible here
+
+// Useful for checking map lookups
+std::map&lt;std::string, int&gt; ages = {{"Alice", 30}};
+if (auto it = ages.find("Alice"); it != ages.end()) {
+    std::cout &lt;&lt; "Found: " &lt;&lt; it-&gt;second &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>Single-Statement If (No Braces)</h3>
+                <pre><code>// Legal but not recommended
+if (x &gt; 0)
+    std::cout &lt;&lt; "Positive\n";
+
+// This can lead to bugs:
+if (x &gt; 0)
+    std::cout &lt;&lt; "Positive\n";
+    std::cout &lt;&lt; "This always prints!\n";  // NOT part of the if!
+
+// Always use braces for clarity:
+if (x &gt; 0) {
+    std::cout &lt;&lt; "Positive\n";
+}</code></pre>
+
+                <div class="info-box tip">
+                    <p class="info-box-title">Tip</p>
+                    <p>Always use braces <code>{ }</code> even for single statements. It prevents bugs and makes the code clearer.</p>
+                </div>
+            </section>
+
+            <section id="nested-conditions">
+                <h2>Nested Conditions</h2>
+                <p>If statements can be nested inside each other for complex logic.</p>
+
+                <pre><code>int age = 25;
+bool hasLicense = true;
+
+if (age &gt;= 18) {
+    if (hasLicense) {
+        std::cout &lt;&lt; "You can drive.\n";
+    } else {
+        std::cout &lt;&lt; "You need a license.\n";
+    }
+} else {
+    std::cout &lt;&lt; "You are too young to drive.\n";
+}</code></pre>
+
+                <h3>Combining Conditions</h3>
+                <p>Often, nested conditions can be combined using logical operators:</p>
+                <pre><code>// Instead of nested if:
+if (age &gt;= 18 &amp;&amp; hasLicense) {
+    std::cout &lt;&lt; "You can drive.\n";
+}
+
+// Multiple conditions
+if (age &gt;= 18 &amp;&amp; age &lt;= 65 &amp;&amp; hasLicense) {
+    std::cout &lt;&lt; "Standard driver\n";
+}
+
+// Using || (OR)
+if (isAdmin || isModerator) {
+    std::cout &lt;&lt; "Access granted\n";
+}
+
+// Complex conditions (use parentheses for clarity)
+if ((role == "admin" || role == "mod") &amp;&amp; isActive) {
+    grantAccess();
+}</code></pre>
+
+                <h3>Short-Circuit Evaluation</h3>
+                <p>Logical operators evaluate left-to-right and stop early if possible:</p>
+                <pre><code>// Safe null pointer check
+if (ptr != nullptr &amp;&amp; ptr-&gt;isValid()) {
+    // ptr-&gt;isValid() is only called if ptr != nullptr
+}
+
+// If first condition is false, second isn't evaluated
+if (false &amp;&amp; expensiveFunction()) {
+    // expensiveFunction() never runs
+}
+
+// If first condition is true, second isn't evaluated
+if (true || expensiveFunction()) {
+    // This block runs, expensiveFunction() never runs
+}</code></pre>
+            </section>
+
+            <section id="ternary">
+                <h2>Ternary Conditional Operator</h2>
+                <p>The ternary operator <code>?:</code> is a compact way to write simple if-else expressions.</p>
+
+                <h3>Basic Syntax</h3>
+                <pre><code>// condition ? value_if_true : value_if_false
+
+int a = 10, b = 20;
+int max = (a &gt; b) ? a : b;  // max = 20
+
+std::string status = (score &gt;= 60) ? "Pass" : "Fail";</code></pre>
+
+                <h3>Ternary in Output</h3>
+                <pre><code>int age = 17;
+std::cout &lt;&lt; "You are " &lt;&lt; (age &gt;= 18 ? "an adult" : "a minor") &lt;&lt; "\n";</code></pre>
+
+                <h3>Nested Ternary (Use Sparingly)</h3>
+                <pre><code>int score = 85;
+std::string grade = (score &gt;= 90) ? "A" :
+                    (score &gt;= 80) ? "B" :
+                    (score &gt;= 70) ? "C" :
+                    (score &gt;= 60) ? "D" : "F";
+
+// Prefer if-else for complex logic - nested ternary is hard to read</code></pre>
+
+                <h3>Ternary as Lvalue</h3>
+                <pre><code>int a = 5, b = 10;
+(a &gt; b ? a : b) = 100;  // Assigns to b since b is larger
+// Now b = 100</code></pre>
+
+                <h3>Type Requirements</h3>
+                <pre><code>// Both branches must have compatible types
+auto result = condition ? 1 : 2.5;      // OK: int promoted to double
+auto result = condition ? "yes" : "no"; // OK: both const char*
+
+// This doesn't work:
+// auto result = condition ? 1 : "hello";  // Error: incompatible types</code></pre>
+            </section>
+
+            <section id="switch">
+                <h2>Switch Statement</h2>
+                <p>Switch provides multi-way branching based on a single value. It's often clearer than long if-else-if chains.</p>
+
+                <h3>Basic Switch</h3>
+                <pre><code>int day = 3;
+
+switch (day) {
+    case 1:
+        std::cout &lt;&lt; "Monday\n";
+        break;
+    case 2:
+        std::cout &lt;&lt; "Tuesday\n";
+        break;
+    case 3:
+        std::cout &lt;&lt; "Wednesday\n";
+        break;
+    case 4:
+        std::cout &lt;&lt; "Thursday\n";
+        break;
+    case 5:
+        std::cout &lt;&lt; "Friday\n";
+        break;
+    case 6:
+    case 7:
+        std::cout &lt;&lt; "Weekend\n";
+        break;
+    default:
+        std::cout &lt;&lt; "Invalid day\n";
+        break;
+}</code></pre>
+
+                <h3>Fallthrough</h3>
+                <p>Without <code>break</code>, execution continues to the next case (fallthrough):</p>
+                <pre><code>int month = 2;
+int days;
+
+switch (month) {
+    case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+        days = 31;
+        break;
+    case 4: case 6: case 9: case 11:
+        days = 30;
+        break;
+    case 2:
+        days = 28;  // Ignoring leap years
+        break;
+    default:
+        days = 0;
+}</code></pre>
+
+                <h3>[[fallthrough]] Attribute (C++17)</h3>
+                <pre><code>switch (value) {
+    case 1:
+        doSomething();
+        [[fallthrough]];  // Intentional fallthrough, suppresses warning
+    case 2:
+        doSomethingElse();
+        break;
+}</code></pre>
+
+                <h3>Switch with Initializer (C++17)</h3>
+                <pre><code>switch (int value = getValue(); value) {
+    case 0:
+        std::cout &lt;&lt; "Zero\n";
+        break;
+    case 1:
+        std::cout &lt;&lt; "One\n";
+        break;
+    default:
+        std::cout &lt;&lt; "Other: " &lt;&lt; value &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>Switch with Enum</h3>
+                <pre><code>enum class Color { RED, GREEN, BLUE };
+Color c = Color::GREEN;
+
+switch (c) {
+    case Color::RED:
+        std::cout &lt;&lt; "Red\n";
+        break;
+    case Color::GREEN:
+        std::cout &lt;&lt; "Green\n";
+        break;
+    case Color::BLUE:
+        std::cout &lt;&lt; "Blue\n";
+        break;
+    // No default needed if all cases covered
+}</code></pre>
+
+                <h3>Switch Limitations</h3>
+                <ul>
+                    <li>Can only switch on integral types (int, char, enum), not strings or floats</li>
+                    <li>Cases must be constant expressions</li>
+                    <li>Cannot declare variables directly in cases without braces</li>
+                </ul>
+
+                <pre><code>// Variables in cases need their own scope
+switch (x) {
+    case 1: {
+        int temp = 10;  // OK: in its own block
+        std::cout &lt;&lt; temp;
+        break;
+    }
+    case 2:
+        // int temp = 20;  // Error without braces!
+        break;
+}</code></pre>
+            </section>
+
+            <section id="while-loop">
+                <h2>While Loop</h2>
+                <p>The while loop executes as long as a condition is true. The condition is checked before each iteration.</p>
+
+                <h3>Basic While Loop</h3>
+                <pre><code>int count = 0;
+
+while (count &lt; 5) {
+    std::cout &lt;&lt; count &lt;&lt; " ";
+    count++;
+}
+// Output: 0 1 2 3 4</code></pre>
+
+                <h3>While with User Input</h3>
+                <pre><code>std::string input;
+
+std::cout &lt;&lt; "Enter 'quit' to exit:\n";
+while (input != "quit") {
+    std::cout &lt;&lt; "&gt; ";
+    std::cin &gt;&gt; input;
+    std::cout &lt;&lt; "You entered: " &lt;&lt; input &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>Infinite Loop</h3>
+                <pre><code>// Runs forever (or until break/return)
+while (true) {
+    // Process events
+    if (shouldExit()) {
+        break;
+    }
+}</code></pre>
+
+                <h3>While with Stream Input</h3>
+                <pre><code>int number;
+int sum = 0;
+
+std::cout &lt;&lt; "Enter numbers (non-number to stop):\n";
+while (std::cin &gt;&gt; number) {
+    sum += number;
+}
+std::cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; "\n";</code></pre>
+            </section>
+
+            <section id="do-while">
+                <h2>Do-While Loop</h2>
+                <p>The do-while loop executes at least once, then continues while the condition is true. The condition is checked after each iteration.</p>
+
+                <h3>Basic Do-While</h3>
+                <pre><code>int count = 0;
+
+do {
+    std::cout &lt;&lt; count &lt;&lt; " ";
+    count++;
+} while (count &lt; 5);
+// Output: 0 1 2 3 4</code></pre>
+
+                <h3>Menu Example</h3>
+                <pre><code>int choice;
+
+do {
+    std::cout &lt;&lt; "\n=== Menu ===\n";
+    std::cout &lt;&lt; "1. Option A\n";
+    std::cout &lt;&lt; "2. Option B\n";
+    std::cout &lt;&lt; "3. Exit\n";
+    std::cout &lt;&lt; "Choose: ";
+    std::cin &gt;&gt; choice;
+
+    switch (choice) {
+        case 1:
+            std::cout &lt;&lt; "You chose A\n";
+            break;
+        case 2:
+            std::cout &lt;&lt; "You chose B\n";
+            break;
+        case 3:
+            std::cout &lt;&lt; "Goodbye!\n";
+            break;
+        default:
+            std::cout &lt;&lt; "Invalid choice\n";
+    }
+} while (choice != 3);</code></pre>
+
+                <h3>Input Validation</h3>
+                <pre><code>int age;
+
+do {
+    std::cout &lt;&lt; "Enter your age (0-120): ";
+    std::cin &gt;&gt; age;
+} while (age &lt; 0 || age &gt; 120);
+
+std::cout &lt;&lt; "Valid age: " &lt;&lt; age &lt;&lt; "\n";</code></pre>
+            </section>
+
+            <section id="for-loop">
+                <h2>For Loop</h2>
+                <p>The for loop is ideal when you know the number of iterations in advance.</p>
+
+                <h3>Basic For Loop</h3>
+                <pre><code>// for (initialization; condition; update)
+for (int i = 0; i &lt; 5; i++) {
+    std::cout &lt;&lt; i &lt;&lt; " ";
+}
+// Output: 0 1 2 3 4</code></pre>
+
+                <h3>Loop Components</h3>
+                <pre><code>// Any part can be omitted (but keep semicolons)
+int i = 0;
+for (; i &lt; 5; ) {
+    std::cout &lt;&lt; i &lt;&lt; " ";
+    i++;
+}
+
+// Infinite loop
+for (;;) {
+    // Runs forever
+    break;  // Need a break to exit
+}</code></pre>
+
+                <h3>Multiple Variables</h3>
+                <pre><code>for (int i = 0, j = 10; i &lt; j; i++, j--) {
+    std::cout &lt;&lt; "i=" &lt;&lt; i &lt;&lt; ", j=" &lt;&lt; j &lt;&lt; "\n";
+}
+// i=0, j=10
+// i=1, j=9
+// i=2, j=8
+// ... until i &gt;= j</code></pre>
+
+                <h3>Counting Backwards</h3>
+                <pre><code>for (int i = 10; i &gt;= 0; i--) {
+    std::cout &lt;&lt; i &lt;&lt; " ";
+}
+// Output: 10 9 8 7 6 5 4 3 2 1 0</code></pre>
+
+                <h3>Step Size</h3>
+                <pre><code>// Count by 2s
+for (int i = 0; i &lt;= 10; i += 2) {
+    std::cout &lt;&lt; i &lt;&lt; " ";
+}
+// Output: 0 2 4 6 8 10</code></pre>
+
+                <h3>Iterating Over Arrays</h3>
+                <pre><code>int arr[] = {10, 20, 30, 40, 50};
+int size = sizeof(arr) / sizeof(arr[0]);
+
+for (int i = 0; i &lt; size; i++) {
+    std::cout &lt;&lt; arr[i] &lt;&lt; " ";
+}</code></pre>
+            </section>
+
+            <section id="range-for">
+                <h2>Range-Based For Loop (C++11)</h2>
+                <p>The range-based for loop simplifies iteration over containers and arrays.</p>
+
+                <h3>Basic Range-Based For</h3>
+                <pre><code>int arr[] = {1, 2, 3, 4, 5};
+
+for (int x : arr) {
+    std::cout &lt;&lt; x &lt;&lt; " ";
+}
+// Output: 1 2 3 4 5</code></pre>
+
+                <h3>With Vectors</h3>
+                <pre><code>#include &lt;vector&gt;
+
+std::vector&lt;std::string&gt; names = {"Alice", "Bob", "Charlie"};
+
+for (const std::string&amp; name : names) {
+    std::cout &lt;&lt; name &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>By Value, Reference, and Const Reference</h3>
+                <pre><code>std::vector&lt;int&gt; nums = {1, 2, 3, 4, 5};
+
+// By value (copy) - doesn't modify original
+for (int x : nums) {
+    x *= 2;  // Only modifies the copy
+}
+
+// By reference - modifies original
+for (int&amp; x : nums) {
+    x *= 2;  // Doubles each element
+}
+
+// By const reference - read-only, no copy
+for (const int&amp; x : nums) {
+    std::cout &lt;&lt; x &lt;&lt; " ";
+}</code></pre>
+
+                <h3>With auto</h3>
+                <pre><code>std::map&lt;std::string, int&gt; ages = {{"Alice", 30}, {"Bob", 25}};
+
+for (const auto&amp; pair : ages) {
+    std::cout &lt;&lt; pair.first &lt;&lt; ": " &lt;&lt; pair.second &lt;&lt; "\n";
+}
+
+// With structured bindings (C++17)
+for (const auto&amp; [name, age] : ages) {
+    std::cout &lt;&lt; name &lt;&lt; ": " &lt;&lt; age &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>Initializer List</h3>
+                <pre><code>for (int x : {1, 2, 3, 4, 5}) {
+    std::cout &lt;&lt; x &lt;&lt; " ";
+}</code></pre>
+
+                <div class="info-box tip">
+                    <p class="info-box-title">Best Practice</p>
+                    <p>Use <code>const auto&amp;</code> for reading elements to avoid copies. Use <code>auto&amp;</code> when you need to modify elements.</p>
+                </div>
+            </section>
+
+            <section id="nested-loops">
+                <h2>Nested Loops</h2>
+                <p>Loops can be nested inside each other for multi-dimensional operations.</p>
+
+                <h3>Multiplication Table</h3>
+                <pre><code>for (int i = 1; i &lt;= 5; i++) {
+    for (int j = 1; j &lt;= 5; j++) {
+        std::cout &lt;&lt; std::setw(4) &lt;&lt; (i * j);
+    }
+    std::cout &lt;&lt; "\n";
+}
+// Output:
+//    1   2   3   4   5
+//    2   4   6   8  10
+//    3   6   9  12  15
+//    4   8  12  16  20
+//    5  10  15  20  25</code></pre>
+
+                <h3>2D Array Traversal</h3>
+                <pre><code>int matrix[3][4] = {
+    {1, 2, 3, 4},
+    {5, 6, 7, 8},
+    {9, 10, 11, 12}
+};
+
+for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 4; j++) {
+        std::cout &lt;&lt; matrix[i][j] &lt;&lt; " ";
+    }
+    std::cout &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>Pattern Printing</h3>
+                <pre><code>// Right triangle
+int n = 5;
+for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+        std::cout &lt;&lt; "* ";
+    }
+    std::cout &lt;&lt; "\n";
+}
+// Output:
+// * 
+// * * 
+// * * * 
+// * * * * 
+// * * * * * 
+
+// Pyramid
+for (int i = 1; i &lt;= n; i++) {
+    for (int j = n; j &gt; i; j--) {
+        std::cout &lt;&lt; " ";
+    }
+    for (int k = 1; k &lt;= (2 * i - 1); k++) {
+        std::cout &lt;&lt; "*";
+    }
+    std::cout &lt;&lt; "\n";
+}</code></pre>
+
+                <h3>Finding Pairs</h3>
+                <pre><code>std::vector&lt;int&gt; nums = {1, 2, 3, 4, 5};
+int target = 6;
+
+for (size_t i = 0; i &lt; nums.size(); i++) {
+    for (size_t j = i + 1; j &lt; nums.size(); j++) {
+        if (nums[i] + nums[j] == target) {
+            std::cout &lt;&lt; nums[i] &lt;&lt; " + " &lt;&lt; nums[j] &lt;&lt; " = " &lt;&lt; target &lt;&lt; "\n";
+        }
+    }
+}
+// Output:
+// 1 + 5 = 6
+// 2 + 4 = 6</code></pre>
+            </section>
+
+            <section id="break-continue">
+                <h2>Break and Continue</h2>
+                <p>These statements alter the normal flow of loops.</p>
+
+                <h3>break</h3>
+                <p><code>break</code> immediately exits the innermost loop or switch.</p>
+                <pre><code>for (int i = 0; i &lt; 10; i++) {
+    if (i == 5) {
+        break;  // Exit loop when i is 5
+    }
+    std::cout &lt;&lt; i &lt;&lt; " ";
+}
+// Output: 0 1 2 3 4</code></pre>
+
+                <h3>continue</h3>
+                <p><code>continue</code> skips to the next iteration of the loop.</p>
+                <pre><code>for (int i = 0; i &lt; 10; i++) {
+    if (i % 2 == 0) {
+        continue;  // Skip even numbers
+    }
+    std::cout &lt;&lt; i &lt;&lt; " ";
+}
+// Output: 1 3 5 7 9</code></pre>
+
+                <h3>Break in Nested Loops</h3>
+                <p><code>break</code> only exits the innermost loop:</p>
+                <pre><code>for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 3; j++) {
+        if (j == 1) {
+            break;  // Only exits inner loop
+        }
+        std::cout &lt;&lt; "(" &lt;&lt; i &lt;&lt; "," &lt;&lt; j &lt;&lt; ") ";
+    }
+}
+// Output: (0,0) (1,0) (2,0)</code></pre>
+
+                <h3>Breaking Out of Nested Loops</h3>
+                <p>To break out of multiple loops, use a flag or put the loops in a function:</p>
+                <pre><code>// Method 1: Flag variable
+bool found = false;
+for (int i = 0; i &lt; 10 &amp;&amp; !found; i++) {
+    for (int j = 0; j &lt; 10 &amp;&amp; !found; j++) {
+        if (matrix[i][j] == target) {
+            std::cout &lt;&lt; "Found at (" &lt;&lt; i &lt;&lt; "," &lt;&lt; j &lt;&lt; ")\n";
+            found = true;
+        }
+    }
+}
+
+// Method 2: Function with return
+void findTarget(int matrix[][10], int target) {
+    for (int i = 0; i &lt; 10; i++) {
+        for (int j = 0; j &lt; 10; j++) {
+            if (matrix[i][j] == target) {
+                std::cout &lt;&lt; "Found!\n";
+                return;  // Exits function, thus both loops
+            }
+        }
+    }
+}</code></pre>
+
+                <h3>Labeled Statements (Avoid)</h3>
+                <p>C++ doesn't have labeled break like Java. Some use goto as an alternative (generally discouraged):</p>
+                <pre><code>for (int i = 0; i &lt; 10; i++) {
+    for (int j = 0; j &lt; 10; j++) {
+        if (condition) {
+            goto done;  // Jump to label
+        }
+    }
+}
+done:
+// Continue here after breaking out</code></pre>
+            </section>
+
+            <section id="goto">
+                <h2>Goto Statement</h2>
+                <p>The <code>goto</code> statement jumps to a labeled statement. It's generally discouraged because it makes code harder to follow.</p>
+
+                <pre><code>// Legal but not recommended
+int i = 0;
+loop:
+    std::cout &lt;&lt; i &lt;&lt; " ";
+    i++;
+    if (i &lt; 5) {
+        goto loop;
+    }
+// Output: 0 1 2 3 4</code></pre>
+
+                <div class="info-box warning">
+                    <p class="info-box-title">Warning</p>
+                    <p>Avoid <code>goto</code> in almost all cases. It creates "spaghetti code" that's hard to read and maintain. Use loops, functions, and structured control flow instead.</p>
+                </div>
+
+                <h3>Rare Legitimate Uses</h3>
+                <p>Some argue <code>goto</code> is acceptable for:</p>
+                <ul>
+                    <li>Breaking out of deeply nested loops</li>
+                    <li>Cleanup code in C-style error handling</li>
+                    <li>State machines (though switch is usually better)</li>
+                </ul>
+            </section>
+
+            <section id="common-mistakes">
+                <h2>Common Mistakes</h2>
+                <div class="common-mistakes">
+                    <div class="mistake">
+                        <p class="mistake-title">Assignment Instead of Comparison</p>
+                        <pre><code>int x = 5;
+if (x = 10) {  // Wrong! This assigns 10 to x, always true
+    // ...
+}
+// Correct: if (x == 10)</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Off-By-One Errors</p>
+                        <pre><code>int arr[5] = {1, 2, 3, 4, 5};
+for (int i = 0; i &lt;= 5; i++) {  // Wrong! Should be i &lt; 5
+    std::cout &lt;&lt; arr[i];  // arr[5] is out of bounds
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Infinite Loops</p>
+                        <pre><code>int i = 0;
+while (i &lt; 10) {
+    std::cout &lt;&lt; i;
+    // Forgot to increment i!
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Missing break in switch</p>
+                        <pre><code>switch (x) {
+    case 1:
+        doA();
+        // Missing break! Falls through to case 2
+    case 2:
+        doB();
+        break;
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Dangling Else</p>
+                        <pre><code>// Which if does the else belong to?
+if (a)
+    if (b)
+        doSomething();
+else  // Belongs to inner if, not outer!
+    doSomethingElse();
+
+// Use braces to be clear:
+if (a) {
+    if (b) {
+        doSomething();
+    }
+} else {
+    doSomethingElse();
+}</code></pre>
+                    </div>
+
+                    <div class="mistake">
+                        <p class="mistake-title">Modifying Loop Variable in Range-For</p>
+                        <pre><code>std::vector&lt;int&gt; nums = {1, 2, 3};
+for (int n : nums) {
+    n *= 2;  // Only modifies copy, not original!
+}
+// nums is still {1, 2, 3}
+
+// Use reference to modify:
+for (int&amp; n : nums) {
+    n *= 2;  // Now modifies original
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Write a program that checks if a number is positive, negative, or zero.</li>
+                    <li>Create a grade calculator that converts a numeric score to a letter grade.</li>
+                    <li>Write a program that prints all even numbers from 1 to 100.</li>
+                    <li>Create a simple calculator using switch (add, subtract, multiply, divide).</li>
+                    <li>Print a multiplication table (1-10) using nested loops.</li>
+                    <li>Write a program to find the factorial of a number using a loop.</li>
+                    <li>Create a number guessing game with hints ("higher" or "lower").</li>
+                    <li>Print the Fibonacci sequence up to n terms.</li>
+                    <li>Write a program that reverses the digits of an integer.</li>
+                    <li>Create a pattern printing program (pyramid, diamond, etc.).</li>
+                    <li>Write a program to check if a number is prime.</li>
+                    <li>Use C++17 if-with-initializer to check map lookups.</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-02-variables.html" class="prev">Variables</a>
+                <a href="chapter-04-functions.html" class="next">Functions</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 03: Control Flow</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>

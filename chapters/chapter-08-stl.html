@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 08: Standard Template Library - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html">C++ Guide</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Chapters</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="chapter-01-basics.html">01. Basics</a></li>
+                    <li><a href="chapter-02-variables.html">02. Variables</a></li>
+                    <li><a href="chapter-03-control-flow.html">03. Control Flow</a></li>
+                    <li><a href="chapter-04-functions.html">04. Functions</a></li>
+                    <li><a href="chapter-05-arrays-strings.html">05. Arrays & Strings</a></li>
+                    <li><a href="chapter-06-pointers.html">06. Pointers</a></li>
+                    <li><a href="chapter-07-oop.html">07. OOP</a></li>
+                    <li><a href="chapter-08-stl.html" class="active">08. STL</a></li>
+                    <li><a href="chapter-09-memory.html">09. Memory</a></li>
+                    <li><a href="chapter-10-advanced.html">10. Advanced</a></li>
+                </ul>
+            </nav>
+            <div class="section-nav">
+                <h4>On This Page</h4>
+                <ul>
+                    <li><a href="#overview">STL Overview</a></li>
+                    <li><a href="#vector">vector</a></li>
+                    <li><a href="#list">list & forward_list</a></li>
+                    <li><a href="#deque">deque</a></li>
+                    <li><a href="#stack-queue">stack & queue</a></li>
+                    <li><a href="#set">set & multiset</a></li>
+                    <li><a href="#map">map & multimap</a></li>
+                    <li><a href="#unordered">unordered containers</a></li>
+                    <li><a href="#iterators">Iterators</a></li>
+                    <li><a href="#algorithms">Algorithms</a></li>
+                    <li><a href="#functors">Function Objects</a></li>
+                    <li><a href="#ranges">Ranges (C++20)</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <span class="chapter-number">Chapter 08</span>
+                <h1>Standard Template Library</h1>
+                <p class="subtitle">Powerful containers, algorithms, and iterators for efficient C++ programming</p>
+            </header>
+
+            <section class="what-you-will-learn">
+                <h2>What You Will Learn</h2>
+                <ul>
+                    <li>The three pillars of STL: containers, algorithms, iterators</li>
+                    <li>Sequence containers: vector, list, deque</li>
+                    <li>Container adapters: stack, queue, priority_queue</li>
+                    <li>Associative containers: set, map, multiset, multimap</li>
+                    <li>Unordered containers for hash-based storage</li>
+                    <li>Iterator categories and usage</li>
+                    <li>Common algorithms for sorting, searching, and transforming</li>
+                    <li>Function objects and lambdas with algorithms</li>
+                    <li>Introduction to C++20 Ranges</li>
+                </ul>
+            </section>
+
+            <section id="overview">
+                <h2>STL Overview</h2>
+                <p>The Standard Template Library provides generic, reusable components.</p>
+
+                <div class="feature-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                    <div class="info-box note">
+                        <p class="info-box-title">Containers</p>
+                        <p>Store collections of objects: vector, list, map, set, etc.</p>
+                    </div>
+                    <div class="info-box note">
+                        <p class="info-box-title">Algorithms</p>
+                        <p>Operate on containers: sort, find, transform, count, etc.</p>
+                    </div>
+                    <div class="info-box note">
+                        <p class="info-box-title">Iterators</p>
+                        <p>Connect containers and algorithms: abstract pointers.</p>
+                    </div>
+                </div>
+
+                <h3>Container Categories</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Category</th>
+                        <th>Containers</th>
+                        <th>Characteristics</th>
+                    </tr>
+                    <tr>
+                        <td>Sequence</td>
+                        <td>vector, list, deque, array, forward_list</td>
+                        <td>Ordered by insertion</td>
+                    </tr>
+                    <tr>
+                        <td>Associative</td>
+                        <td>set, map, multiset, multimap</td>
+                        <td>Sorted by key, O(log n)</td>
+                    </tr>
+                    <tr>
+                        <td>Unordered</td>
+                        <td>unordered_set, unordered_map, ...</td>
+                        <td>Hash-based, O(1) average</td>
+                    </tr>
+                    <tr>
+                        <td>Adapters</td>
+                        <td>stack, queue, priority_queue</td>
+                        <td>Restricted interface</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="vector">
+                <h2>std::vector</h2>
+                <p>Dynamic array with automatic resizing. The most commonly used container.</p>
+
+                <h3>Creating Vectors</h3>
+                <pre><code>#include &lt;vector&gt;
+
+std::vector&lt;int&gt; v1;                    // Empty
+std::vector&lt;int&gt; v2(5);                 // 5 zeros
+std::vector&lt;int&gt; v3(5, 10);             // 5 tens
+std::vector&lt;int&gt; v4 = {1, 2, 3, 4, 5};  // Initializer list
+std::vector&lt;int&gt; v5(v4);                // Copy
+std::vector&lt;int&gt; v6(v4.begin(), v4.end());  // From iterators</code></pre>
+
+                <h3>Basic Operations</h3>
+                <pre><code>std::vector&lt;int&gt; v = {1, 2, 3};
+
+// Add elements
+v.push_back(4);         // {1, 2, 3, 4}
+v.emplace_back(5);      // {1, 2, 3, 4, 5} - constructs in place
+
+// Access
+v[0];                   // 1 (no bounds check)
+v.at(0);                // 1 (with bounds check)
+v.front();              // 1 (first element)
+v.back();               // 5 (last element)
+
+// Remove
+v.pop_back();           // {1, 2, 3, 4}
+v.erase(v.begin());     // {2, 3, 4}
+v.clear();              // {}
+
+// Size
+v.size();               // Number of elements
+v.capacity();           // Allocated storage
+v.empty();              // true if empty
+v.resize(10);           // Change size
+v.reserve(100);         // Pre-allocate (no resize)</code></pre>
+
+                <h3>Iterating</h3>
+                <pre><code>std::vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+
+// Range-based for (preferred)
+for (int x : v) {
+    std::cout &lt;&lt; x &lt;&lt; " ";
+}
+
+// With reference to modify
+for (int&amp; x : v) {
+    x *= 2;
+}
+
+// Iterator-based
+for (auto it = v.begin(); it != v.end(); ++it) {
+    std::cout &lt;&lt; *it &lt;&lt; " ";
+}
+
+// Index-based
+for (size_t i = 0; i &lt; v.size(); i++) {
+    std::cout &lt;&lt; v[i] &lt;&lt; " ";
+}</code></pre>
+
+                <h3>Insertion and Deletion</h3>
+                <pre><code>std::vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+
+// Insert at position
+v.insert(v.begin() + 2, 10);     // {1, 2, 10, 3, 4, 5}
+v.insert(v.end(), {6, 7, 8});    // {1, 2, 10, 3, 4, 5, 6, 7, 8}
+
+// Erase range
+v.erase(v.begin(), v.begin() + 3);  // Remove first 3
+
+// Remove-erase idiom (remove all 3s)
+v.erase(std::remove(v.begin(), v.end(), 3), v.end());</code></pre>
+
+                <h3>2D Vector</h3>
+                <pre><code>// Create 3x4 matrix filled with zeros
+std::vector&lt;std::vector&lt;int&gt;&gt; matrix(3, std::vector&lt;int&gt;(4, 0));
+
+// Access
+matrix[1][2] = 5;
+
+// Add row
+matrix.push_back({1, 2, 3, 4});
+
+// Iterate
+for (const auto&amp; row : matrix) {
+    for (int val : row) {
+        std::cout &lt;&lt; val &lt;&lt; " ";
+    }
+    std::cout &lt;&lt; "\n";
+}</code></pre>
+            </section>
+
+            <section id="list">
+                <h2>std::list and std::forward_list</h2>
+                <p>Doubly-linked (list) and singly-linked (forward_list) lists.</p>
+
+                <h3>std::list</h3>
+                <pre><code>#include &lt;list&gt;
+
+std::list&lt;int&gt; lst = {1, 2, 3, 4, 5};
+
+// Efficient insertion/deletion anywhere
+lst.push_front(0);          // {0, 1, 2, 3, 4, 5}
+lst.push_back(6);           // {0, 1, 2, 3, 4, 5, 6}
+
+auto it = lst.begin();
+std::advance(it, 3);        // Move iterator
+lst.insert(it, 99);         // Insert before position
+
+// No random access!
+// lst[0];                  // Error!
+
+// Special list operations
+lst.reverse();              // Reverse in place
+lst.sort();                 // Sort
+lst.unique();               // Remove consecutive duplicates
+
+// Merge sorted lists
+std::list&lt;int&gt; other = {10, 20, 30};
+lst.merge(other);           // other is now empty</code></pre>
+
+                <h3>std::forward_list (C++11)</h3>
+                <pre><code>#include &lt;forward_list&gt;
+
+std::forward_list&lt;int&gt; flist = {1, 2, 3, 4, 5};
+
+// Only forward iteration
+flist.push_front(0);
+flist.insert_after(flist.begin(), 99);  // Insert after position
+
+// More memory efficient than list
+// No size() method (use std::distance)</code></pre>
+
+                <h3>When to Use</h3>
+                <ul>
+                    <li><strong>vector</strong>: Random access, mostly add to end</li>
+                    <li><strong>list</strong>: Frequent insert/delete in middle</li>
+                    <li><strong>forward_list</strong>: Memory-constrained, forward iteration only</li>
+                </ul>
+            </section>
+
+            <section id="deque">
+                <h2>std::deque</h2>
+                <p>Double-ended queue with efficient insertion at both ends.</p>
+
+                <pre><code>#include &lt;deque&gt;
+
+std::deque&lt;int&gt; dq = {2, 3, 4};
+
+// Efficient at both ends
+dq.push_front(1);     // {1, 2, 3, 4}
+dq.push_back(5);      // {1, 2, 3, 4, 5}
+dq.pop_front();       // {2, 3, 4, 5}
+dq.pop_back();        // {2, 3, 4}
+
+// Random access (like vector)
+dq[0] = 10;
+dq.at(1) = 20;
+
+// Unlike vector, doesn't invalidate iterators
+// when adding at front</code></pre>
+            </section>
+
+            <section id="stack-queue">
+                <h2>std::stack and std::queue</h2>
+                <p>Container adapters that restrict the interface.</p>
+
+                <h3>std::stack (LIFO)</h3>
+                <pre><code>#include &lt;stack&gt;
+
+std::stack&lt;int&gt; stk;
+
+// Add/remove from top
+stk.push(1);
+stk.push(2);
+stk.push(3);
+
+stk.top();      // 3 (peek)
+stk.pop();      // Remove 3
+stk.top();      // 2
+
+stk.empty();    // false
+stk.size();     // 2</code></pre>
+
+                <h3>std::queue (FIFO)</h3>
+                <pre><code>#include &lt;queue&gt;
+
+std::queue&lt;int&gt; q;
+
+// Add to back, remove from front
+q.push(1);
+q.push(2);
+q.push(3);
+
+q.front();      // 1 (first in)
+q.back();       // 3 (last in)
+q.pop();        // Remove 1
+q.front();      // 2</code></pre>
+
+                <h3>std::priority_queue</h3>
+                <pre><code>#include &lt;queue&gt;
+
+// Max-heap by default
+std::priority_queue&lt;int&gt; maxPQ;
+maxPQ.push(3);
+maxPQ.push(1);
+maxPQ.push(4);
+maxPQ.top();    // 4 (largest)
+
+// Min-heap
+std::priority_queue&lt;int, std::vector&lt;int&gt;, std::greater&lt;int&gt;&gt; minPQ;
+minPQ.push(3);
+minPQ.push(1);
+minPQ.push(4);
+minPQ.top();    // 1 (smallest)</code></pre>
+            </section>
+
+            <section id="set">
+                <h2>std::set and std::multiset</h2>
+                <p>Sorted containers with unique (set) or duplicate (multiset) elements.</p>
+
+                <h3>std::set</h3>
+                <pre><code>#include &lt;set&gt;
+
+std::set&lt;int&gt; s = {3, 1, 4, 1, 5, 9};  // {1, 3, 4, 5, 9} - sorted, unique
+
+// Insert
+s.insert(2);        // {1, 2, 3, 4, 5, 9}
+s.insert(3);        // No effect (already exists)
+
+// Check membership
+if (s.count(4)) {
+    std::cout &lt;&lt; "Found\n";
+}
+
+// C++20: contains()
+if (s.contains(4)) { /* ... */ }
+
+// Find
+auto it = s.find(4);
+if (it != s.end()) {
+    std::cout &lt;&lt; *it &lt;&lt; "\n";
+}
+
+// Erase
+s.erase(3);         // Remove 3
+s.erase(s.begin()); // Remove first
+
+// Bounds
+s.lower_bound(4);   // First element >= 4
+s.upper_bound(4);   // First element > 4</code></pre>
+
+                <h3>std::multiset</h3>
+                <pre><code>#include &lt;set&gt;
+
+std::multiset&lt;int&gt; ms = {1, 2, 2, 3, 3, 3};
+
+ms.count(3);        // 3 (occurrences)
+ms.erase(3);        // Removes ALL 3s
+
+// Remove only one occurrence
+auto it = ms.find(2);
+if (it != ms.end()) {
+    ms.erase(it);   // Removes one 2
+}</code></pre>
+
+                <h3>Custom Comparison</h3>
+                <pre><code>// Descending order
+std::set&lt;int, std::greater&lt;int&gt;&gt; descSet = {1, 5, 3};
+// {5, 3, 1}
+
+// Custom comparator
+struct Person {
+    std::string name;
+    int age;
+};
+
+auto cmp = [](const Person&amp; a, const Person&amp; b) {
+    return a.age &lt; b.age;
+};
+std::set&lt;Person, decltype(cmp)&gt; people(cmp);</code></pre>
+            </section>
+
+            <section id="map">
+                <h2>std::map and std::multimap</h2>
+                <p>Sorted key-value containers.</p>
+
+                <h3>std::map</h3>
+                <pre><code>#include &lt;map&gt;
+
+std::map&lt;std::string, int&gt; ages;
+
+// Insert
+ages["Alice"] = 30;
+ages["Bob"] = 25;
+ages.insert({"Charlie", 35});
+ages.emplace("Dave", 28);
+
+// Access
+std::cout &lt;&lt; ages["Alice"];     // 30
+std::cout &lt;&lt; ages.at("Bob");    // 25 (throws if not found)
+
+// Check existence
+if (ages.count("Eve") == 0) {
+    std::cout &lt;&lt; "Eve not found\n";
+}
+
+// Iterate (sorted by key)
+for (const auto&amp; [name, age] : ages) {  // C++17 structured binding
+    std::cout &lt;&lt; name &lt;&lt; ": " &lt;&lt; age &lt;&lt; "\n";
+}
+
+// Find
+auto it = ages.find("Charlie");
+if (it != ages.end()) {
+    std::cout &lt;&lt; it-&gt;first &lt;&lt; ": " &lt;&lt; it-&gt;second &lt;&lt; "\n";
+}
+
+// Erase
+ages.erase("Bob");</code></pre>
+
+                <h3>std::multimap</h3>
+                <pre><code>#include &lt;map&gt;
+
+std::multimap&lt;std::string, int&gt; scores;
+scores.insert({"Alice", 100});
+scores.insert({"Alice", 95});   // Same key, different value
+scores.insert({"Alice", 88});
+
+// Get all values for a key
+auto range = scores.equal_range("Alice");
+for (auto it = range.first; it != range.second; ++it) {
+    std::cout &lt;&lt; it-&gt;second &lt;&lt; " ";  // 100 95 88
+}</code></pre>
+
+                <h3>Useful Patterns</h3>
+                <pre><code>// Word frequency counter
+std::map&lt;std::string, int&gt; wordCount;
+std::vector&lt;std::string&gt; words = {"apple", "banana", "apple"};
+
+for (const auto&amp; word : words) {
+    wordCount[word]++;  // Auto-creates with 0, then increments
+}
+// {"apple": 2, "banana": 1}
+
+// Group by category
+std::map&lt;char, std::vector&lt;std::string&gt;&gt; byFirstLetter;
+byFirstLetter['A'].push_back("Apple");
+byFirstLetter['A'].push_back("Avocado");
+byFirstLetter['B'].push_back("Banana");</code></pre>
+            </section>
+
+            <section id="unordered">
+                <h2>Unordered Containers</h2>
+                <p>Hash-based containers with O(1) average time complexity.</p>
+
+                <h3>std::unordered_set</h3>
+                <pre><code>#include &lt;unordered_set&gt;
+
+std::unordered_set&lt;int&gt; us = {3, 1, 4, 1, 5};  // No guaranteed order
+
+us.insert(2);
+us.count(4);        // 1 or 0
+us.find(4);         // Iterator or end()
+us.erase(3);
+
+// Hash table info
+us.bucket_count();  // Number of buckets
+us.load_factor();   // Elements per bucket ratio</code></pre>
+
+                <h3>std::unordered_map</h3>
+                <pre><code>#include &lt;unordered_map&gt;
+
+std::unordered_map&lt;std::string, int&gt; um;
+
+um["one"] = 1;
+um["two"] = 2;
+
+// Same interface as map, but:
+// - No ordering
+// - O(1) average lookup
+// - O(n) worst case (hash collisions)</code></pre>
+
+                <h3>Custom Hash</h3>
+                <pre><code>struct Point {
+    int x, y;
+    
+    bool operator==(const Point&amp; other) const {
+        return x == other.x &amp;&amp; y == other.y;
+    }
+};
+
+struct PointHash {
+    size_t operator()(const Point&amp; p) const {
+        return std::hash&lt;int&gt;()(p.x) ^ (std::hash&lt;int&gt;()(p.y) &lt;&lt; 1);
+    }
+};
+
+std::unordered_set&lt;Point, PointHash&gt; points;
+std::unordered_map&lt;Point, std::string, PointHash&gt; pointNames;</code></pre>
+
+                <h3>When to Use</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Container</th>
+                        <th>Use When</th>
+                        <th>Complexity</th>
+                    </tr>
+                    <tr>
+                        <td>set/map</td>
+                        <td>Need sorted order, range queries</td>
+                        <td>O(log n)</td>
+                    </tr>
+                    <tr>
+                        <td>unordered_set/map</td>
+                        <td>Fast lookup, order doesn't matter</td>
+                        <td>O(1) average</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="iterators">
+                <h2>Iterators</h2>
+                <p>Iterators provide a uniform way to traverse containers.</p>
+
+                <h3>Iterator Types</h3>
+                <pre><code>std::vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+
+// begin/end - normal iteration
+auto it = v.begin();    // Points to first element
+auto end = v.end();     // Points past last element
+
+// rbegin/rend - reverse iteration
+auto rit = v.rbegin();  // Points to last element
+auto rend = v.rend();   // Points before first element
+
+// cbegin/cend - const iteration (C++11)
+auto cit = v.cbegin();  // Can't modify elements
+
+// Iterate forward
+for (auto it = v.begin(); it != v.end(); ++it) {
+    std::cout &lt;&lt; *it &lt;&lt; " ";
+}
+
+// Iterate backward
+for (auto it = v.rbegin(); it != v.rend(); ++it) {
+    std::cout &lt;&lt; *it &lt;&lt; " ";
+}</code></pre>
+
+                <h3>Iterator Categories</h3>
+                <pre><code>// Input Iterator: Read, single-pass (istream_iterator)
+// Output Iterator: Write, single-pass (ostream_iterator)
+// Forward Iterator: Read/write, multi-pass (forward_list)
+// Bidirectional Iterator: + backwards (list, set, map)
+// Random Access Iterator: + arithmetic (vector, deque, array)
+
+std::vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+auto it = v.begin();
+
+// Random access operations (vector, deque)
+it += 3;        // Jump forward
+it -= 1;        // Jump backward
+it[2];          // Access relative element
+auto diff = v.end() - v.begin();  // Distance
+
+// Bidirectional only (list, set, map)
+++it;           // Forward
+--it;           // Backward
+
+// Forward only
+++it;           // Forward only</code></pre>
+
+                <h3>Iterator Helpers</h3>
+                <pre><code>#include &lt;iterator&gt;
+
+std::list&lt;int&gt; lst = {1, 2, 3, 4, 5};
+auto it = lst.begin();
+
+std::advance(it, 3);          // Move it forward 3 positions
+int dist = std::distance(lst.begin(), it);  // 3
+
+auto next_it = std::next(it, 2);    // Return iterator 2 ahead
+auto prev_it = std::prev(it, 1);    // Return iterator 1 behind</code></pre>
+
+                <h3>Stream Iterators</h3>
+                <pre><code>#include &lt;iterator&gt;
+
+// Output iterator
+std::ostream_iterator&lt;int&gt; out(std::cout, " ");
+*out++ = 1;     // Prints "1 "
+*out++ = 2;     // Prints "2 "
+
+// Input iterator
+std::istream_iterator&lt;int&gt; in(std::cin);
+std::istream_iterator&lt;int&gt; eof;
+
+std::vector&lt;int&gt; nums(in, eof);  // Read until EOF
+
+// Copy vector to cout
+std::copy(v.begin(), v.end(), 
+          std::ostream_iterator&lt;int&gt;(std::cout, " "));</code></pre>
+            </section>
+
+            <section id="algorithms">
+                <h2>Algorithms</h2>
+                <p>Generic algorithms that work with any container through iterators.</p>
+
+                <h3>Searching</h3>
+                <pre><code>#include &lt;algorithm&gt;
+
+std::vector&lt;int&gt; v = {1, 3, 5, 7, 9, 2, 4, 6, 8};
+
+// Find element
+auto it = std::find(v.begin(), v.end(), 5);
+if (it != v.end()) {
+    std::cout &lt;&lt; "Found: " &lt;&lt; *it &lt;&lt; "\n";
+}
+
+// Find with predicate
+auto it2 = std::find_if(v.begin(), v.end(), [](int x) {
+    return x &gt; 6;
+});
+
+// Count
+int count = std::count(v.begin(), v.end(), 5);
+int count_if = std::count_if(v.begin(), v.end(), [](int x) {
+    return x % 2 == 0;
+});
+
+// All/any/none
+bool all = std::all_of(v.begin(), v.end(), [](int x) { return x &gt; 0; });
+bool any = std::any_of(v.begin(), v.end(), [](int x) { return x &gt; 5; });
+bool none = std::none_of(v.begin(), v.end(), [](int x) { return x &lt; 0; });
+
+// Binary search (requires sorted range)
+std::sort(v.begin(), v.end());
+bool found = std::binary_search(v.begin(), v.end(), 5);
+auto lb = std::lower_bound(v.begin(), v.end(), 5);
+auto ub = std::upper_bound(v.begin(), v.end(), 5);</code></pre>
+
+                <h3>Sorting</h3>
+                <pre><code>std::vector&lt;int&gt; v = {5, 2, 8, 1, 9, 3};
+
+// Sort ascending
+std::sort(v.begin(), v.end());
+
+// Sort descending
+std::sort(v.begin(), v.end(), std::greater&lt;int&gt;());
+
+// Stable sort (preserves order of equal elements)
+std::stable_sort(v.begin(), v.end());
+
+// Partial sort (only sort first N elements)
+std::partial_sort(v.begin(), v.begin() + 3, v.end());
+
+// Nth element (find median, etc.)
+std::nth_element(v.begin(), v.begin() + v.size()/2, v.end());
+
+// Custom comparison
+std::vector&lt;std::string&gt; words = {"apple", "Banana", "cherry"};
+std::sort(words.begin(), words.end(), [](const auto&amp; a, const auto&amp; b) {
+    return a.size() &lt; b.size();  // Sort by length
+});</code></pre>
+
+                <h3>Modifying</h3>
+                <pre><code>std::vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+
+// Transform
+std::transform(v.begin(), v.end(), v.begin(), [](int x) {
+    return x * 2;
+});  // {2, 4, 6, 8, 10}
+
+// Replace
+std::replace(v.begin(), v.end(), 4, 40);  // Replace 4s with 40
+std::replace_if(v.begin(), v.end(), 
+    [](int x) { return x &gt; 5; }, 0);  // Replace if &gt; 5 with 0
+
+// Remove (doesn't actually remove, returns new end)
+auto new_end = std::remove(v.begin(), v.end(), 2);
+v.erase(new_end, v.end());  // Actually remove
+
+// Unique (remove consecutive duplicates)
+std::sort(v.begin(), v.end());
+auto uniq_end = std::unique(v.begin(), v.end());
+v.erase(uniq_end, v.end());
+
+// Reverse
+std::reverse(v.begin(), v.end());
+
+// Rotate
+std::rotate(v.begin(), v.begin() + 2, v.end());  // Move first 2 to end
+
+// Shuffle
+std::random_device rd;
+std::mt19937 g(rd());
+std::shuffle(v.begin(), v.end(), g);</code></pre>
+
+                <h3>Copying and Moving</h3>
+                <pre><code>std::vector&lt;int&gt; src = {1, 2, 3, 4, 5};
+std::vector&lt;int&gt; dst(5);
+
+// Copy
+std::copy(src.begin(), src.end(), dst.begin());
+
+// Copy with condition
+std::copy_if(src.begin(), src.end(), std::back_inserter(dst),
+    [](int x) { return x % 2 == 0; });
+
+// Copy N elements
+std::copy_n(src.begin(), 3, dst.begin());
+
+// Move
+std::vector&lt;std::string&gt; strings = {"hello", "world"};
+std::vector&lt;std::string&gt; moved(2);
+std::move(strings.begin(), strings.end(), moved.begin());</code></pre>
+
+                <h3>Numeric Algorithms</h3>
+                <pre><code>#include &lt;numeric&gt;
+
+std::vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+
+// Sum
+int sum = std::accumulate(v.begin(), v.end(), 0);  // 15
+
+// Product
+int product = std::accumulate(v.begin(), v.end(), 1, 
+    std::multiplies&lt;int&gt;());  // 120
+
+// Inner product
+std::vector&lt;int&gt; w = {1, 2, 3, 4, 5};
+int dot = std::inner_product(v.begin(), v.end(), w.begin(), 0);
+
+// Partial sum
+std::vector&lt;int&gt; prefix(5);
+std::partial_sum(v.begin(), v.end(), prefix.begin());
+// {1, 3, 6, 10, 15}
+
+// Adjacent difference
+std::vector&lt;int&gt; diff(5);
+std::adjacent_difference(v.begin(), v.end(), diff.begin());
+// {1, 1, 1, 1, 1}
+
+// Iota (fill with increasing values)
+std::iota(v.begin(), v.end(), 10);  // {10, 11, 12, 13, 14}</code></pre>
+
+                <h3>Min/Max</h3>
+                <pre><code>std::vector&lt;int&gt; v = {3, 1, 4, 1, 5, 9, 2, 6};
+
+// Min/Max element
+auto min_it = std::min_element(v.begin(), v.end());
+auto max_it = std::max_element(v.begin(), v.end());
+
+// Minmax (both at once)
+auto [min, max] = std::minmax_element(v.begin(), v.end());
+
+// Values directly
+int a = 5, b = 3;
+int minimum = std::min(a, b);
+int maximum = std::max(a, b);
+auto [lo, hi] = std::minmax(a, b);
+
+// Clamp (C++17)
+int clamped = std::clamp(10, 0, 5);  // 5 (clamped to range)</code></pre>
+            </section>
+
+            <section id="functors">
+                <h2>Function Objects (Functors)</h2>
+                <p>Objects that can be called like functions.</p>
+
+                <h3>Standard Functors</h3>
+                <pre><code>#include &lt;functional&gt;
+
+// Arithmetic
+std::plus&lt;int&gt;()(5, 3);        // 8
+std::minus&lt;int&gt;()(5, 3);       // 2
+std::multiplies&lt;int&gt;()(5, 3);  // 15
+std::divides&lt;int&gt;()(6, 3);     // 2
+std::modulus&lt;int&gt;()(5, 3);     // 2
+std::negate&lt;int&gt;()(5);         // -5
+
+// Comparison
+std::less&lt;int&gt;()(3, 5);         // true
+std::greater&lt;int&gt;()(3, 5);      // false
+std::equal_to&lt;int&gt;()(3, 3);     // true
+
+// Logical
+std::logical_and&lt;bool&gt;()(true, false);  // false
+std::logical_or&lt;bool&gt;()(true, false);   // true
+std::logical_not&lt;bool&gt;()(true);          // false</code></pre>
+
+                <h3>Custom Functors</h3>
+                <pre><code>class Multiplier {
+private:
+    int factor;
+public:
+    Multiplier(int f) : factor(f) {}
+    
+    int operator()(int x) const {
+        return x * factor;
+    }
+};
+
+std::vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+std::transform(v.begin(), v.end(), v.begin(), Multiplier(3));
+// {3, 6, 9, 12, 15}</code></pre>
+
+                <h3>std::function</h3>
+                <pre><code>#include &lt;functional&gt;
+
+// Holds any callable
+std::function&lt;int(int, int)&gt; op;
+
+op = [](int a, int b) { return a + b; };
+std::cout &lt;&lt; op(5, 3);  // 8
+
+op = std::multiplies&lt;int&gt;();
+std::cout &lt;&lt; op(5, 3);  // 15
+
+int multiply(int a, int b) { return a * b; }
+op = multiply;
+std::cout &lt;&lt; op(5, 3);  // 15</code></pre>
+
+                <h3>std::bind</h3>
+                <pre><code>#include &lt;functional&gt;
+
+int subtract(int a, int b) { return a - b; }
+
+// Bind first argument
+auto sub5 = std::bind(subtract, 5, std::placeholders::_1);
+std::cout &lt;&lt; sub5(3);  // 5 - 3 = 2
+
+// Swap argument order
+auto reverse_sub = std::bind(subtract, std::placeholders::_2, 
+                                        std::placeholders::_1);
+std::cout &lt;&lt; reverse_sub(5, 3);  // 3 - 5 = -2
+
+// Prefer lambdas in modern C++
+auto sub5_lambda = [](int x) { return subtract(5, x); };</code></pre>
+            </section>
+
+            <section id="ranges">
+                <h2>Ranges (C++20)</h2>
+                <p>A modern, composable approach to algorithms.</p>
+
+                <pre><code>#include &lt;ranges&gt;
+
+std::vector&lt;int&gt; v = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+// Views are lazy and composable
+auto result = v 
+    | std::views::filter([](int n) { return n % 2 == 0; })
+    | std::views::transform([](int n) { return n * n; })
+    | std::views::take(3);
+
+// result: 4, 16, 36 (first 3 even numbers squared)
+
+for (int x : result) {
+    std::cout &lt;&lt; x &lt;&lt; " ";
+}
+
+// Range-based algorithms
+std::ranges::sort(v);
+auto it = std::ranges::find(v, 5);
+int count = std::ranges::count_if(v, [](int x) { return x &gt; 5; });
+
+// Views
+std::views::iota(1, 10);        // 1, 2, 3, ..., 9
+std::views::reverse(v);         // Reversed view
+std::views::drop(v, 3);         // Skip first 3
+std::views::take(v, 3);         // Take first 3</code></pre>
+
+                <div class="info-box note">
+                    <p class="info-box-title">Note</p>
+                    <p>Ranges are a C++20 feature. Check your compiler support.</p>
+                </div>
+            </section>
+
+            <section id="practice" class="practice-questions">
+                <h4>Practice Questions</h4>
+                <ol>
+                    <li>Implement a word frequency counter using map.</li>
+                    <li>Use a priority_queue to find the k largest elements in an array.</li>
+                    <li>Remove all duplicates from a vector while maintaining order.</li>
+                    <li>Implement a simple LRU cache using list and unordered_map.</li>
+                    <li>Sort a vector of objects by multiple criteria.</li>
+                    <li>Use set_intersection to find common elements between vectors.</li>
+                    <li>Implement a simple graph using adjacency list (map of vectors).</li>
+                    <li>Use accumulate with a custom function to find the longest string.</li>
+                    <li>Partition a vector into elements less than and greater than a pivot.</li>
+                    <li>Merge two sorted vectors without using merge.</li>
+                    <li>Implement group_by functionality using map.</li>
+                    <li>Use STL to implement a simple expression evaluator.</li>
+                </ol>
+            </section>
+
+            <nav class="chapter-nav">
+                <a href="chapter-07-oop.html" class="prev">OOP</a>
+                <a href="chapter-09-memory.html" class="next">Memory</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>C++ Guide - Chapter 08: Standard Template Library</p>
+    </footer>
+
+    <script src="../navigation.js"></script>
+</body>
+</html>
