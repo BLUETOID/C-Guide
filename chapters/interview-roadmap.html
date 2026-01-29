@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Roadmap - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .roadmap-timeline { position: relative; padding-left: 2rem; margin: 2rem 0; }
+        .roadmap-timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--color-primary), var(--color-success)); border-radius: 2px; }
+        .week-block { position: relative; margin-bottom: 2rem; padding-left: 1.5rem; }
+        .week-marker { position: absolute; left: -1.5rem; top: 0; width: 24px; height: 24px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; font-weight: 600; }
+        .week-card { background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.5rem; }
+        .week-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+        .week-header h3 { margin: 0; color: var(--color-primary); }
+        .time-badge { background: var(--color-primary-bg); color: var(--color-primary); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; }
+        .topic-list { list-style: none; padding: 0; margin: 0; }
+        .topic-list li { padding: 0.75rem; border-bottom: 1px solid var(--color-border); display: flex; align-items: flex-start; gap: 0.75rem; }
+        .topic-list li:last-child { border-bottom: none; }
+        .topic-list svg { width: 20px; height: 20px; color: var(--color-success); flex-shrink: 0; margin-top: 2px; }
+        .topic-name { font-weight: 500; }
+        .topic-problems { font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 0.25rem; }
+        .tip-card { background: linear-gradient(135deg, var(--color-primary-bg), var(--color-bg-secondary)); border-left: 4px solid var(--color-primary); padding: 1.25rem; border-radius: 0 12px 12px 0; margin: 2rem 0; }
+        .tip-card h4 { color: var(--color-primary); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .tip-card h4 svg { width: 20px; height: 20px; }
+        .phase-header { background: var(--color-primary); color: white; padding: 1rem 1.5rem; border-radius: 12px; margin: 3rem 0 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        .phase-header svg { width: 28px; height: 28px; }
+        .phase-header h2 { margin: 0; }
+        .checklist { background: var(--color-bg-secondary); border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
+        .checklist h4 { margin: 0 0 1rem; color: var(--color-primary); }
+        .check-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
+        .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--color-primary); }
+        .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .resource-card { background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 8px; padding: 1rem; }
+        .resource-card h5 { margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .resource-card h5 svg { width: 18px; height: 18px; color: var(--color-primary); }
+        .resource-card p { margin: 0; font-size: 0.9rem; color: var(--color-text-secondary); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a href="../index.html">C++ Guide</a></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><h3>Navigation</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../chapters.html">All Chapters</a></li>
+                    <li><a href="interview-roadmap.html" class="active">Interview Roadmap</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-header" style="margin-top: 1rem;"><h3>Phases</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#foundation">Phase 1: Foundation</a></li>
+                    <li><a href="#intermediate">Phase 2: Intermediate</a></li>
+                    <li><a href="#advanced">Phase 3: Advanced</a></li>
+                    <li><a href="#practice">Phase 4: Practice</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="hero" style="text-align: center;">
+                <h1>DSA Interview Roadmap</h1>
+                <p class="subtitle">12-week structured study plan for coding interviews</p>
+            </header>
+
+            <div class="tip-card">
+                <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Time Commitment</h4>
+                <p>This roadmap assumes 2-3 hours of study per day. Adjust based on your schedule. Consistency beats intensity - regular practice is key.</p>
+            </div>
+
+            <section id="foundation">
+                <div class="phase-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    <h2>Phase 1: Foundation (Weeks 1-3)</h2>
+                </div>
+
+                <div class="roadmap-timeline">
+                    <div class="week-block">
+                        <div class="week-marker">1</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 1: Arrays and Strings</h3>
+                                <span class="time-badge">15-20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Array Basics</div><div class="topic-problems">Two Sum, Best Time to Buy Stock, Contains Duplicate</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Two Pointers</div><div class="topic-problems">Valid Palindrome, 3Sum, Container With Most Water</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">String Manipulation</div><div class="topic-problems">Valid Anagram, Longest Common Prefix, String to Integer</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="week-block">
+                        <div class="week-marker">2</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 2: Hash Maps and Sliding Window</h3>
+                                <span class="time-badge">15-20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Hash Map Patterns</div><div class="topic-problems">Group Anagrams, Top K Frequent Elements, Valid Sudoku</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Sliding Window</div><div class="topic-problems">Longest Substring Without Repeating, Maximum Average Subarray, Permutation in String</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="week-block">
+                        <div class="week-marker">3</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 3: Linked Lists and Stacks</h3>
+                                <span class="time-badge">15-20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Linked List Basics</div><div class="topic-problems">Reverse Linked List, Merge Two Lists, Remove Nth Node</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Fast and Slow Pointers</div><div class="topic-problems">Linked List Cycle, Find Middle, Palindrome Linked List</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Stack Problems</div><div class="topic-problems">Valid Parentheses, Min Stack, Daily Temperatures</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="intermediate">
+                <div class="phase-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <h2>Phase 2: Intermediate (Weeks 4-6)</h2>
+                </div>
+
+                <div class="roadmap-timeline">
+                    <div class="week-block">
+                        <div class="week-marker">4</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 4: Binary Search</h3>
+                                <span class="time-badge">15-20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Binary Search Basics</div><div class="topic-problems">Binary Search, First Bad Version, Search Insert Position</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Advanced Binary Search</div><div class="topic-problems">Search in Rotated Array, Find Peak Element, Koko Eating Bananas</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="week-block">
+                        <div class="week-marker">5</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 5: Trees</h3>
+                                <span class="time-badge">15-20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Tree Traversals</div><div class="topic-problems">Inorder, Preorder, Postorder, Level Order</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Tree Properties</div><div class="topic-problems">Max Depth, Same Tree, Symmetric Tree, Subtree of Another</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">BST Operations</div><div class="topic-problems">Validate BST, Kth Smallest, LCA in BST</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="week-block">
+                        <div class="week-marker">6</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 6: Heaps and Priority Queues</h3>
+                                <span class="time-badge">15-20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Heap Basics</div><div class="topic-problems">Kth Largest Element, Last Stone Weight, K Closest Points</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Advanced Heap</div><div class="topic-problems">Merge K Sorted Lists, Find Median from Stream, Task Scheduler</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="advanced">
+                <div class="phase-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <h2>Phase 3: Advanced (Weeks 7-10)</h2>
+                </div>
+
+                <div class="roadmap-timeline">
+                    <div class="week-block">
+                        <div class="week-marker">7</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 7: Graphs - BFS/DFS</h3>
+                                <span class="time-badge">20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Graph Traversal</div><div class="topic-problems">Number of Islands, Clone Graph, Pacific Atlantic Water Flow</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Topological Sort</div><div class="topic-problems">Course Schedule I & II, Alien Dictionary</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="week-block">
+                        <div class="week-marker">8</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 8: Graphs - Advanced</h3>
+                                <span class="time-badge">20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Union Find</div><div class="topic-problems">Number of Provinces, Redundant Connection, Accounts Merge</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Shortest Path</div><div class="topic-problems">Network Delay Time, Cheapest Flights Within K Stops</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="week-block">
+                        <div class="week-marker">9</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 9: Dynamic Programming - Basics</h3>
+                                <span class="time-badge">20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">1D DP</div><div class="topic-problems">Climbing Stairs, House Robber, Decode Ways</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Knapsack Pattern</div><div class="topic-problems">Coin Change, Partition Equal Subset Sum, Target Sum</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="week-block">
+                        <div class="week-marker">10</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 10: DP - Advanced</h3>
+                                <span class="time-badge">20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">2D DP</div><div class="topic-problems">Unique Paths, LCS, Edit Distance, Longest Palindromic Substring</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Interval DP</div><div class="topic-problems">Burst Balloons, Matrix Chain Multiplication</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="practice">
+                <div class="phase-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <h2>Phase 4: Practice & Review (Weeks 11-12)</h2>
+                </div>
+
+                <div class="roadmap-timeline">
+                    <div class="week-block">
+                        <div class="week-marker">11</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 11: Backtracking & Mixed Practice</h3>
+                                <span class="time-badge">20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Backtracking</div><div class="topic-problems">Subsets, Permutations, Combination Sum, N-Queens</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Mixed Problems</div><div class="topic-problems">Blind 75 review, weak area focus</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="week-block">
+                        <div class="week-marker">12</div>
+                        <div class="week-card">
+                            <div class="week-header">
+                                <h3>Week 12: Mock Interviews</h3>
+                                <span class="time-badge">20 hours</span>
+                            </div>
+                            <ul class="topic-list">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Timed Practice</div><div class="topic-problems">Solve 2 medium problems in 45 minutes</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">System Design Basics</div><div class="topic-problems">URL Shortener, Rate Limiter concepts</div></div>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><div class="topic-name">Behavioral Prep</div><div class="topic-problems">STAR method, project stories</div></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h4>Interview Day Checklist</h4>
+                    <div class="check-item"><input type="checkbox"><span>Clarify problem constraints and edge cases</span></div>
+                    <div class="check-item"><input type="checkbox"><span>Discuss approach before coding</span></div>
+                    <div class="check-item"><input type="checkbox"><span>Think out loud while solving</span></div>
+                    <div class="check-item"><input type="checkbox"><span>Write clean, readable code</span></div>
+                    <div class="check-item"><input type="checkbox"><span>Test with examples manually</span></div>
+                    <div class="check-item"><input type="checkbox"><span>Analyze time and space complexity</span></div>
+                    <div class="check-item"><input type="checkbox"><span>Discuss optimizations if time permits</span></div>
+                </div>
+            </section>
+
+            <section id="resources">
+                <div class="phase-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <h2>Resources</h2>
+                </div>
+
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> LeetCode</h5>
+                        <p>Primary practice platform. Focus on Blind 75 and NeetCode 150 lists.</p>
+                    </div>
+                    <div class="resource-card">
+                        <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> NeetCode.io</h5>
+                        <p>Free video explanations for common problems with roadmap.</p>
+                    </div>
+                    <div class="resource-card">
+                        <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Grokking Patterns</h5>
+                        <p>Learn patterns to recognize similar problems quickly.</p>
+                    </div>
+                    <div class="resource-card">
+                        <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/></svg> Pramp</h5>
+                        <p>Free peer mock interviews to practice communication.</p>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Key Tips</h4>
+                    <ul style="margin: 0.5rem 0 0; padding-left: 1.5rem;">
+                        <li>Quality over quantity - understand each problem deeply</li>
+                        <li>Review solved problems after a few days</li>
+                        <li>Focus on patterns, not memorizing solutions</li>
+                        <li>Practice explaining your approach out loud</li>
+                        <li>Time yourself to simulate interview pressure</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="footer"><p>C++ DSA Guide - Interview Roadmap</p></footer>
+    <script src="../navigation.js"></script>
+</body>
+</html>

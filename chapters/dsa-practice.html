@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Practice Problems - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .difficulty-filter { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn { padding: 0.5rem 1.25rem; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-bg-secondary); color: var(--color-text); cursor: pointer; transition: all 0.2s ease; font-size: 0.9rem; }
+        .filter-btn:hover, .filter-btn.active { border-color: var(--color-primary); background: var(--color-primary-bg); color: var(--color-primary); }
+        .problem-card { background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 1.5rem; overflow: hidden; }
+        .problem-header { padding: 1.25rem 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: background 0.2s ease; }
+        .problem-header:hover { background: var(--color-bg-tertiary); }
+        .problem-title { display: flex; align-items: center; gap: 1rem; }
+        .problem-title h3 { margin: 0; font-size: 1.1rem; }
+        .difficulty-badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+        .difficulty-badge.easy { background: var(--color-success-bg); color: var(--color-success); }
+        .difficulty-badge.medium { background: var(--color-warning-bg); color: var(--color-warning); }
+        .difficulty-badge.hard { background: var(--color-error-bg); color: var(--color-error); }
+        .topic-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .topic-tag { padding: 0.2rem 0.6rem; background: var(--color-primary-bg); color: var(--color-primary); border-radius: 8px; font-size: 0.75rem; }
+        .expand-icon { width: 24px; height: 24px; color: var(--color-text-secondary); transition: transform 0.3s ease; }
+        .problem-card.expanded .expand-icon { transform: rotate(180deg); }
+        .problem-content { display: none; padding: 0 1.5rem 1.5rem; border-top: 1px solid var(--color-border); }
+        .problem-card.expanded .problem-content { display: block; }
+        .problem-section { margin-top: 1.5rem; }
+        .problem-section h4 { color: var(--color-primary); margin-bottom: 0.75rem; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .problem-section h4 svg { width: 18px; height: 18px; }
+        .pattern-box { background: linear-gradient(135deg, var(--color-primary-bg), var(--color-bg-tertiary)); border-left: 4px solid var(--color-primary); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+        .pattern-box h5 { color: var(--color-primary); margin-bottom: 0.5rem; }
+        .complexity-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+        .complexity-table th, .complexity-table td { padding: 0.75rem; border: 1px solid var(--color-border); text-align: left; }
+        .complexity-table th { background: var(--color-bg-tertiary); color: var(--color-primary); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a href="../index.html">C++ Guide</a></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><h3>Navigation</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../chapters.html">All Chapters</a></li>
+                    <li><a href="dsa-practice.html" class="active">DSA Practice</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-header" style="margin-top: 1rem;"><h3>Topics</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#arrays">Arrays</a></li>
+                    <li><a href="#strings">Strings</a></li>
+                    <li><a href="#linked-lists">Linked Lists</a></li>
+                    <li><a href="#stacks-queues">Stacks & Queues</a></li>
+                    <li><a href="#trees">Trees</a></li>
+                    <li><a href="#graphs">Graphs</a></li>
+                    <li><a href="#dp">Dynamic Programming</a></li>
+                    <li><a href="#sorting">Sorting & Searching</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="hero">
+                <h1>DSA Practice Problems</h1>
+                <p class="subtitle">Curated problems with detailed explanations, patterns, and intuition</p>
+            </header>
+            <div class="difficulty-filter">
+                <button class="filter-btn active" data-filter="all">All Problems</button>
+                <button class="filter-btn" data-filter="easy">Easy</button>
+                <button class="filter-btn" data-filter="medium">Medium</button>
+                <button class="filter-btn" data-filter="hard">Hard</button>
+            </div>
+
+            <section id="arrays"><h2>Arrays</h2>
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Two Sum</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Array</span><span class="topic-tag">HashMap</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Given an array of integers and a target, return indices of two numbers that add up to target.</p><pre><code>Input: nums = [2,7,11,15], target = 9
+Output: [0,1]</code></pre></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Complement Search using HashMap</h5><p>For a + b = target, if we know a, we need b = target - a. HashMap gives O(1) lookup.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {
+    unordered_map&lt;int, int&gt; seen;
+    for (int i = 0; i &lt; nums.size(); i++) {
+        int complement = target - nums[i];
+        if (seen.count(complement)) return {seen[complement], i};
+        seen[nums[i]] = i;
+    }
+    return {};
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(n)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Maximum Subarray (Kadane)</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Array</span><span class="topic-tag">DP</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Find the contiguous subarray with the largest sum.</p><pre><code>Input: [-2,1,-3,4,-1,2,1,-5,4]
+Output: 6 ([4,-1,2,1])</code></pre></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Kadane's Algorithm</h5><p>At each position: extend previous subarray or start fresh? If previous sum is negative, start fresh.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int maxSubArray(vector&lt;int&gt;&amp; nums) {
+    int curr = nums[0], maxSum = nums[0];
+    for (int i = 1; i &lt; nums.size(); i++) {
+        curr = max(nums[i], curr + nums[i]);
+        maxSum = max(maxSum, curr);
+    }
+    return maxSum;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(1)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>3Sum</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Array</span><span class="topic-tag">Two Pointers</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Find all unique triplets that sum to zero.</p><pre><code>Input: [-1,0,1,2,-1,-4]
+Output: [[-1,-1,2],[-1,0,1]]</code></pre></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Sort + Two Pointers</h5><p>Fix one element, use two pointers on remaining sorted array. Skip duplicates.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>vector&lt;vector&lt;int&gt;&gt; threeSum(vector&lt;int&gt;&amp; nums) {
+    vector&lt;vector&lt;int&gt;&gt; res;
+    sort(nums.begin(), nums.end());
+    for (int i = 0; i &lt; nums.size(); i++) {
+        if (i &gt; 0 &amp;&amp; nums[i] == nums[i-1]) continue;
+        int l = i+1, r = nums.size()-1;
+        while (l &lt; r) {
+            int sum = nums[i] + nums[l] + nums[r];
+            if (sum == 0) {
+                res.push_back({nums[i], nums[l], nums[r]});
+                while (l &lt; r &amp;&amp; nums[l] == nums[l+1]) l++;
+                while (l &lt; r &amp;&amp; nums[r] == nums[r-1]) r--;
+                l++; r--;
+            } else if (sum &lt; 0) l++; else r--;
+        }
+    }
+    return res;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n^2)</td><td>O(1)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="hard">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge hard">Hard</span><h3>Trapping Rain Water</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Array</span><span class="topic-tag">Two Pointers</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Given elevation map, compute trapped water after rain.</p><pre><code>Input: [0,1,0,2,1,0,1,3,2,1,2,1]
+Output: 6</code></pre></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Two Pointers from Ends</h5><p>Water at i = min(maxLeft, maxRight) - height[i]. Process from both ends, move smaller side.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int trap(vector&lt;int&gt;&amp; h) {
+    int l = 0, r = h.size()-1, lMax = 0, rMax = 0, water = 0;
+    while (l &lt; r) {
+        if (h[l] &lt; h[r]) {
+            h[l] &gt;= lMax ? lMax = h[l] : water += lMax - h[l];
+            l++;
+        } else {
+            h[r] &gt;= rMax ? rMax = h[r] : water += rMax - h[r];
+            r--;
+        }
+    }
+    return water;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(1)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Product of Array Except Self</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Array</span><span class="topic-tag">Prefix</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Return array where each element is product of all other elements. No division.</p><pre><code>Input: [1,2,3,4]
+Output: [24,12,8,6]</code></pre></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Prefix and Suffix Products</h5><p>result[i] = (product of left) * (product of right). Two passes.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>vector&lt;int&gt; productExceptSelf(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    vector&lt;int&gt; res(n, 1);
+    int prefix = 1;
+    for (int i = 0; i &lt; n; i++) { res[i] = prefix; prefix *= nums[i]; }
+    int suffix = 1;
+    for (int i = n-1; i &gt;= 0; i--) { res[i] *= suffix; suffix *= nums[i]; }
+    return res;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(1) extra</td></tr></table></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="strings"><h2>Strings</h2>
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Longest Substring Without Repeating</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">String</span><span class="topic-tag">Sliding Window</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Find length of longest substring without repeating characters.</p><pre><code>Input: "abcabcbb"
+Output: 3 ("abc")</code></pre></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Sliding Window with HashMap</h5><p>Expand right, shrink left when duplicate found. HashMap stores last seen index.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int lengthOfLongestSubstring(string s) {
+    unordered_map&lt;char, int&gt; seen;
+    int maxLen = 0, left = 0;
+    for (int r = 0; r &lt; s.size(); r++) {
+        if (seen.count(s[r]) &amp;&amp; seen[s[r]] &gt;= left)
+            left = seen[s[r]] + 1;
+        seen[s[r]] = r;
+        maxLen = max(maxLen, r - left + 1);
+    }
+    return maxLen;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(charset)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Valid Anagram</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">String</span><span class="topic-tag">HashMap</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Check if two strings are anagrams of each other.</p></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Character Frequency Count</h5><p>Anagrams have same char frequencies. Use array[26] for lowercase.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>bool isAnagram(string s, string t) {
+    if (s.size() != t.size()) return false;
+    int count[26] = {0};
+    for (int i = 0; i &lt; s.size(); i++) {
+        count[s[i]-'a']++;
+        count[t[i]-'a']--;
+    }
+    for (int c : count) if (c != 0) return false;
+    return true;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(1)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="hard">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge hard">Hard</span><h3>Minimum Window Substring</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">String</span><span class="topic-tag">Sliding Window</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Find minimum window in s containing all chars of t.</p><pre><code>Input: s = "ADOBECODEBANC", t = "ABC"
+Output: "BANC"</code></pre></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Sliding Window with Frequency Map</h5><p>Expand to include all chars, shrink to minimize. Track how many chars are satisfied.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>string minWindow(string s, string t) {
+    unordered_map&lt;char, int&gt; need, have;
+    for (char c : t) need[c]++;
+    int required = need.size(), formed = 0;
+    int l = 0, minLen = INT_MAX, start = 0;
+    for (int r = 0; r &lt; s.size(); r++) {
+        have[s[r]]++;
+        if (need.count(s[r]) &amp;&amp; have[s[r]] == need[s[r]]) formed++;
+        while (formed == required) {
+            if (r - l + 1 &lt; minLen) { minLen = r - l + 1; start = l; }
+            have[s[l]]--;
+            if (need.count(s[l]) &amp;&amp; have[s[l]] &lt; need[s[l]]) formed--;
+            l++;
+        }
+    }
+    return minLen == INT_MAX ? "" : s.substr(start, minLen);
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(s+t)</td><td>O(s+t)</td></tr></table></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="linked-lists"><h2>Linked Lists</h2>
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Reverse Linked List</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Linked List</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Three Pointer Reversal</h5><p>Use prev, curr, next. Save next, reverse pointer, advance all.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>ListNode* reverseList(ListNode* head) {
+    ListNode* prev = nullptr, *curr = head;
+    while (curr) {
+        ListNode* next = curr-&gt;next;
+        curr-&gt;next = prev;
+        prev = curr;
+        curr = next;
+    }
+    return prev;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(1)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Linked List Cycle</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Linked List</span><span class="topic-tag">Two Pointers</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Floyd's Tortoise and Hare</h5><p>Slow moves 1, fast moves 2. If cycle, they meet.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>bool hasCycle(ListNode* head) {
+    ListNode *slow = head, *fast = head;
+    while (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+        if (slow == fast) return true;
+    }
+    return false;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(1)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Merge Two Sorted Lists</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Linked List</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Dummy Head + Compare</h5><p>Use dummy node for edge cases. Compare and link smaller each time.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) {
+    ListNode dummy(0), *tail = &amp;dummy;
+    while (l1 &amp;&amp; l2) {
+        if (l1-&gt;val &lt; l2-&gt;val) { tail-&gt;next = l1; l1 = l1-&gt;next; }
+        else { tail-&gt;next = l2; l2 = l2-&gt;next; }
+        tail = tail-&gt;next;
+    }
+    tail-&gt;next = l1 ? l1 : l2;
+    return dummy.next;
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n+m)</td><td>O(1)</td></tr></table></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stacks-queues"><h2>Stacks and Queues</h2>
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Valid Parentheses</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Stack</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Stack for Matching</h5><p>Push opening brackets, pop and match on closing. LIFO matches nesting.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>bool isValid(string s) {
+    stack&lt;char&gt; st;
+    unordered_map&lt;char,char&gt; p = {{')','{'},']','['},{'}','{'}};
+    for (char c : s) {
+        if (p.count(c)) {
+            if (st.empty() || st.top() != p[c]) return false;
+            st.pop();
+        } else st.push(c);
+    }
+    return st.empty();
+}</code></pre></div>
+                        <div class="problem-section"><h4>Complexity</h4><table class="complexity-table"><tr><th>Time</th><th>Space</th></tr><tr><td>O(n)</td><td>O(n)</td></tr></table></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Min Stack</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Stack</span><span class="topic-tag">Design</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Design stack supporting push, pop, top, getMin in O(1).</p></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Auxiliary Stack</h5><p>Second stack tracks minimum at each level.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>class MinStack {
+    stack&lt;int&gt; s, minS;
+public:
+    void push(int v) { s.push(v); if (minS.empty() || v &lt;= minS.top()) minS.push(v); }
+    void pop() { if (s.top() == minS.top()) minS.pop(); s.pop(); }
+    int top() { return s.top(); }
+    int getMin() { return minS.top(); }
+};</code></pre></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="trees"><h2>Trees</h2>
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Maximum Depth of Binary Tree</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Tree</span><span class="topic-tag">DFS</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>DFS Recursion</h5><p>depth = 1 + max(left, right). Base: null returns 0.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int maxDepth(TreeNode* root) {
+    if (!root) return 0;
+    return 1 + max(maxDepth(root-&gt;left), maxDepth(root-&gt;right));
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Level Order Traversal</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Tree</span><span class="topic-tag">BFS</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>BFS with Level Tracking</h5><p>Queue + process by level size snapshot.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>vector&lt;vector&lt;int&gt;&gt; levelOrder(TreeNode* root) {
+    vector&lt;vector&lt;int&gt;&gt; res;
+    if (!root) return res;
+    queue&lt;TreeNode*&gt; q; q.push(root);
+    while (!q.empty()) {
+        int sz = q.size();
+        vector&lt;int&gt; lvl;
+        for (int i = 0; i &lt; sz; i++) {
+            auto n = q.front(); q.pop();
+            lvl.push_back(n-&gt;val);
+            if (n-&gt;left) q.push(n-&gt;left);
+            if (n-&gt;right) q.push(n-&gt;right);
+        }
+        res.push_back(lvl);
+    }
+    return res;
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Validate BST</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Tree</span><span class="topic-tag">DFS</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Range Validation DFS</h5><p>Each node must be in valid range. Pass min/max bounds down.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>bool isValidBST(TreeNode* r, long mn=LONG_MIN, long mx=LONG_MAX) {
+    if (!r) return true;
+    if (r-&gt;val &lt;= mn || r-&gt;val &gt;= mx) return false;
+    return isValidBST(r-&gt;left, mn, r-&gt;val) &amp;&amp; isValidBST(r-&gt;right, r-&gt;val, mx);
+}</code></pre></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="graphs"><h2>Graphs</h2>
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Number of Islands</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Graph</span><span class="topic-tag">DFS</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Flood Fill DFS</h5><p>For each unvisited land, DFS to mark entire island. Count DFS starts.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>void dfs(vector&lt;vector&lt;char&gt;&gt;&amp; g, int i, int j) {
+    if (i&lt;0||i&gt;=g.size()||j&lt;0||j&gt;=g[0].size()||g[i][j]!='1') return;
+    g[i][j] = '0';
+    dfs(g,i+1,j); dfs(g,i-1,j); dfs(g,i,j+1); dfs(g,i,j-1);
+}
+int numIslands(vector&lt;vector&lt;char&gt;&gt;&amp; g) {
+    int cnt = 0;
+    for (int i=0; i&lt;g.size(); i++)
+        for (int j=0; j&lt;g[0].size(); j++)
+            if (g[i][j]=='1') { cnt++; dfs(g,i,j); }
+    return cnt;
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Course Schedule</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Graph</span><span class="topic-tag">Topological Sort</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Check if you can finish all courses given prerequisites (detect cycle).</p></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Topological Sort / Cycle Detection</h5><p>Use DFS with visited states (unvisited, visiting, visited) or Kahn's algorithm.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>bool canFinish(int n, vector&lt;vector&lt;int&gt;&gt;&amp; prereqs) {
+    vector&lt;vector&lt;int&gt;&gt; g(n);
+    vector&lt;int&gt; indegree(n, 0);
+    for (auto&amp; p : prereqs) { g[p[1]].push_back(p[0]); indegree[p[0]]++; }
+    queue&lt;int&gt; q;
+    for (int i = 0; i &lt; n; i++) if (indegree[i] == 0) q.push(i);
+    int cnt = 0;
+    while (!q.empty()) {
+        int c = q.front(); q.pop(); cnt++;
+        for (int next : g[c]) if (--indegree[next] == 0) q.push(next);
+    }
+    return cnt == n;
+}</code></pre></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dp"><h2>Dynamic Programming</h2>
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Climbing Stairs</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">DP</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Fibonacci DP</h5><p>dp[n] = dp[n-1] + dp[n-2]. Only need last 2 values.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int climbStairs(int n) {
+    if (n &lt;= 2) return n;
+    int a = 1, b = 2;
+    for (int i = 3; i &lt;= n; i++) { int c = a + b; a = b; b = c; }
+    return b;
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>House Robber</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">DP</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Include/Exclude DP</h5><p>At each house: max(skip, rob + best from 2 ago)</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int rob(vector&lt;int&gt;&amp; nums) {
+    int prev2 = 0, prev1 = 0;
+    for (int n : nums) { int cur = max(prev1, prev2+n); prev2 = prev1; prev1 = cur; }
+    return prev1;
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Coin Change</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">DP</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Unbounded Knapsack</h5><p>dp[amount] = min coins needed. Try each coin denomination.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int coinChange(vector&lt;int&gt;&amp; coins, int amount) {
+    vector&lt;int&gt; dp(amount+1, amount+1);
+    dp[0] = 0;
+    for (int i = 1; i &lt;= amount; i++)
+        for (int c : coins)
+            if (c &lt;= i) dp[i] = min(dp[i], dp[i-c]+1);
+    return dp[amount] &gt; amount ? -1 : dp[amount];
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Longest Common Subsequence</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">DP</span><span class="topic-tag">String</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>2D DP on Two Sequences</h5><p>If match: dp[i][j] = dp[i-1][j-1]+1. Else: max of skipping either.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int longestCommonSubsequence(string a, string b) {
+    int m = a.size(), n = b.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(m+1, vector&lt;int&gt;(n+1, 0));
+    for (int i = 1; i &lt;= m; i++)
+        for (int j = 1; j &lt;= n; j++)
+            dp[i][j] = a[i-1]==b[j-1] ? dp[i-1][j-1]+1 : max(dp[i-1][j], dp[i][j-1]);
+    return dp[m][n];
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="hard">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge hard">Hard</span><h3>Edit Distance</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">DP</span><span class="topic-tag">String</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Problem</h4><p>Min operations (insert, delete, replace) to convert word1 to word2.</p></div>
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>2D DP</h5><p>If match: dp[i][j] = dp[i-1][j-1]. Else: 1 + min(insert, delete, replace).</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int minDistance(string a, string b) {
+    int m = a.size(), n = b.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(m+1, vector&lt;int&gt;(n+1));
+    for (int i = 0; i &lt;= m; i++) dp[i][0] = i;
+    for (int j = 0; j &lt;= n; j++) dp[0][j] = j;
+    for (int i = 1; i &lt;= m; i++)
+        for (int j = 1; j &lt;= n; j++)
+            dp[i][j] = a[i-1]==b[j-1] ? dp[i-1][j-1] : 1 + min({dp[i-1][j], dp[i][j-1], dp[i-1][j-1]});
+    return dp[m][n];
+}</code></pre></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sorting"><h2>Sorting and Searching</h2>
+                <div class="problem-card" data-difficulty="easy">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge easy">Easy</span><h3>Binary Search</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Binary Search</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Divide and Conquer</h5><p>Compare middle, eliminate half. Use left + (right-left)/2 to avoid overflow.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int search(vector&lt;int&gt;&amp; nums, int target) {
+    int l = 0, r = nums.size()-1;
+    while (l &lt;= r) {
+        int m = l + (r-l)/2;
+        if (nums[m] == target) return m;
+        if (nums[m] &lt; target) l = m+1; else r = m-1;
+    }
+    return -1;
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Search in Rotated Array</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Binary Search</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Modified Binary Search</h5><p>One half always sorted. Check which, then determine if target is there.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>int search(vector&lt;int&gt;&amp; nums, int target) {
+    int l = 0, r = nums.size()-1;
+    while (l &lt;= r) {
+        int m = l + (r-l)/2;
+        if (nums[m] == target) return m;
+        if (nums[l] &lt;= nums[m]) {
+            if (target &gt;= nums[l] &amp;&amp; target &lt; nums[m]) r = m-1;
+            else l = m+1;
+        } else {
+            if (target &gt; nums[m] &amp;&amp; target &lt;= nums[r]) l = m+1;
+            else r = m-1;
+        }
+    }
+    return -1;
+}</code></pre></div>
+                    </div>
+                </div>
+
+                <div class="problem-card" data-difficulty="medium">
+                    <div class="problem-header" onclick="toggleProblem(this)">
+                        <div class="problem-title"><span class="difficulty-badge medium">Medium</span><h3>Merge Intervals</h3></div>
+                        <div style="display: flex; align-items: center; gap: 1rem;"><div class="topic-tags"><span class="topic-tag">Array</span><span class="topic-tag">Sorting</span></div><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    </div>
+                    <div class="problem-content">
+                        <div class="problem-section"><h4>Pattern</h4><div class="pattern-box"><h5>Sort + Greedy Merge</h5><p>Sort by start. If overlap, extend end. Else add new.</p></div></div>
+                        <div class="problem-section"><h4>Solution</h4><pre><code>vector&lt;vector&lt;int&gt;&gt; merge(vector&lt;vector&lt;int&gt;&gt;&amp; intervals) {
+    sort(intervals.begin(), intervals.end());
+    vector&lt;vector&lt;int&gt;&gt; res;
+    for (auto&amp; i : intervals) {
+        if (res.empty() || res.back()[1] &lt; i[0]) res.push_back(i);
+        else res.back()[1] = max(res.back()[1], i[1]);
+    }
+    return res;
+}</code></pre></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <footer class="footer"><p>C++ DSA Guide - Practice Problems</p></footer>
+    <script src="../navigation.js"></script>
+    <script>
+        function toggleProblem(h) { h.closest('.problem-card').classList.toggle('expanded'); }
+        document.querySelectorAll('.filter-btn').forEach(b => {
+            b.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const f = b.dataset.filter;
+                document.querySelectorAll('.problem-card').forEach(c => {
+                    c.style.display = (f==='all'||c.dataset.difficulty===f) ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Templates - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .template-card { background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 1.5rem; overflow: hidden; }
+        .template-header { padding: 1rem 1.25rem; background: var(--color-bg-tertiary); border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; }
+        .template-header h3 { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
+        .template-header h3 svg { width: 20px; height: 20px; color: var(--color-primary); }
+        .copy-btn { background: var(--color-primary); color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; gap: 0.4rem; transition: all 0.2s; }
+        .copy-btn:hover { background: var(--color-primary-dark, #1a4ed8); }
+        .copy-btn svg { width: 14px; height: 14px; }
+        .template-body { padding: 0; }
+        .template-body pre { margin: 0; padding: 1.25rem; background: var(--color-bg-secondary); overflow-x: auto; font-size: 0.85rem; line-height: 1.6; }
+        .template-body code { font-family: 'JetBrains Mono', monospace; }
+        .template-note { padding: 0.75rem 1.25rem; background: var(--color-primary-bg); border-top: 1px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-secondary); }
+        .section-title { color: var(--color-primary); margin: 3rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-border); display: flex; align-items: center; gap: 0.75rem; }
+        .section-title svg { width: 24px; height: 24px; }
+        .tag { background: var(--color-primary-bg); color: var(--color-primary); padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a href="../index.html">C++ Guide</a></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><h3>Navigation</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../chapters.html">All Chapters</a></li>
+                    <li><a href="code-templates.html" class="active">Code Templates</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-header" style="margin-top: 1rem;"><h3>Templates</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#binary-search">Binary Search</a></li>
+                    <li><a href="#sliding-window">Sliding Window</a></li>
+                    <li><a href="#two-pointers">Two Pointers</a></li>
+                    <li><a href="#bfs">BFS</a></li>
+                    <li><a href="#dfs">DFS</a></li>
+                    <li><a href="#backtracking">Backtracking</a></li>
+                    <li><a href="#dp">Dynamic Programming</a></li>
+                    <li><a href="#union-find">Union Find</a></li>
+                    <li><a href="#trie">Trie</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="hero" style="text-align: center;">
+                <h1>Code Templates</h1>
+                <p class="subtitle">Copy-paste ready templates for common DSA patterns</p>
+            </header>
+
+            <section id="binary-search">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Binary Search
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Standard Binary Search</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>int binarySearch(vector&lt;int&gt;&amp; nums, int target) {
+    int left = 0, right = nums.size() - 1;
+    while (left &lt;= right) {
+        int mid = left + (right - left) / 2;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] &lt; target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;  // Not found
+}</code></pre>
+                    </div>
+                    <div class="template-note">Use when searching for exact value in sorted array.</div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Lower Bound (First Position)</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>// Find first position where condition is true
+int lowerBound(vector&lt;int&gt;&amp; nums, int target) {
+    int left = 0, right = nums.size();
+    while (left &lt; right) {
+        int mid = left + (right - left) / 2;
+        if (nums[mid] &gt;= target) right = mid;
+        else left = mid + 1;
+    }
+    return left;  // First position where nums[i] >= target
+}</code></pre>
+                    </div>
+                    <div class="template-note">Returns first index where element >= target. Use for finding insertion point.</div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Binary Search on Answer</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>// Find minimum value that satisfies condition
+int binarySearchOnAnswer(int minVal, int maxVal) {
+    int left = minVal, right = maxVal;
+    while (left &lt; right) {
+        int mid = left + (right - left) / 2;
+        if (isValid(mid)) right = mid;
+        else left = mid + 1;
+    }
+    return left;
+}
+
+bool isValid(int val) {
+    // Check if 'val' satisfies the condition
+    return true;
+}</code></pre>
+                    </div>
+                    <div class="template-note">Use for "minimum/maximum that satisfies X" problems (Koko Eating Bananas, Split Array).</div>
+                </div>
+            </section>
+
+            <section id="sliding-window">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="7" y1="7" x2="7" y2="17"/><line x1="17" y1="7" x2="17" y2="17"/></svg>
+                    Sliding Window
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Variable Size Window</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>int slidingWindow(vector&lt;int&gt;&amp; nums) {
+    int left = 0, result = 0;
+    // State variables (e.g., sum, map, count)
+    
+    for (int right = 0; right &lt; nums.size(); right++) {
+        // Add nums[right] to window state
+        
+        while (/* window is invalid */) {
+            // Remove nums[left] from window state
+            left++;
+        }
+        
+        // Update result (window [left, right] is valid)
+        result = max(result, right - left + 1);
+    }
+    return result;
+}</code></pre>
+                    </div>
+                    <div class="template-note">For "longest/shortest subarray with property X" problems.</div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Fixed Size Window</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>int fixedWindow(vector&lt;int&gt;&amp; nums, int k) {
+    int result = 0, windowSum = 0;
+    
+    for (int i = 0; i &lt; nums.size(); i++) {
+        windowSum += nums[i];
+        
+        if (i &gt;= k - 1) {
+            result = max(result, windowSum);
+            windowSum -= nums[i - k + 1];
+        }
+    }
+    return result;
+}</code></pre>
+                    </div>
+                    <div class="template-note">For "k consecutive elements" problems.</div>
+                </div>
+            </section>
+
+            <section id="two-pointers">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/><polyline points="15,18 21,12 15,6"/></svg>
+                    Two Pointers
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Opposite Direction</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>void twoPointers(vector&lt;int&gt;&amp; nums) {
+    int left = 0, right = nums.size() - 1;
+    
+    while (left &lt; right) {
+        // Process based on condition
+        if (condition) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+}</code></pre>
+                    </div>
+                    <div class="template-note">Use for sorted array pair finding, palindrome checking.</div>
+                </div>
+            </section>
+
+            <section id="bfs">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><line x1="9" y1="12" x2="6" y2="14"/><line x1="15" y1="12" x2="18" y2="14"/></svg>
+                    BFS (Breadth-First Search)
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> BFS Graph/Tree</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>void bfs(vector&lt;vector&lt;int&gt;&gt;&amp; graph, int start) {
+    queue&lt;int&gt; q;
+    vector&lt;bool&gt; visited(graph.size(), false);
+    
+    q.push(start);
+    visited[start] = true;
+    
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        
+        // Process node
+        
+        for (int neighbor : graph[node]) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                q.push(neighbor);
+            }
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> BFS Grid (4 Directions)</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>int bfsGrid(vector&lt;vector&lt;int&gt;&gt;&amp; grid, int sr, int sc) {
+    int m = grid.size(), n = grid[0].size();
+    int dirs[4][2] = {{0,1}, {0,-1}, {1,0}, {-1,0}};
+    
+    queue&lt;pair&lt;int,int&gt;&gt; q;
+    vector&lt;vector&lt;bool&gt;&gt; visited(m, vector&lt;bool&gt;(n, false));
+    
+    q.push({sr, sc});
+    visited[sr][sc] = true;
+    int level = 0;
+    
+    while (!q.empty()) {
+        int size = q.size();
+        for (int i = 0; i &lt; size; i++) {
+            auto [r, c] = q.front();
+            q.pop();
+            
+            // Process cell
+            
+            for (auto&amp; d : dirs) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr &gt;= 0 &amp;&amp; nr &lt; m &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n 
+                    &amp;&amp; !visited[nr][nc] &amp;&amp; grid[nr][nc] == 1) {
+                    visited[nr][nc] = true;
+                    q.push({nr, nc});
+                }
+            }
+        }
+        level++;
+    }
+    return level;
+}</code></pre>
+                    </div>
+                    <div class="template-note">Use for shortest path in unweighted grid. Level tracking gives distance.</div>
+                </div>
+            </section>
+
+            <section id="dfs">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+                    DFS (Depth-First Search)
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> DFS Recursive</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>vector&lt;bool&gt; visited;
+
+void dfs(vector&lt;vector&lt;int&gt;&gt;&amp; graph, int node) {
+    visited[node] = true;
+    
+    // Process node
+    
+    for (int neighbor : graph[node]) {
+        if (!visited[neighbor]) {
+            dfs(graph, neighbor);
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> DFS Grid (Flood Fill)</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>void dfsGrid(vector&lt;vector&lt;int&gt;&gt;&amp; grid, int r, int c) {
+    int m = grid.size(), n = grid[0].size();
+    
+    // Boundary and validity check
+    if (r &lt; 0 || r &gt;= m || c &lt; 0 || c &gt;= n || grid[r][c] != 1) {
+        return;
+    }
+    
+    grid[r][c] = 0;  // Mark visited
+    
+    // Explore 4 directions
+    dfsGrid(grid, r + 1, c);
+    dfsGrid(grid, r - 1, c);
+    dfsGrid(grid, r, c + 1);
+    dfsGrid(grid, r, c - 1);
+}</code></pre>
+                    </div>
+                    <div class="template-note">Use for Number of Islands, connected components. Modifies grid as visited marker.</div>
+                </div>
+            </section>
+
+            <section id="backtracking">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/><polyline points="21 3 21 9 15 9"/></svg>
+                    Backtracking
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Subsets / Combinations</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>vector&lt;vector&lt;int&gt;&gt; result;
+
+void backtrack(vector&lt;int&gt;&amp; nums, int start, vector&lt;int&gt;&amp; path) {
+    result.push_back(path);  // Add current subset
+    
+    for (int i = start; i &lt; nums.size(); i++) {
+        path.push_back(nums[i]);     // Choose
+        backtrack(nums, i + 1, path); // Explore
+        path.pop_back();              // Un-choose
+    }
+}
+
+vector&lt;vector&lt;int&gt;&gt; subsets(vector&lt;int&gt;&amp; nums) {
+    vector&lt;int&gt; path;
+    backtrack(nums, 0, path);
+    return result;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Permutations</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>vector&lt;vector&lt;int&gt;&gt; result;
+
+void backtrack(vector&lt;int&gt;&amp; nums, vector&lt;int&gt;&amp; path, vector&lt;bool&gt;&amp; used) {
+    if (path.size() == nums.size()) {
+        result.push_back(path);
+        return;
+    }
+    
+    for (int i = 0; i &lt; nums.size(); i++) {
+        if (used[i]) continue;
+        
+        used[i] = true;
+        path.push_back(nums[i]);
+        backtrack(nums, path, used);
+        path.pop_back();
+        used[i] = false;
+    }
+}
+
+vector&lt;vector&lt;int&gt;&gt; permute(vector&lt;int&gt;&amp; nums) {
+    vector&lt;int&gt; path;
+    vector&lt;bool&gt; used(nums.size(), false);
+    backtrack(nums, path, used);
+    return result;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dp">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dynamic Programming
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> 1D DP (Fibonacci Pattern)</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>int dp1D(int n) {
+    if (n &lt;= 1) return n;
+    
+    vector&lt;int&gt; dp(n + 1);
+    dp[0] = 0;
+    dp[1] = 1;
+    
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = dp[i-1] + dp[i-2];
+    }
+    return dp[n];
+}
+
+// Space optimized version
+int dp1DOptimized(int n) {
+    if (n &lt;= 1) return n;
+    int prev2 = 0, prev1 = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        int curr = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = curr;
+    }
+    return prev1;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> 2D DP (LCS Pattern)</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>int lcs(string a, string b) {
+    int m = a.size(), n = b.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(m + 1, vector&lt;int&gt;(n + 1, 0));
+    
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (a[i-1] == b[j-1]) {
+                dp[i][j] = dp[i-1][j-1] + 1;
+            } else {
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1]);
+            }
+        }
+    }
+    return dp[m][n];
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Knapsack Pattern</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>// 0/1 Knapsack
+int knapsack(vector&lt;int&gt;&amp; weights, vector&lt;int&gt;&amp; values, int capacity) {
+    int n = weights.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n + 1, vector&lt;int&gt;(capacity + 1, 0));
+    
+    for (int i = 1; i &lt;= n; i++) {
+        for (int w = 0; w &lt;= capacity; w++) {
+            dp[i][w] = dp[i-1][w];  // Don't take item
+            if (w &gt;= weights[i-1]) {
+                dp[i][w] = max(dp[i][w], 
+                    dp[i-1][w - weights[i-1]] + values[i-1]);
+            }
+        }
+    }
+    return dp[n][capacity];
+}
+
+// Unbounded Knapsack (Coin Change)
+int coinChange(vector&lt;int&gt;&amp; coins, int amount) {
+    vector&lt;int&gt; dp(amount + 1, amount + 1);
+    dp[0] = 0;
+    
+    for (int i = 1; i &lt;= amount; i++) {
+        for (int coin : coins) {
+            if (coin &lt;= i) {
+                dp[i] = min(dp[i], dp[i - coin] + 1);
+            }
+        }
+    }
+    return dp[amount] &gt; amount ? -1 : dp[amount];
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="union-find">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5l7 7"/></svg>
+                    Union Find (Disjoint Set)
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Union Find with Rank</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>class UnionFind {
+public:
+    vector&lt;int&gt; parent, rank;
+    int components;
+    
+    UnionFind(int n) : parent(n), rank(n, 0), components(n) {
+        for (int i = 0; i &lt; n; i++) parent[i] = i;
+    }
+    
+    int find(int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]);  // Path compression
+        }
+        return parent[x];
+    }
+    
+    bool unite(int x, int y) {
+        int px = find(x), py = find(y);
+        if (px == py) return false;
+        
+        // Union by rank
+        if (rank[px] &lt; rank[py]) swap(px, py);
+        parent[py] = px;
+        if (rank[px] == rank[py]) rank[px]++;
+        
+        components--;
+        return true;
+    }
+    
+    bool connected(int x, int y) {
+        return find(x) == find(y);
+    }
+};</code></pre>
+                    </div>
+                    <div class="template-note">Use for connected components, cycle detection, Kruskal's MST.</div>
+                </div>
+            </section>
+
+            <section id="trie">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10"/><path d="M12 12l-6 6"/><path d="M12 12l6 6"/></svg>
+                    Trie (Prefix Tree)
+                </h2>
+
+                <div class="template-card">
+                    <div class="template-header">
+                        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Trie Implementation</h3>
+                        <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                    </div>
+                    <div class="template-body">
+                        <pre><code>class TrieNode {
+public:
+    TrieNode* children[26] = {nullptr};
+    bool isEnd = false;
+};
+
+class Trie {
+    TrieNode* root;
+public:
+    Trie() : root(new TrieNode()) {}
+    
+    void insert(const string&amp; word) {
+        TrieNode* node = root;
+        for (char c : word) {
+            int idx = c - 'a';
+            if (!node-&gt;children[idx]) {
+                node-&gt;children[idx] = new TrieNode();
+            }
+            node = node-&gt;children[idx];
+        }
+        node-&gt;isEnd = true;
+    }
+    
+    bool search(const string&amp; word) {
+        TrieNode* node = find(word);
+        return node != nullptr &amp;&amp; node-&gt;isEnd;
+    }
+    
+    bool startsWith(const string&amp; prefix) {
+        return find(prefix) != nullptr;
+    }
+    
+private:
+    TrieNode* find(const string&amp; s) {
+        TrieNode* node = root;
+        for (char c : s) {
+            int idx = c - 'a';
+            if (!node-&gt;children[idx]) return nullptr;
+            node = node-&gt;children[idx];
+        }
+        return node;
+    }
+};</code></pre>
+                    </div>
+                    <div class="template-note">Use for word search, autocomplete, word dictionary problems.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="footer"><p>C++ DSA Guide - Code Templates</p></footer>
+    <script src="../navigation.js"></script>
+    <script>
+        function copyCode(btn) {
+            const code = btn.closest('.template-card').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+                setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

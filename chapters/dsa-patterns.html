@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Patterns - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .pattern-card { background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 2rem; overflow: hidden; }
+        .pattern-header { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark, #1a4ed8)); color: white; padding: 1.5rem; }
+        .pattern-header h2 { margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        .pattern-header h2 svg { width: 28px; height: 28px; }
+        .pattern-header p { margin: 0; opacity: 0.9; }
+        .pattern-body { padding: 1.5rem; }
+        .when-box, .how-box { padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1rem; }
+        .when-box { background: var(--color-success-bg); border-left: 4px solid var(--color-success); }
+        .how-box { background: var(--color-primary-bg); border-left: 4px solid var(--color-primary); }
+        .when-box h4, .how-box h4 { margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .when-box h4 { color: var(--color-success); }
+        .how-box h4 { color: var(--color-primary); }
+        .when-box h4 svg, .how-box h4 svg { width: 18px; height: 18px; }
+        .problems-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .problem-chip { padding: 0.35rem 0.75rem; background: var(--color-bg-tertiary); border: 1px solid var(--color-border); border-radius: 20px; font-size: 0.85rem; }
+        .template-code { background: var(--color-bg-tertiary); border-radius: 8px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+        .template-code pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+        .section-title { color: var(--color-primary); margin: 3rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-border); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a href="../index.html">C++ Guide</a></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><h3>Navigation</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../chapters.html">All Chapters</a></li>
+                    <li><a href="dsa-practice.html">DSA Practice</a></li>
+                    <li><a href="dsa-patterns.html" class="active">DSA Patterns</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-header" style="margin-top: 1rem;"><h3>Patterns</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#two-pointers">Two Pointers</a></li>
+                    <li><a href="#sliding-window">Sliding Window</a></li>
+                    <li><a href="#fast-slow">Fast & Slow Pointers</a></li>
+                    <li><a href="#binary-search">Binary Search</a></li>
+                    <li><a href="#bfs-dfs">BFS / DFS</a></li>
+                    <li><a href="#backtracking">Backtracking</a></li>
+                    <li><a href="#dp-patterns">DP Patterns</a></li>
+                    <li><a href="#monotonic">Monotonic Stack</a></li>
+                    <li><a href="#prefix-sum">Prefix Sum</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="hero" style="text-align: center;">
+                <h1>DSA Patterns</h1>
+                <p class="subtitle">Master these patterns to solve any coding problem</p>
+            </header>
+
+            <section id="two-pointers">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/><polyline points="15,18 21,12 15,6"/></svg> Two Pointers</h2>
+                        <p>Use two pointers moving towards each other or in the same direction</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> When to Use</h4>
+                            <ul>
+                                <li>Sorted array or linked list problems</li>
+                                <li>Finding pairs with specific sum</li>
+                                <li>Comparing elements from both ends</li>
+                                <li>Removing duplicates in-place</li>
+                            </ul>
+                        </div>
+                        <div class="how-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> How It Works</h4>
+                            <p>Start pointers at opposite ends (or both at start). Move them based on condition until they meet.</p>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>int left = 0, right = n - 1;
+while (left < right) {
+    if (condition_met) {
+        // process and move both
+        left++; right--;
+    } else if (need_larger) {
+        left++;
+    } else {
+        right--;
+    }
+}</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Two Sum II</span>
+                            <span class="problem-chip">3Sum</span>
+                            <span class="problem-chip">Container With Most Water</span>
+                            <span class="problem-chip">Trapping Rain Water</span>
+                            <span class="problem-chip">Valid Palindrome</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sliding-window">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="7" y1="7" x2="7" y2="17"/><line x1="17" y1="7" x2="17" y2="17"/></svg> Sliding Window</h2>
+                        <p>Maintain a window of elements and slide it across the data</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> When to Use</h4>
+                            <ul>
+                                <li>Contiguous subarray/substring problems</li>
+                                <li>Finding longest/shortest with some property</li>
+                                <li>Problems with "k consecutive elements"</li>
+                                <li>String matching and anagram problems</li>
+                            </ul>
+                        </div>
+                        <div class="how-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> How It Works</h4>
+                            <p>Expand window by moving right pointer. Shrink by moving left pointer when constraint violated.</p>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>int left = 0;
+for (int right = 0; right < n; right++) {
+    // Add element at right to window state
+    
+    while (window_invalid) {
+        // Remove element at left from window state
+        left++;
+    }
+    
+    // Update result (window is valid here)
+    result = max(result, right - left + 1);
+}</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Longest Substring Without Repeating</span>
+                            <span class="problem-chip">Minimum Window Substring</span>
+                            <span class="problem-chip">Max Consecutive Ones III</span>
+                            <span class="problem-chip">Permutation in String</span>
+                            <span class="problem-chip">Sliding Window Maximum</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fast-slow">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M11 12h2"/><path d="M5 12H2"/><path d="M22 12h-3"/></svg> Fast and Slow Pointers</h2>
+                        <p>Two pointers moving at different speeds (Floyd's Tortoise and Hare)</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> When to Use</h4>
+                            <ul>
+                                <li>Detecting cycles in linked list</li>
+                                <li>Finding middle of linked list</li>
+                                <li>Finding cycle start point</li>
+                                <li>Happy number problem</li>
+                            </ul>
+                        </div>
+                        <div class="how-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> How It Works</h4>
+                            <p>Slow moves 1 step, fast moves 2 steps. If cycle exists, they will meet.</p>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>ListNode *slow = head, *fast = head;
+while (fast && fast->next) {
+    slow = slow->next;
+    fast = fast->next->next;
+    if (slow == fast) return true; // cycle found
+}
+return false;</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Linked List Cycle</span>
+                            <span class="problem-chip">Find Cycle Start</span>
+                            <span class="problem-chip">Middle of Linked List</span>
+                            <span class="problem-chip">Happy Number</span>
+                            <span class="problem-chip">Palindrome Linked List</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="binary-search">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Binary Search</h2>
+                        <p>Divide search space in half each iteration</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> When to Use</h4>
+                            <ul>
+                                <li>Sorted array search</li>
+                                <li>"Find minimum/maximum that satisfies condition"</li>
+                                <li>Search space can be divided</li>
+                                <li>Monotonic function problems</li>
+                            </ul>
+                        </div>
+                        <div class="how-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Key Insight</h4>
+                            <p>Use left + (right - left) / 2 to avoid overflow. Adjust boundaries carefully.</p>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>// Find first position where condition is true
+int left = 0, right = n;
+while (left < right) {
+    int mid = left + (right - left) / 2;
+    if (condition(mid)) {
+        right = mid;  // answer is mid or left of mid
+    } else {
+        left = mid + 1;  // answer is right of mid
+    }
+}
+return left;</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Binary Search</span>
+                            <span class="problem-chip">First Bad Version</span>
+                            <span class="problem-chip">Search in Rotated Array</span>
+                            <span class="problem-chip">Koko Eating Bananas</span>
+                            <span class="problem-chip">Median of Two Sorted Arrays</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="bfs-dfs">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="6" cy="15" r="3"/><circle cx="18" cy="15" r="3"/><line x1="12" y1="8" x2="6" y2="12"/><line x1="12" y1="8" x2="18" y2="12"/></svg> BFS / DFS</h2>
+                        <p>Traversal strategies for trees and graphs</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> When to Use Each</h4>
+                            <ul>
+                                <li><strong>BFS:</strong> Shortest path (unweighted), level-order traversal</li>
+                                <li><strong>DFS:</strong> Path finding, cycle detection, connected components</li>
+                                <li><strong>BFS:</strong> When solution is near the root</li>
+                                <li><strong>DFS:</strong> When solution is deep or exploring all paths</li>
+                            </ul>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>// BFS Template
+queue<Node*> q;
+q.push(start);
+while (!q.empty()) {
+    auto node = q.front(); q.pop();
+    for (auto neighbor : node->neighbors) {
+        if (!visited[neighbor]) {
+            visited[neighbor] = true;
+            q.push(neighbor);
+        }
+    }
+}
+
+// DFS Template (Recursive)
+void dfs(Node* node) {
+    visited[node] = true;
+    for (auto neighbor : node->neighbors) {
+        if (!visited[neighbor]) dfs(neighbor);
+    }
+}</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Number of Islands</span>
+                            <span class="problem-chip">Clone Graph</span>
+                            <span class="problem-chip">Word Ladder</span>
+                            <span class="problem-chip">Course Schedule</span>
+                            <span class="problem-chip">Binary Tree Level Order</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="backtracking">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/><polyline points="21 3 21 9 15 9"/></svg> Backtracking</h2>
+                        <p>Explore all possibilities by building solution incrementally</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> When to Use</h4>
+                            <ul>
+                                <li>Generate all permutations/combinations</li>
+                                <li>Solving puzzles (N-Queens, Sudoku)</li>
+                                <li>Subset/partition problems</li>
+                                <li>When you need ALL solutions</li>
+                            </ul>
+                        </div>
+                        <div class="how-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Key Steps</h4>
+                            <p>1. Make a choice 2. Recurse 3. Undo the choice (backtrack)</p>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>void backtrack(vector<int>& path, vector<vector<int>>& result) {
+    if (is_solution(path)) {
+        result.push_back(path);
+        return;
+    }
+    for (auto& choice : get_choices()) {
+        if (is_valid(choice)) {
+            path.push_back(choice);       // Make choice
+            backtrack(path, result);       // Explore
+            path.pop_back();              // Undo choice
+        }
+    }
+}</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Subsets</span>
+                            <span class="problem-chip">Permutations</span>
+                            <span class="problem-chip">Combination Sum</span>
+                            <span class="problem-chip">N-Queens</span>
+                            <span class="problem-chip">Word Search</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dp-patterns">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Dynamic Programming</h2>
+                        <p>Break problem into overlapping subproblems</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> DP Indicators</h4>
+                            <ul>
+                                <li>"Find minimum/maximum" with constraints</li>
+                                <li>"Count number of ways"</li>
+                                <li>"Can you achieve X?" (yes/no)</li>
+                                <li>Optimal substructure + overlapping subproblems</li>
+                            </ul>
+                        </div>
+                        <div class="how-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Common DP Patterns</h4>
+                            <ul>
+                                <li><strong>1D DP:</strong> Fibonacci, Climbing Stairs, House Robber</li>
+                                <li><strong>2D DP:</strong> Grid paths, LCS, Edit Distance</li>
+                                <li><strong>Knapsack:</strong> Subset Sum, Coin Change</li>
+                                <li><strong>Interval:</strong> Matrix Chain, Burst Balloons</li>
+                            </ul>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>// Bottom-up DP template
+vector<int> dp(n + 1, 0);
+dp[0] = base_case;
+
+for (int i = 1; i <= n; i++) {
+    for (auto& choice : choices) {
+        if (valid(i, choice)) {
+            dp[i] = optimal(dp[i], dp[prev_state] + cost);
+        }
+    }
+}
+return dp[n];</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Climbing Stairs</span>
+                            <span class="problem-chip">Coin Change</span>
+                            <span class="problem-chip">Longest Common Subsequence</span>
+                            <span class="problem-chip">0/1 Knapsack</span>
+                            <span class="problem-chip">Longest Increasing Subsequence</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="monotonic">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="10" y1="4" x2="10" y2="20"/></svg> Monotonic Stack</h2>
+                        <p>Stack maintaining increasing or decreasing order</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> When to Use</h4>
+                            <ul>
+                                <li>Next greater/smaller element</li>
+                                <li>Previous greater/smaller element</li>
+                                <li>Largest rectangle in histogram</li>
+                                <li>Stock span problems</li>
+                            </ul>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>// Next Greater Element
+vector<int> nextGreater(vector<int>& nums) {
+    int n = nums.size();
+    vector<int> result(n, -1);
+    stack<int> st;  // store indices
+    
+    for (int i = 0; i < n; i++) {
+        while (!st.empty() && nums[st.top()] < nums[i]) {
+            result[st.top()] = nums[i];
+            st.pop();
+        }
+        st.push(i);
+    }
+    return result;
+}</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Next Greater Element</span>
+                            <span class="problem-chip">Daily Temperatures</span>
+                            <span class="problem-chip">Largest Rectangle in Histogram</span>
+                            <span class="problem-chip">Trapping Rain Water</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prefix-sum">
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Prefix Sum</h2>
+                        <p>Precompute cumulative sums for O(1) range queries</p>
+                    </div>
+                    <div class="pattern-body">
+                        <div class="when-box">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> When to Use</h4>
+                            <ul>
+                                <li>Multiple range sum queries</li>
+                                <li>Subarray sum equals K</li>
+                                <li>Finding subarrays with specific properties</li>
+                                <li>2D grid sum queries</li>
+                            </ul>
+                        </div>
+                        <div class="template-code">
+                            <pre><code>// Build prefix sum
+vector<int> prefix(n + 1, 0);
+for (int i = 0; i < n; i++) {
+    prefix[i + 1] = prefix[i] + nums[i];
+}
+
+// Range sum [l, r] inclusive
+int rangeSum = prefix[r + 1] - prefix[l];
+
+// Subarray sum equals K (with hashmap)
+unordered_map<int, int> count;
+count[0] = 1;
+int sum = 0, result = 0;
+for (int num : nums) {
+    sum += num;
+    if (count.count(sum - k)) result += count[sum - k];
+    count[sum]++;
+}</code></pre>
+                        </div>
+                        <div class="problems-list">
+                            <span class="problem-chip">Range Sum Query</span>
+                            <span class="problem-chip">Subarray Sum Equals K</span>
+                            <span class="problem-chip">Continuous Subarray Sum</span>
+                            <span class="problem-chip">Product of Array Except Self</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="footer"><p>C++ DSA Guide - DSA Patterns</p></footer>
+    <script src="../navigation.js"></script>
+</body>
+</html>

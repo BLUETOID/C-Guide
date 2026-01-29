@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Complexity Cheat Sheet - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .complexity-hero { text-align: center; padding: 3rem 0; }
+        .complexity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .ds-card { background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
+        .ds-card-header { background: var(--color-primary); color: white; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+        .ds-card-header svg { width: 24px; height: 24px; }
+        .ds-card-header h3 { margin: 0; font-size: 1.1rem; }
+        .ds-card-body { padding: 1.25rem; }
+        .op-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .op-table th, .op-table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--color-border); text-align: left; }
+        .op-table th { color: var(--color-text-secondary); font-weight: 500; }
+        .op-table tr:last-child td { border-bottom: none; }
+        .complexity-badge { padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        .o-1 { background: #d4edda; color: #155724; }
+        .o-logn { background: #c3e6cb; color: #155724; }
+        .o-n { background: #fff3cd; color: #856404; }
+        .o-nlogn { background: #ffeeba; color: #856404; }
+        .o-n2 { background: #f8d7da; color: #721c24; }
+        .o-2n { background: #f5c6cb; color: #721c24; }
+        .section-title { color: var(--color-primary); margin: 3rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-border); display: flex; align-items: center; gap: 0.75rem; }
+        .section-title svg { width: 28px; height: 28px; }
+        .algo-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: var(--color-bg-secondary); border-radius: 12px; overflow: hidden; }
+        .algo-table th, .algo-table td { padding: 1rem; border: 1px solid var(--color-border); text-align: left; }
+        .algo-table th { background: var(--color-bg-tertiary); color: var(--color-primary); font-weight: 600; }
+        .algo-table td { font-size: 0.9rem; }
+        .tip-box { background: linear-gradient(135deg, var(--color-primary-bg), var(--color-bg-secondary)); border-left: 4px solid var(--color-primary); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+        .tip-box h4 { color: var(--color-primary); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .tip-box h4 svg { width: 18px; height: 18px; }
+        .visual-scale { display: flex; gap: 0.5rem; margin: 2rem 0; flex-wrap: wrap; justify-content: center; }
+        .scale-item { padding: 0.75rem 1rem; border-radius: 8px; text-align: center; min-width: 100px; }
+        .scale-item .name { font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        .scale-item .desc { font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 0.25rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a href="../index.html">C++ Guide</a></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><h3>Navigation</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../chapters.html">All Chapters</a></li>
+                    <li><a href="dsa-practice.html">DSA Practice</a></li>
+                    <li><a href="time-complexity.html" class="active">Time Complexity</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-header" style="margin-top: 1rem;"><h3>Sections</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#data-structures">Data Structures</a></li>
+                    <li><a href="#sorting">Sorting Algorithms</a></li>
+                    <li><a href="#searching">Searching</a></li>
+                    <li><a href="#graph">Graph Algorithms</a></li>
+                    <li><a href="#tips">Tips</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="complexity-hero">
+                <h1>Time Complexity Cheat Sheet</h1>
+                <p class="subtitle">Quick reference for Big-O notation and algorithm complexity</p>
+            </header>
+
+            <section id="overview">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Complexity Overview
+                </h2>
+                <p>Big-O notation describes the upper bound of an algorithm's growth rate. Here's how common complexities compare:</p>
+                <div class="visual-scale">
+                    <div class="scale-item o-1"><div class="name">O(1)</div><div class="desc">Constant</div></div>
+                    <div class="scale-item o-logn"><div class="name">O(log n)</div><div class="desc">Logarithmic</div></div>
+                    <div class="scale-item o-n"><div class="name">O(n)</div><div class="desc">Linear</div></div>
+                    <div class="scale-item o-nlogn"><div class="name">O(n log n)</div><div class="desc">Linearithmic</div></div>
+                    <div class="scale-item o-n2"><div class="name">O(n^2)</div><div class="desc">Quadratic</div></div>
+                    <div class="scale-item o-2n"><div class="name">O(2^n)</div><div class="desc">Exponential</div></div>
+                </div>
+                <div class="tip-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Quick Rule</h4>
+                    <p>For n = 10^6 (1 million), O(n) takes ~1 second, O(n^2) takes ~10^6 seconds (11 days). Always aim for O(n log n) or better for large inputs.</p>
+                </div>
+            </section>
+
+            <section id="data-structures">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Data Structures
+                </h2>
+                <div class="complexity-grid">
+                    <div class="ds-card">
+                        <div class="ds-card-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                            <h3>Array / Vector</h3>
+                        </div>
+                        <div class="ds-card-body">
+                            <table class="op-table">
+                                <tr><th>Operation</th><th>Average</th><th>Worst</th></tr>
+                                <tr><td>Access by index</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-1">O(1)</span></td></tr>
+                                <tr><td>Search</td><td><span class="complexity-badge o-n">O(n)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                                <tr><td>Insert at end</td><td><span class="complexity-badge o-1">O(1)*</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                                <tr><td>Insert at start</td><td><span class="complexity-badge o-n">O(n)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                                <tr><td>Delete</td><td><span class="complexity-badge o-n">O(n)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                            </table>
+                            <p style="font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 0.5rem;">*Amortized for vector</p>
+                        </div>
+                    </div>
+
+                    <div class="ds-card">
+                        <div class="ds-card-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><circle cx="5" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="12" r="3"/></svg>
+                            <h3>Linked List</h3>
+                        </div>
+                        <div class="ds-card-body">
+                            <table class="op-table">
+                                <tr><th>Operation</th><th>Average</th><th>Worst</th></tr>
+                                <tr><td>Access by index</td><td><span class="complexity-badge o-n">O(n)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                                <tr><td>Search</td><td><span class="complexity-badge o-n">O(n)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                                <tr><td>Insert at head</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-1">O(1)</span></td></tr>
+                                <tr><td>Insert at position</td><td><span class="complexity-badge o-n">O(n)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                                <tr><td>Delete (with ref)</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-1">O(1)</span></td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="ds-card">
+                        <div class="ds-card-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="4"/><rect x="4" y="10" width="16" height="4"/><rect x="4" y="16" width="16" height="4"/></svg>
+                            <h3>Stack / Queue</h3>
+                        </div>
+                        <div class="ds-card-body">
+                            <table class="op-table">
+                                <tr><th>Operation</th><th>Average</th><th>Worst</th></tr>
+                                <tr><td>Push / Enqueue</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-1">O(1)</span></td></tr>
+                                <tr><td>Pop / Dequeue</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-1">O(1)</span></td></tr>
+                                <tr><td>Top / Front</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-1">O(1)</span></td></tr>
+                                <tr><td>Search</td><td><span class="complexity-badge o-n">O(n)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="ds-card">
+                        <div class="ds-card-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                            <h3>Hash Table (unordered_map)</h3>
+                        </div>
+                        <div class="ds-card-body">
+                            <table class="op-table">
+                                <tr><th>Operation</th><th>Average</th><th>Worst</th></tr>
+                                <tr><td>Insert</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                                <tr><td>Search</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                                <tr><td>Delete</td><td><span class="complexity-badge o-1">O(1)</span></td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                            </table>
+                            <p style="font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 0.5rem;">Worst case occurs with hash collisions</p>
+                        </div>
+                    </div>
+
+                    <div class="ds-card">
+                        <div class="ds-card-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="4" cy="19" r="2"/><circle cx="8" cy="19" r="2"/><line x1="12" y1="8" x2="6" y2="9"/><line x1="12" y1="8" x2="18" y2="9"/><line x1="6" y1="15" x2="4" y2="17"/><line x1="6" y1="15" x2="8" y2="17"/></svg>
+                            <h3>Binary Search Tree (map/set)</h3>
+                        </div>
+                        <div class="ds-card-body">
+                            <table class="op-table">
+                                <tr><th>Operation</th><th>Average</th><th>Worst</th></tr>
+                                <tr><td>Insert</td><td><span class="complexity-badge o-logn">O(log n)</span></td><td><span class="complexity-badge o-logn">O(log n)</span></td></tr>
+                                <tr><td>Search</td><td><span class="complexity-badge o-logn">O(log n)</span></td><td><span class="complexity-badge o-logn">O(log n)</span></td></tr>
+                                <tr><td>Delete</td><td><span class="complexity-badge o-logn">O(log n)</span></td><td><span class="complexity-badge o-logn">O(log n)</span></td></tr>
+                                <tr><td>Min / Max</td><td><span class="complexity-badge o-logn">O(log n)</span></td><td><span class="complexity-badge o-logn">O(log n)</span></td></tr>
+                            </table>
+                            <p style="font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 0.5rem;">C++ map/set use Red-Black Trees (balanced)</p>
+                        </div>
+                    </div>
+
+                    <div class="ds-card">
+                        <div class="ds-card-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 22,8 22,14 12,20 2,14 2,8"/></svg>
+                            <h3>Heap (priority_queue)</h3>
+                        </div>
+                        <div class="ds-card-body">
+                            <table class="op-table">
+                                <tr><th>Operation</th><th>Time</th></tr>
+                                <tr><td>Push</td><td><span class="complexity-badge o-logn">O(log n)</span></td></tr>
+                                <tr><td>Pop (extract max/min)</td><td><span class="complexity-badge o-logn">O(log n)</span></td></tr>
+                                <tr><td>Top (peek)</td><td><span class="complexity-badge o-1">O(1)</span></td></tr>
+                                <tr><td>Build heap</td><td><span class="complexity-badge o-n">O(n)</span></td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sorting">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="16" y2="6"/><line x1="4" y1="12" x2="12" y2="12"/><line x1="4" y1="18" x2="8" y2="18"/></svg>
+                    Sorting Algorithms
+                </h2>
+                <table class="algo-table">
+                    <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th></tr>
+                    <tr>
+                        <td><strong>Quick Sort</strong></td>
+                        <td><span class="complexity-badge o-nlogn">O(n log n)</span></td>
+                        <td><span class="complexity-badge o-nlogn">O(n log n)</span></td>
+                        <td><span class="complexity-badge o-n2">O(n^2)</span></td>
+                        <td><span class="complexity-badge o-logn">O(log n)</span></td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Merge Sort</strong></td>
+                        <td><span class="complexity-badge o-nlogn">O(n log n)</span></td>
+                        <td><span class="complexity-badge o-nlogn">O(n log n)</span></td>
+                        <td><span class="complexity-badge o-nlogn">O(n log n)</span></td>
+                        <td><span class="complexity-badge o-n">O(n)</span></td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heap Sort</strong></td>
+                        <td><span class="complexity-badge o-nlogn">O(n log n)</span></td>
+                        <td><span class="complexity-badge o-nlogn">O(n log n)</span></td>
+                        <td><span class="complexity-badge o-nlogn">O(n log n)</span></td>
+                        <td><span class="complexity-badge o-1">O(1)</span></td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bubble Sort</strong></td>
+                        <td><span class="complexity-badge o-n">O(n)</span></td>
+                        <td><span class="complexity-badge o-n2">O(n^2)</span></td>
+                        <td><span class="complexity-badge o-n2">O(n^2)</span></td>
+                        <td><span class="complexity-badge o-1">O(1)</span></td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Insertion Sort</strong></td>
+                        <td><span class="complexity-badge o-n">O(n)</span></td>
+                        <td><span class="complexity-badge o-n2">O(n^2)</span></td>
+                        <td><span class="complexity-badge o-n2">O(n^2)</span></td>
+                        <td><span class="complexity-badge o-1">O(1)</span></td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Selection Sort</strong></td>
+                        <td><span class="complexity-badge o-n2">O(n^2)</span></td>
+                        <td><span class="complexity-badge o-n2">O(n^2)</span></td>
+                        <td><span class="complexity-badge o-n2">O(n^2)</span></td>
+                        <td><span class="complexity-badge o-1">O(1)</span></td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Counting Sort</strong></td>
+                        <td><span class="complexity-badge o-n">O(n+k)</span></td>
+                        <td><span class="complexity-badge o-n">O(n+k)</span></td>
+                        <td><span class="complexity-badge o-n">O(n+k)</span></td>
+                        <td><span class="complexity-badge o-n">O(k)</span></td>
+                        <td>Yes</td>
+                    </tr>
+                </table>
+                <div class="tip-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> C++ STL Uses Introsort</h4>
+                    <p><code>std::sort()</code> uses Introsort (Quick + Heap + Insertion), guaranteeing O(n log n) worst case. <code>std::stable_sort()</code> uses Merge Sort.</p>
+                </div>
+            </section>
+
+            <section id="searching">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Searching Algorithms
+                </h2>
+                <table class="algo-table">
+                    <tr><th>Algorithm</th><th>Time</th><th>Space</th><th>Requirement</th></tr>
+                    <tr>
+                        <td><strong>Linear Search</strong></td>
+                        <td><span class="complexity-badge o-n">O(n)</span></td>
+                        <td><span class="complexity-badge o-1">O(1)</span></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Binary Search</strong></td>
+                        <td><span class="complexity-badge o-logn">O(log n)</span></td>
+                        <td><span class="complexity-badge o-1">O(1)</span></td>
+                        <td>Sorted array</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hash Table Lookup</strong></td>
+                        <td><span class="complexity-badge o-1">O(1) avg</span></td>
+                        <td><span class="complexity-badge o-n">O(n)</span></td>
+                        <td>Hash function</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BST Search</strong></td>
+                        <td><span class="complexity-badge o-logn">O(log n)</span></td>
+                        <td><span class="complexity-badge o-1">O(1)</span></td>
+                        <td>Balanced tree</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="graph">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><line x1="5" y1="9" x2="12" y2="15"/><line x1="19" y1="9" x2="12" y2="15"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+                    Graph Algorithms
+                </h2>
+                <table class="algo-table">
+                    <tr><th>Algorithm</th><th>Time</th><th>Space</th><th>Use Case</th></tr>
+                    <tr>
+                        <td><strong>DFS</strong></td>
+                        <td><span class="complexity-badge o-n">O(V + E)</span></td>
+                        <td><span class="complexity-badge o-n">O(V)</span></td>
+                        <td>Path finding, cycle detection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BFS</strong></td>
+                        <td><span class="complexity-badge o-n">O(V + E)</span></td>
+                        <td><span class="complexity-badge o-n">O(V)</span></td>
+                        <td>Shortest path (unweighted)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dijkstra</strong></td>
+                        <td><span class="complexity-badge o-nlogn">O((V+E) log V)</span></td>
+                        <td><span class="complexity-badge o-n">O(V)</span></td>
+                        <td>Shortest path (positive weights)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bellman-Ford</strong></td>
+                        <td><span class="complexity-badge o-n2">O(V * E)</span></td>
+                        <td><span class="complexity-badge o-n">O(V)</span></td>
+                        <td>Shortest path (negative weights)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Floyd-Warshall</strong></td>
+                        <td><span class="complexity-badge o-n2">O(V^3)</span></td>
+                        <td><span class="complexity-badge o-n2">O(V^2)</span></td>
+                        <td>All-pairs shortest path</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Topological Sort</strong></td>
+                        <td><span class="complexity-badge o-n">O(V + E)</span></td>
+                        <td><span class="complexity-badge o-n">O(V)</span></td>
+                        <td>DAG ordering</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Union-Find</strong></td>
+                        <td><span class="complexity-badge o-1">O(alpha(n))</span></td>
+                        <td><span class="complexity-badge o-n">O(n)</span></td>
+                        <td>Disjoint sets, MST</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="tips">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    Quick Tips for Interviews
+                </h2>
+                <div class="tip-box" style="margin-bottom: 1rem;">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Common Constraints</h4>
+                    <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                        <li>n <= 10: O(n!) or O(2^n) is okay (brute force)</li>
+                        <li>n <= 20: O(2^n) backtracking</li>
+                        <li>n <= 500: O(n^3) is okay</li>
+                        <li>n <= 5000: O(n^2) is okay</li>
+                        <li>n <= 10^6: O(n log n) or O(n) needed</li>
+                        <li>n <= 10^8: O(n) or O(log n) needed</li>
+                    </ul>
+                </div>
+                <div class="tip-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Space-Time Tradeoffs</h4>
+                    <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                        <li>HashMap: Trade O(n) space for O(1) lookup</li>
+                        <li>Memoization: Trade space for avoiding recomputation</li>
+                        <li>Precomputation: Trade initialization time for query speed</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="footer"><p>C++ DSA Guide - Time Complexity Reference</p></footer>
+    <script src="../navigation.js"></script>
+</body>
+</html>

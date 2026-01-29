@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Mistakes - C++ Guide</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .mistake-card { background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 1.5rem; overflow: hidden; }
+        .mistake-header { background: var(--color-error-bg); border-left: 4px solid var(--color-error); padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
+        .mistake-header h3 { margin: 0; color: var(--color-error); flex: 1; font-size: 1rem; }
+        .mistake-header svg { width: 20px; height: 20px; color: var(--color-error); }
+        .expand-icon { transition: transform 0.3s ease; color: var(--color-text-secondary) !important; }
+        .mistake-card.expanded .expand-icon { transform: rotate(180deg); }
+        .mistake-body { display: none; padding: 1.25rem; }
+        .mistake-card.expanded .mistake-body { display: block; }
+        .code-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+        @media (max-width: 768px) { .code-compare { grid-template-columns: 1fr; } }
+        .code-wrong, .code-right { border-radius: 8px; overflow: hidden; }
+        .code-wrong .code-label { background: var(--color-error); color: white; padding: 0.5rem 0.75rem; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+        .code-right .code-label { background: var(--color-success); color: white; padding: 0.5rem 0.75rem; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+        .code-wrong pre, .code-right pre { margin: 0; padding: 1rem; background: var(--color-bg-tertiary); font-size: 0.85rem; overflow-x: auto; }
+        .explanation { background: var(--color-primary-bg); border-left: 4px solid var(--color-primary); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+        .explanation h4 { color: var(--color-primary); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .explanation h4 svg { width: 18px; height: 18px; }
+        .section-title { color: var(--color-primary); margin: 3rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-border); display: flex; align-items: center; gap: 0.75rem; }
+        .section-title svg { width: 24px; height: 24px; }
+        .category-tag { background: var(--color-primary-bg); color: var(--color-primary); padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a href="../index.html">C++ Guide</a></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><h3>Navigation</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../chapters.html">All Chapters</a></li>
+                    <li><a href="common-mistakes.html" class="active">Common Mistakes</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-header" style="margin-top: 1rem;"><h3>Categories</h3></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#arrays">Array Mistakes</a></li>
+                    <li><a href="#pointers">Pointer Mistakes</a></li>
+                    <li><a href="#stl">STL Mistakes</a></li>
+                    <li><a href="#logic">Logic Mistakes</a></li>
+                    <li><a href="#performance">Performance Mistakes</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="hero" style="text-align: center;">
+                <h1>Common C++ Mistakes</h1>
+                <p class="subtitle">Learn from these common pitfalls to write better code</p>
+            </header>
+
+            <section id="arrays">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                    Array and Index Mistakes
+                </h2>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Off-by-One Errors in Loops</h3>
+                        <span class="category-tag">Array</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>for (int i = 0; i <= n; i++) {
+    arr[i] = 0;  // Buffer overflow!
+}</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>for (int i = 0; i < n; i++) {
+    arr[i] = 0;  // Safe access
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Why This Happens</h4>
+                            <p>Arrays are 0-indexed. An array of size n has valid indices 0 to n-1. Using <code>&lt;=</code> instead of <code>&lt;</code> accesses index n, which is out of bounds.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Integer Overflow in Midpoint Calculation</h3>
+                        <span class="category-tag">Binary Search</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>int mid = (left + right) / 2;
+// Overflow when left + right > INT_MAX</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>int mid = left + (right - left) / 2;
+// Safe from overflow</code></pre>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Why This Happens</h4>
+                            <p>When left and right are both large (close to INT_MAX), their sum overflows. The correct formula avoids adding them directly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Accessing Empty Container</h3>
+                        <span class="category-tag">STL</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>vector<int> v;
+int x = v[0];     // Undefined behavior!
+int y = v.back(); // Also undefined!</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>vector<int> v;
+if (!v.empty()) {
+    int x = v[0];
+    int y = v.back();
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Why This Happens</h4>
+                            <p>Always check if a container is empty before accessing elements. This is especially important for stacks, queues, and vectors.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pointers">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                    Pointer and Memory Mistakes
+                </h2>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Dereferencing NULL Pointer</h3>
+                        <span class="category-tag">Pointer</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>TreeNode* root = nullptr;
+int val = root->val;  // Crash!</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>TreeNode* root = nullptr;
+if (root != nullptr) {
+    int val = root->val;
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Why This Happens</h4>
+                            <p>In tree/linked list problems, always check for null before accessing members. This is the most common cause of runtime errors.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Forgetting to Move Pointer in Linked List</h3>
+                        <span class="category-tag">Linked List</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>while (curr != nullptr) {
+    curr->val *= 2;
+    // Forgot curr = curr->next;
+    // Infinite loop!
+}</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>while (curr != nullptr) {
+    curr->val *= 2;
+    curr = curr->next;
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Memory Leak - Forgetting to Delete</h3>
+                        <span class="category-tag">Memory</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>int* arr = new int[100];
+// ... use arr ...
+// Memory leak - forgot delete[] arr;</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>// Use vector instead
+vector<int> arr(100);
+// Or use smart pointers
+unique_ptr<int[]> arr(new int[100]);</code></pre>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Best Practice</h4>
+                            <p>In competitive programming, use STL containers. In production, prefer smart pointers (unique_ptr, shared_ptr) over raw pointers.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stl">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    STL Mistakes
+                </h2>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Modifying Container While Iterating</h3>
+                        <span class="category-tag">Iterator</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>for (auto it = v.begin(); it != v.end(); it++) {
+    if (*it == target) {
+        v.erase(it); // Iterator invalidated!
+    }
+}</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>// Method 1: erase returns new iterator
+for (auto it = v.begin(); it != v.end(); ) {
+    if (*it == target) it = v.erase(it);
+    else ++it;
+}
+
+// Method 2: Use erase-remove idiom
+v.erase(remove(v.begin(), v.end(), target), v.end());</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Using Wrong Comparator for Priority Queue</h3>
+                        <span class="category-tag">Heap</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Confusing</div>
+                                <pre><code>// Default is MAX heap
+priority_queue<int> pq;
+
+// For MIN heap, need this:
+priority_queue<int, vector<int>, greater<int>> minPq;</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Remember</div>
+                                <pre><code>// For custom types:
+struct Compare {
+    bool operator()(const pair<int,int>& a, 
+                    const pair<int,int>& b) {
+        return a.first > b.first; // Min heap
+    }
+};
+priority_queue<pair<int,int>, vector<pair<int,int>>, Compare> pq;</code></pre>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Key Point</h4>
+                            <p>The comparator logic is opposite of what you might expect. Use <code>greater&lt;int&gt;</code> for min-heap, <code>less&lt;int&gt;</code> (default) for max-heap.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Passing Large Containers by Value</h3>
+                        <span class="category-tag">Performance</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>void process(vector<int> nums) {  // Copies entire vector!
+    // ...
+}</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>void process(const vector<int>& nums) {  // Reference
+    // ...
+}
+
+void modify(vector<int>& nums) {  // Non-const if modifying
+    // ...
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="logic">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Logic Mistakes
+                </h2>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Assignment Instead of Comparison</h3>
+                        <span class="category-tag">Operator</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>if (x = 5) {  // Always true! Assigns 5 to x
+    // ...
+}</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>if (x == 5) {  // Compares x with 5
+    // ...
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Integer Division Truncation</h3>
+                        <span class="category-tag">Math</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>int a = 5, b = 2;
+double result = a / b;  // result = 2.0, not 2.5!</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>int a = 5, b = 2;
+double result = (double)a / b;  // result = 2.5
+// Or: double result = a * 1.0 / b;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Forgetting Base Case in Recursion</h3>
+                        <span class="category-tag">Recursion</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Wrong</div>
+                                <pre><code>int factorial(int n) {
+    return n * factorial(n - 1);  // Stack overflow!
+}</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>int factorial(int n) {
+    if (n <= 1) return 1;  // Base case!
+    return n * factorial(n - 1);
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="performance">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Performance Mistakes
+                </h2>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>Using size() in Loop Condition</h3>
+                        <span class="category-tag">Performance</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Potentially Slow</div>
+                                <pre><code>for (int i = 0; i < v.size() - 1; i++) {
+    // If v is empty, v.size()-1 underflows!
+}</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> Correct</div>
+                                <pre><code>int n = v.size();
+for (int i = 0; i + 1 < n; i++) {
+    // Safe from underflow
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Why This Happens</h4>
+                            <p>size() returns size_t (unsigned). If size is 0, subtracting 1 underflows to a huge positive number!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header" onclick="toggleMistake(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        <h3>String Concatenation in Loop</h3>
+                        <span class="category-tag">String</span>
+                        <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="mistake-body">
+                        <div class="code-compare">
+                            <div class="code-wrong">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> O(n^2)</div>
+                                <pre><code>string result = "";
+for (char c : chars) {
+    result = result + c;  // Creates new string each time!
+}</code></pre>
+                            </div>
+                            <div class="code-right">
+                                <div class="code-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg> O(n)</div>
+                                <pre><code>string result;
+result.reserve(chars.size());
+for (char c : chars) {
+    result += c;  // Appends in place
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="footer"><p>C++ DSA Guide - Common Mistakes</p></footer>
+    <script src="../navigation.js"></script>
+    <script>
+        function toggleMistake(header) {
+            header.closest('.mistake-card').classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>
